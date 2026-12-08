@@ -114,23 +114,80 @@ wait_kube_apiserver() {
   ok "kube-apiserver rollout complete"
 }
 
+# --- evidence helpers -------------------------------------------------------------
+
+EVID="$REPO_ROOT/docs/evidence/batch-b-rhoai-gqdxv"
+readonly CLUSTER_KINDS="crd,mutatingwebhookconfiguration,validatingwebhookconfiguration,clusterrole,clusterrolebinding,consolelink,oauthclient,securitycontextconstraints"
+readonly DWO_CRDS="devworkspaceroutings.controller.devfile.io devworkspaces.workspace.devfile.io devworkspacetemplates.workspace.devfile.io devworkspaceoperatorconfigs.controller.devfile.io"
+
+snapshot() {  # $1 label: names of cluster-scoped objects, sorted
+  [[ "$DRY_RUN" == yes ]] && { info "[dry-run] would snapshot cluster-scoped objects ($1)"; return; }
+  mkdir -p "$EVID"
+  oc get "$CLUSTER_KINDS" -o name 2>/dev/null | sort >"$EVID/cluster-scoped-$1.txt"
+  ok "snapshot $EVID/cluster-scoped-$1.txt ($(wc -l <"$EVID/cluster-scoped-$1.txt") objects)"
+}
+
 # --- rollback -------------------------------------------------------------------
+# Order follows the DevWorkspace Operator removal SOP (OCP 4.22 Web console,
+# "Removing the DevWorkspace Operator", linked from Dev Spaces 3.31 "Remove
+# OpenShift Dev Spaces from your cluster"): CRs while controllers still run,
+# then the operators, then the admission webhooks BEFORE the webhook server
+# (otherwise `oc exec` fails cluster-wide: validate-exec is failurePolicy Fail,
+# no selector), then CRDs (they carry conversion webhooks).
 
 if [[ "$ROLLBACK" == yes ]]; then
-  warn "ROLLBACK: removing CheCluster/namespace, operator, and the $AUDIENCE audience"
+  warn "ROLLBACK: Dev Spaces, DevWorkspace Operator, and the $AUDIENCE audience"
+  snapshot before-rollback
+  # Another consumer of DWO (web-terminal, or a DWO subscription elsewhere) means we keep DWO.
+  others=$(oc get subscription -A -o json | jq -r --arg ns "$OP_NS" '.items[]
+      | select((.spec.name=="web-terminal") or (.spec.name=="devworkspace-operator" and .metadata.namespace!=$ns))
+      | "\(.metadata.namespace)/\(.metadata.name)"')
+  [[ -z "$others" ]] || warn "DWO has other consumers ($others): Dev Spaces only, DWO kept"
+
   run oc delete checluster devspaces -n "$DS_NS" --ignore-not-found --wait=true --timeout=10m
+  if [[ -z "$others" ]] && oc get crd devworkspaces.workspace.devfile.io >/dev/null 2>&1; then
+    run oc delete devworkspaces.workspace.devfile.io --all-namespaces --all --wait=true --timeout=10m
+    run oc delete devworkspaceroutings.controller.devfile.io --all-namespaces --all --wait=true --timeout=10m
+  fi
+  # User workspace namespaces provisioned by Dev Spaces (B5), then the server namespace.
+  run oc delete namespace -l app.kubernetes.io/part-of=che.eclipse.org,app.kubernetes.io/component=workspaces-namespace --wait=true --timeout=10m
   run oc delete namespace "$DS_NS" --ignore-not-found --wait=true --timeout=10m
-  for sub in $(oc get subscription -n "$OP_NS" -o json \
-      | jq -r '.items[] | select(.spec.name=="devspaces" or .spec.name=="devworkspace-operator") | .metadata.name'); do
-    run oc delete subscription "$sub" -n "$OP_NS"
+
+  pkgs='devspaces'; [[ -n "$others" ]] || pkgs='devspaces devworkspace-operator'
+  for p in $pkgs; do
+    for sub in $(oc get subscription -n "$OP_NS" -o json | jq -r --arg p "$p" '.items[] | select(.spec.name==$p) | .metadata.name'); do
+      run oc delete subscription "$sub" -n "$OP_NS"
+    done
   done
-  for csv in $(oc get csv -n "$OP_NS" -o name | grep -E 'devspacesoperator|devworkspace-operator' || true); do
-    run oc delete "$csv" -n "$OP_NS"
+  csv_re="devspacesoperator"; [[ -n "$others" ]] || csv_re="devspacesoperator|devworkspace-operator"
+  for csv in $(oc get csv -n "$OP_NS" -o name | grep -E "$csv_re" || true); do
+    run oc delete "$csv" -n "$OP_NS" --wait=true
   done
+  run oc delete crd checlusters.org.eclipse.che --ignore-not-found
+
+  if [[ -z "$others" ]]; then
+    # Controller is gone with its CSV, so nothing recreates the webhooks now.
+    [[ "$DRY_RUN" == yes ]] || oc wait --for=delete deployment/devworkspace-controller-manager -n "$OP_NS" --timeout=5m 2>/dev/null || true
+    run oc delete mutatingwebhookconfiguration controller.devfile.io --ignore-not-found
+    run oc delete validatingwebhookconfiguration controller.devfile.io --ignore-not-found
+    run oc delete deployment devworkspace-webhook-server -n "$OP_NS" --ignore-not-found
+    run oc delete all -n "$OP_NS" --selector app.kubernetes.io/part-of=devworkspace-operator,app.kubernetes.io/name=devworkspace-webhook-server
+    run oc delete serviceaccount devworkspace-webhook-server -n "$OP_NS" --ignore-not-found
+    run oc delete clusterrole devworkspace-webhook-server --ignore-not-found
+    run oc delete clusterrolebinding devworkspace-webhook-server --ignore-not-found
+    # shellcheck disable=SC2086  # word-split the CRD list on purpose
+    run oc delete crd $DWO_CRDS --ignore-not-found
+  fi
   [[ "$OP_NS" == openshift-operators ]] || run oc delete namespace "$OP_NS" --ignore-not-found --wait=true --timeout=10m
-  # CRDs are left in place deliberately (deleting them deletes every CR of that
-  # kind cluster-wide); remove by hand after confirming no other user:
-  #   oc get crd -o name | grep -E 'checlusters.org.eclipse.che|devworkspace'
+
+  # Anything B3/B4 created that is still there (for review; not deleted automatically).
+  if [[ "$DRY_RUN" != yes && -f "$EVID/cluster-scoped-before-b3.txt" ]]; then
+    snapshot after-rollback
+    left=$(comm -13 "$EVID/cluster-scoped-before-b3.txt" "$EVID/cluster-scoped-after-rollback.txt")
+    if [[ -n "$left" ]]; then warn "cluster-scoped objects added since before-b3, still present:"; printf '    %s\n' "${left//$'\n'/$'\n    '}" >&2
+    else ok "no cluster-scoped objects left over from B3/B4"; fi
+  fi
+
   idx=$(oc get authentication.config cluster -o json \
         | jq --arg a "$AUDIENCE" '.spec.oidcProviders[0].issuer.audiences | index($a)')
   if [[ "$idx" != null ]]; then
@@ -138,7 +195,11 @@ if [[ "$ROLLBACK" == yes ]]; then
       -p "[{\"op\":\"test\",\"path\":\"/spec/oidcProviders/0/issuer/audiences/$idx\",\"value\":\"$AUDIENCE\"},{\"op\":\"remove\",\"path\":\"/spec/oidcProviders/0/issuer/audiences/$idx\"}]"
     wait_kube_apiserver
   fi
-  ok "rollback done (CRDs left in place; see comment)"
+  if [[ "$DRY_RUN" != yes && -f "$EVID/audiences-before-b2.txt" ]]; then
+    if diff <(audiences) "$EVID/audiences-before-b2.txt" >/dev/null; then ok "audiences restored exactly: $(audiences | paste -sd, -)"
+    else warn "audiences differ from before B2: now $(audiences | paste -sd, -), before $(paste -sd, "$EVID/audiences-before-b2.txt")"; fi
+  fi
+  ok "rollback done"
   exit 0
 fi
 
@@ -148,9 +209,11 @@ if want b2; then
   if audiences | grep -qx "$AUDIENCE"; then
     ok "B2: audience $AUDIENCE already present; no rollout needed"
   else
+    # Read back right before patching; rollback compares against this file.
+    if [[ "$DRY_RUN" != yes ]]; then mkdir -p "$EVID"; audiences >"$EVID/audiences-before-b2.txt"; fi
     info "B2: adding audience $AUDIENCE (current: $(audiences | paste -sd, -)); this rolls out kube-apiserver"
     run oc patch authentication.config/cluster --type=json \
-      -p "[{\"op\":\"add\",\"path\":\"/spec/oidcProviders/0/issuer/audiences/-\",\"value\":\"$AUDIENCE\"}]"
+      -p "[{\"op\":\"test\",\"path\":\"/spec/oidcProviders/0/issuer/audiences\",\"value\":$(audiences | jq -R . | jq -sc .)},{\"op\":\"add\",\"path\":\"/spec/oidcProviders/0/issuer/audiences/-\",\"value\":\"$AUDIENCE\"}]"
     wait_kube_apiserver
   fi
 fi
@@ -167,6 +230,7 @@ ours_only() {  # stdin: CSV names, one per line; true if every one is ours
 }
 
 if want b3; then
+  snapshot before-b3
   info "B3: Dev Spaces operator in $OP_NS (startingCSV $STARTING_CSV, Manual approval)"
   if [[ "$OP_NS" == openshift-operators ]]; then
     pending=$(oc get installplan -n "$OP_NS" -o json \
@@ -207,6 +271,18 @@ YAML
       sleep "$POLL"
     done
     ok "B3: $STARTING_CSV Succeeded"
+    # validate-exec (pods/exec, failurePolicy Fail, no selector) gates every `oc exec`
+    # on the cluster, so the webhook server must be healthy before we go on.
+    deadline=$(( $(date +%s) + 600 ))
+    until [[ "$(oc get deployment devworkspace-webhook-server -n "$OP_NS" -o jsonpath='{.status.readyReplicas}' 2>/dev/null)" -ge 2 ]] 2>/dev/null; do
+      (( $(date +%s) < deadline )) || die "B3: devworkspace-webhook-server not 2/2 ready after 10 min; run --rollback (exec may be failing cluster-wide)"
+      sleep "$POLL"
+    done
+    mkdir -p "$EVID"
+    oc get mutatingwebhookconfiguration,validatingwebhookconfiguration controller.devfile.io -o json \
+      | jq -r '.items[] | .kind as $k | .webhooks[] | [$k, .name, .failurePolicy, ((.rules // []) | map(.resources | join(",")) | join(";")), (.objectSelector // {} | tostring), (.namespaceSelector // {} | tostring)] | @tsv' \
+      | tee "$EVID/dwo-webhooks.tsv" >&2
+    ok "B3: devworkspace-webhook-server ready; webhook policies saved to $EVID/dwo-webhooks.tsv"
   fi
 fi
 
@@ -235,6 +311,9 @@ if want b4; then
       sleep "$POLL"
     done
     ok "B4: CheCluster Active"
+    snapshot after-b4
+    comm -13 "$EVID/cluster-scoped-before-b3.txt" "$EVID/cluster-scoped-after-b4.txt" >"$EVID/cluster-scoped-added-by-b3-b4.txt" || true
+    ok "B3+B4 added $(wc -l <"$EVID/cluster-scoped-added-by-b3-b4.txt") cluster-scoped objects: $EVID/cluster-scoped-added-by-b3-b4.txt"
   fi
 fi
 

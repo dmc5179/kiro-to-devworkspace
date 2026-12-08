@@ -1,6 +1,6 @@
 # Batch B: Dev Spaces 3.31.5 on rhoai-gqdxv (external OIDC) — approval record
 
-Status: **approved by Dan 2026-12-08**; B1 spec sent to the cluster coordinator, slot requested. Nothing in this batch has run yet. After
+Status: **approved by Dan 2026-12-08**. B1 spec sent to the cluster coordinator, which is confirming B1 with Dan directly. No slot yet: B2 waits for another team's OpenShell batch (about 3.5 h from 2026-12-08 ~10:50), must run alone, and B3/B4 follow straight after. Nothing in this batch has run yet. After
 approval, B1 goes to the cluster coordinator, then Claude asks it for a quiet slot for B2–B4.
 
 Procedure: Dev Spaces 3.31 "Deploy using an external identity provider"
@@ -83,3 +83,50 @@ from it.
 2. The doc installs the operator into `openshift-operators`. We use `devspaces-operator` because of
    the pending install plans above.
 3. Our additions: `disableContainerBuildCapabilities: true` and the idling settings.
+
+## Review by the cluster coordinator (2026-12-08) and changes made
+
+1. **DevWorkspace Operator webhooks are cluster-wide.** Upstream source (`devfile/devworkspace-operator`
+   `22cbc85`, `webhook/workspace/validating_cfg.go:42-60`) shows `validate-exec.devworkspace-controller.svc`
+   matches `CONNECT pods/exec` with **failurePolicy Fail and no namespace or object selector**. So every
+   `oc exec` on the cluster goes through `devworkspace-webhook-server` (2 replicas by default,
+   `pkg/config/defaults.go:39`). The pod/service mutating webhook is limited to workspace objects
+   (objectSelector on the `devworkspace_id` label, `mutating_cfg.go:75-89`). Both are created at
+   runtime by the controller, not by the bundle, and uninstalling the CSV leaves them.
+   Changes:
+   - after B3, the script waits for the webhook server to be 2/2 ready and saves the live policies
+     to `docs/evidence/batch-b-rhoai-gqdxv/dwo-webhooks.tsv`;
+   - rollback now follows the removal SOP (OCP 4.22 Web console, "Removing the DevWorkspace Operator",
+     linked from Dev Spaces 3.31 "Remove OpenShift Dev Spaces from your cluster"), in this order:
+     1. delete the CheCluster and every DevWorkspace/DevWorkspaceRouting while the controllers still run;
+     2. delete the user and server namespaces;
+     3. delete the subscriptions and CSVs, so nothing recreates the webhooks;
+     4. delete the `controller.devfile.io` mutating and validating webhooks **before** the webhook-server
+        deployment, service and SA;
+     5. delete ClusterRole/Binding `devworkspace-webhook-server`;
+     6. delete the four DWO CRDs and `checlusters.org.eclipse.che`, which all have conversion webhooks.
+
+     DWO removal is skipped if `web-terminal` or another DWO subscription exists.
+2. **OperatorGroup**: `spec: {}`, which is AllNamespaces, as both CSVs require.
+3. **Audiences**: B2 saves the audience list read just before the patch to
+   `docs/evidence/batch-b-rhoai-gqdxv/audiences-before-b2.txt`. The patch carries a JSON-patch `test`
+   on that exact list. Rollback removes only `devspaces` and then checks the result against the file.
+4. **Cluster-scoped objects**:
+   - From the bundles (`devspaces-operator-bundle:3.31.5`; DWO `devworkspace-operator.v1.1.1`, bundle
+     `sha256:ba02ede1…`, channel `fast`):
+     - CRDs `checlusters.org.eclipse.che`, `devworkspaces.workspace.devfile.io`,
+       `devworkspacetemplates.workspace.devfile.io` (all three with conversion webhooks),
+       `devworkspaceroutings.controller.devfile.io`, `devworkspaceoperatorconfigs.controller.devfile.io`;
+     - OLM webhooks `mchecluster.kb.io` and `vchecluster.kb.io` (Fail, CheCluster objects only);
+     - ClusterRoles `devspaces-edit`, `devspaces-view`, `devworkspace-controller-{edit,view}-workspaces`,
+       `devworkspace-controller-metrics-reader`, plus OLM-generated ClusterRoles and Bindings for the
+       `devspaces-operator` and `devworkspace-controller-serviceaccount` service accounts.
+   - At runtime:
+     - DWO creates `controller.devfile.io` (mutating and validating) and ClusterRole/Binding
+       `devworkspace-webhook-server`;
+     - che-operator creates ClusterRoles and Bindings named `openshift-devspaces-cheworkspaces-*` and
+       others, and ConsoleLink `devspaces`;
+     - no SCC is expected (container capabilities stay off), and no OAuthClient on OIDC (UNVERIFIED).
+
+   The exact list comes from a before-B3/after-B4 snapshot saved as
+   `cluster-scoped-added-by-b3-b4.txt`. Rollback reports anything left over.
