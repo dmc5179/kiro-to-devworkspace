@@ -116,3 +116,17 @@ The shared lab cluster `rhoai-gqdxv` uses **external OIDC (Keycloak)** with no O
 The Connector signs in through the OAuth server's `openshift-cli-client`, so it probably can't sign in
 there. See `docs/research/cluster-survey-rhoai-gqdxv.md` for the survey and options: an OIDC-cluster
 test, a separate cluster with the built-in OAuth server, or both. Dan decides before Batch B.
+
+### Results on rhoai-gqdxv (external OIDC), 2026-12-08
+
+- C8: Dev Spaces 3.31.5 installed per the external-IdP procedure (Batch B). The dashboard sign-in as a
+  non-admin Keycloak user works.
+- C9: RBAC gate **passes** (`pods/exec` and `pods/portforward` allowed in `devspaces-user1-devspaces`);
+  API reachability from the desktop passes.
+- C10: **fails on this cluster type.** Connector 0.11.1 has no OIDC sign-in, so C11–C18 can't run here.
+  See `docs/batch-b-rhoai-gqdxv.md` ("B6") for the log trace.
+  - TLS prerequisite found along the way: default self-signed cluster certificates need
+    `NODE_EXTRA_CA_CERTS`, or validation turned off.
+- Next options: a cluster with the built-in OAuth server for C10–C18 (option B in
+  `docs/research/cluster-survey-rhoai-gqdxv.md`), and/or the SSH path (S4) on this cluster, which tests
+  `oc login` with the OIDC exec plugin.

@@ -1,0 +1,24 @@
+[2026-12-08T20:47:00.116Z] [INFO] Dev Spaces Connector activating...
+[2026-12-08T20:47:00.117Z] [INFO] [Version] 0.11.1 (3627da0)
+[2026-12-08T20:47:00.117Z] [INFO] [detectIDE] appName: kiro, uriScheme: kiro
+[2026-12-08T20:47:00.117Z] [INFO] [detectIDE] Detection result: isVSCode=false, isOSS=false, isVSCodium=false, isUnknownFork=true, isKiro=true
+[2026-12-08T20:47:00.117Z] [INFO] [IDE Detection] isVSCode=false, isOSS=false, isVSCodium=false, isUnknownFork=true, isKiro=true
+[2026-12-08T20:47:00.117Z] [INFO] [IDE Detection] App Name: Kiro, URI Scheme: kiro
+[2026-12-08T20:47:00.117Z] [DEBUG] [TLS] No bundled CA bundle found, falling back to system CAs.
+[2026-12-08T20:47:00.117Z] [DEBUG] [TLS] Using Linux CA bundle: /etc/ssl/certs/ca-certificates.crt
+[2026-12-08T20:47:00.118Z] [INFO] Remote authority resolver registered (K8s exec transport)
+[2026-12-08T20:47:00.120Z] [DEBUG] To hide the Remote Explorer sidebar: right-click its icon in the activity bar → Hide
+[2026-12-08T20:47:00.120Z] [INFO] Dev Spaces Connector activated
+[2026-12-08T20:47:16.787Z] [INFO] Cluster added: devspaces.apps.cluster.example.com (https://devspaces.apps.cluster.example.com)
+[2026-12-08T20:47:16.787Z] [INFO] Starting OAuth sign-in flow...
+[2026-12-08T20:47:16.787Z] [INFO] Discovering cluster endpoints from: https://devspaces.apps.cluster.example.com
+[2026-12-08T20:47:16.787Z] [DEBUG] [TLS] HTTPS agent created with 243 total CA certs (118 Node built-in + 125 extra).
+[2026-12-08T20:47:16.896Z] [DEBUG] Failed to derive the Kubernetes API Server URL : Error: Request to console-openshift-console.apps.cluster.example.com failed: self signed certificate in certificate chain
+[2026-12-08T20:47:16.896Z] [DEBUG] Falling back to https://api.cluster.example.com:6443
+[2026-12-08T20:47:16.896Z] [DEBUG] Apps domain: apps.cluster.example.com
+[2026-12-08T20:47:16.896Z] [DEBUG] API URL: https://api.cluster.example.com:6443
+[2026-12-08T20:47:16.896Z] [DEBUG] DevSpaces URL: https://devspaces.apps.cluster.example.com
+[2026-12-08T20:47:16.896Z] [DEBUG] Fetching OAuth metadata from https://api.cluster.example.com:6443/.well-known/oauth-authorization-server
+[2026-12-08T20:47:16.968Z] [DEBUG] Failed to fetch OAuth metadata from https://api.cluster.example.com:6443: Error: Request to api.cluster.example.com failed: self signed certificate in certificate chain
+[2026-12-08T20:47:16.968Z] [DEBUG] Following redirect from https://devspaces.apps.cluster.example.com/oauth/start to discover OAuth endpoints
+[2026-12-08T20:47:17.075Z] [ERROR] Sign-in failed: Failed to discover OAuth endpoints: Request to devspaces.apps.cluster.example.com failed: self signed certificate in certificate chain

@@ -1,0 +1,100 @@
+[2026-12-08T22:46:57.373Z] [INFO] Dev Spaces Connector activating...
+[2026-12-08T22:46:57.373Z] [INFO] [Version] 0.11.1 (3627da0)
+[2026-12-08T22:46:57.373Z] [INFO] [detectIDE] appName: kiro, uriScheme: kiro
+[2026-12-08T22:46:57.373Z] [INFO] [detectIDE] Detection result: isVSCode=false, isOSS=false, isVSCodium=false, isUnknownFork=true, isKiro=true
+[2026-12-08T22:46:57.373Z] [INFO] [IDE Detection] isVSCode=false, isOSS=false, isVSCodium=false, isUnknownFork=true, isKiro=true
+[2026-12-08T22:46:57.373Z] [INFO] [IDE Detection] App Name: Kiro, URI Scheme: kiro
+[2026-12-08T22:46:57.373Z] [DEBUG] [TLS] No bundled CA bundle found, falling back to system CAs.
+[2026-12-08T22:46:57.373Z] [DEBUG] [TLS] Loaded CAs from NODE_EXTRA_CA_CERTS: ~/.config/kiro-devspaces/rhoai-gqdxv-ca.pem
+[2026-12-08T22:46:57.374Z] [INFO] Remote authority resolver registered (K8s exec transport)
+[2026-12-08T22:46:57.384Z] [DEBUG] To hide the Remote Explorer sidebar: right-click its icon in the activity bar → Hide
+[2026-12-08T22:46:57.384Z] [INFO] Dev Spaces Connector activated
+[2026-12-08T22:47:10.664Z] [INFO] Starting OAuth sign-in flow...
+[2026-12-08T22:47:10.664Z] [INFO] Discovering cluster endpoints from: https://devspaces.apps.cluster.example.com
+[2026-12-08T22:47:10.665Z] [DEBUG] [TLS] HTTPS agent created with 120 total CA certs (118 Node built-in + 2 extra).
+[2026-12-08T22:47:10.760Z] [DEBUG] Apps domain: apps.cluster.example.com
+[2026-12-08T22:47:10.760Z] [DEBUG] API URL: https://api.cluster.example.com:6443
+[2026-12-08T22:47:10.760Z] [DEBUG] DevSpaces URL: https://devspaces.apps.cluster.example.com
+[2026-12-08T22:47:10.760Z] [DEBUG] Fetching OAuth metadata from https://api.cluster.example.com:6443/.well-known/oauth-authorization-server
+[2026-12-08T22:47:10.837Z] [DEBUG] HTTP 404 from GET api.cluster.example.com/.well-known/oauth-authorization-server: 404 page not found
+
+[2026-12-08T22:47:10.837Z] [DEBUG] Failed to fetch OAuth metadata from https://api.cluster.example.com:6443: HttpError: HTTP 404: 404 page not found
+
+[2026-12-08T22:47:10.837Z] [DEBUG] Following redirect from https://devspaces.apps.cluster.example.com/oauth/start to discover OAuth endpoints
+[2026-12-08T22:47:10.917Z] [DEBUG] HTTP 302 from GET devspaces.apps.cluster.example.com/oauth/start: <a href="https://keycloak.apps.cluster.example.com/realms/agents/protocol/openid-connect/auth?approval_prompt=force&amp;client_id=devspaces&amp;redirect_uri=https%3A%2F%2Fd
+[2026-12-08T22:47:10.918Z] [DEBUG] Discovered OAuth server from redirect: https://keycloak.apps.cluster.example.com
+[2026-12-08T22:47:10.918Z] [INFO] Cluster discovery complete: API=https://api.cluster.example.com:6443, DevSpaces=https://devspaces.apps.cluster.example.com
+[2026-12-08T22:47:10.918Z] [DEBUG] OAuth callback server listening on port 40063
+[2026-12-08T22:47:10.918Z] [INFO] Opening browser for OAuth authentication...
+[2026-12-08T22:47:10.918Z] [DEBUG] Auth URL: https://keycloak.apps.cluster.example.com/oauth/authorize?client_id=openshift-cli-client&redirect_uri=http%3A%2F%2F127.0.0.1%3A40063%2Fcallback&response_type=code&code_challenge=w0hib8c3UoGRRNAHegMpWTqRIlijBY3W4UmVar2JG_U&code_challenge_method=S256&state=acb54a6ec0ccc63eeafe117d4ddc51bc
+[2026-12-08T22:47:17.742Z] [INFO] Starting OAuth sign-in flow...
+[2026-12-08T22:47:17.742Z] [INFO] Discovering cluster endpoints from: https://devspaces.apps.cluster.example.com
+[2026-12-08T22:47:17.823Z] [DEBUG] Apps domain: apps.cluster.example.com
+[2026-12-08T22:47:17.823Z] [DEBUG] API URL: https://api.cluster.example.com:6443
+[2026-12-08T22:47:17.823Z] [DEBUG] DevSpaces URL: https://devspaces.apps.cluster.example.com
+[2026-12-08T22:47:17.823Z] [DEBUG] Fetching OAuth metadata from https://api.cluster.example.com:6443/.well-known/oauth-authorization-server
+[2026-12-08T22:47:17.893Z] [DEBUG] HTTP 404 from GET api.cluster.example.com/.well-known/oauth-authorization-server: 404 page not found
+
+[2026-12-08T22:47:17.893Z] [DEBUG] Failed to fetch OAuth metadata from https://api.cluster.example.com:6443: HttpError: HTTP 404: 404 page not found
+
+[2026-12-08T22:47:17.893Z] [DEBUG] Following redirect from https://devspaces.apps.cluster.example.com/oauth/start to discover OAuth endpoints
+[2026-12-08T22:47:17.973Z] [DEBUG] HTTP 302 from GET devspaces.apps.cluster.example.com/oauth/start: <a href="https://keycloak.apps.cluster.example.com/realms/agents/protocol/openid-connect/auth?approval_prompt=force&amp;client_id=devspaces&amp;redirect_uri=https%3A%2F%2Fd
+[2026-12-08T22:47:17.973Z] [DEBUG] Discovered OAuth server from redirect: https://keycloak.apps.cluster.example.com
+[2026-12-08T22:47:17.973Z] [INFO] Cluster discovery complete: API=https://api.cluster.example.com:6443, DevSpaces=https://devspaces.apps.cluster.example.com
+[2026-12-08T22:47:17.973Z] [DEBUG] OAuth callback server listening on port 45383
+[2026-12-08T22:47:17.973Z] [INFO] Opening browser for OAuth authentication...
+[2026-12-08T22:47:17.973Z] [DEBUG] Auth URL: https://keycloak.apps.cluster.example.com/oauth/authorize?client_id=openshift-cli-client&redirect_uri=http%3A%2F%2F127.0.0.1%3A45383%2Fcallback&response_type=code&code_challenge=OtPn05dRH3gf6c3CwJwuRcccIlo2iErT0oJgS189JS4&code_challenge_method=S256&state=e9f376edc0b1a810bcd3e9edf32e70e6
+[2026-12-08T22:47:27.679Z] [INFO] Starting OAuth sign-in flow...
+[2026-12-08T22:47:27.679Z] [INFO] Discovering cluster endpoints from: https://devspaces.apps.cluster.example.com
+[2026-12-08T22:47:27.755Z] [DEBUG] Apps domain: apps.cluster.example.com
+[2026-12-08T22:47:27.755Z] [DEBUG] API URL: https://api.cluster.example.com:6443
+[2026-12-08T22:47:27.755Z] [DEBUG] DevSpaces URL: https://devspaces.apps.cluster.example.com
+[2026-12-08T22:47:27.755Z] [DEBUG] Fetching OAuth metadata from https://api.cluster.example.com:6443/.well-known/oauth-authorization-server
+[2026-12-08T22:47:27.831Z] [DEBUG] HTTP 404 from GET api.cluster.example.com/.well-known/oauth-authorization-server: 404 page not found
+
+[2026-12-08T22:47:27.831Z] [DEBUG] Failed to fetch OAuth metadata from https://api.cluster.example.com:6443: HttpError: HTTP 404: 404 page not found
+
+[2026-12-08T22:47:27.831Z] [DEBUG] Following redirect from https://devspaces.apps.cluster.example.com/oauth/start to discover OAuth endpoints
+[2026-12-08T22:47:27.915Z] [DEBUG] HTTP 302 from GET devspaces.apps.cluster.example.com/oauth/start: <a href="https://keycloak.apps.cluster.example.com/realms/agents/protocol/openid-connect/auth?approval_prompt=force&amp;client_id=devspaces&amp;redirect_uri=https%3A%2F%2Fd
+[2026-12-08T22:47:27.915Z] [DEBUG] Discovered OAuth server from redirect: https://keycloak.apps.cluster.example.com
+[2026-12-08T22:47:27.915Z] [INFO] Cluster discovery complete: API=https://api.cluster.example.com:6443, DevSpaces=https://devspaces.apps.cluster.example.com
+[2026-12-08T22:47:27.916Z] [DEBUG] OAuth callback server listening on port 42819
+[2026-12-08T22:47:27.916Z] [INFO] Opening browser for OAuth authentication...
+[2026-12-08T22:47:27.916Z] [DEBUG] Auth URL: https://keycloak.apps.cluster.example.com/oauth/authorize?client_id=openshift-cli-client&redirect_uri=http%3A%2F%2F127.0.0.1%3A42819%2Fcallback&response_type=code&code_challenge=WeSVG4SnLAGjVcuc38_TWGW4LZN_j7fE9OaeJcY1FjE&code_challenge_method=S256&state=960cb4f1ca81a9c4ebd8f628bdcb7918
+[2026-12-08T22:47:43.961Z] [INFO] Starting OAuth sign-in flow...
+[2026-12-08T22:47:43.961Z] [INFO] Discovering cluster endpoints from: https://devspaces.apps.cluster.example.com
+[2026-12-08T22:47:44.059Z] [DEBUG] Apps domain: apps.cluster.example.com
+[2026-12-08T22:47:44.059Z] [DEBUG] API URL: https://api.cluster.example.com:6443
+[2026-12-08T22:47:44.059Z] [DEBUG] DevSpaces URL: https://devspaces.apps.cluster.example.com
+[2026-12-08T22:47:44.059Z] [DEBUG] Fetching OAuth metadata from https://api.cluster.example.com:6443/.well-known/oauth-authorization-server
+[2026-12-08T22:47:44.160Z] [DEBUG] HTTP 404 from GET api.cluster.example.com/.well-known/oauth-authorization-server: 404 page not found
+
+[2026-12-08T22:47:44.160Z] [DEBUG] Failed to fetch OAuth metadata from https://api.cluster.example.com:6443: HttpError: HTTP 404: 404 page not found
+
+[2026-12-08T22:47:44.160Z] [DEBUG] Following redirect from https://devspaces.apps.cluster.example.com/oauth/start to discover OAuth endpoints
+[2026-12-08T22:47:44.230Z] [DEBUG] HTTP 302 from GET devspaces.apps.cluster.example.com/oauth/start: <a href="https://keycloak.apps.cluster.example.com/realms/agents/protocol/openid-connect/auth?approval_prompt=force&amp;client_id=devspaces&amp;redirect_uri=https%3A%2F%2Fd
+[2026-12-08T22:47:44.230Z] [DEBUG] Discovered OAuth server from redirect: https://keycloak.apps.cluster.example.com
+[2026-12-08T22:47:44.230Z] [INFO] Cluster discovery complete: API=https://api.cluster.example.com:6443, DevSpaces=https://devspaces.apps.cluster.example.com
+[2026-12-08T22:47:44.230Z] [DEBUG] OAuth callback server listening on port 42699
+[2026-12-08T22:47:44.230Z] [INFO] Opening browser for OAuth authentication...
+[2026-12-08T22:47:44.230Z] [DEBUG] Auth URL: https://keycloak.apps.cluster.example.com/oauth/authorize?client_id=openshift-cli-client&redirect_uri=http%3A%2F%2F127.0.0.1%3A42699%2Fcallback&response_type=code&code_challenge=TpKJq1LyX2L2UbOPpZq19RDBULrWvdmoKROBNPci1G0&code_challenge_method=S256&state=543ddff34c7e7d2acf2890129e6de774
+[2026-12-08T22:48:22.865Z] [INFO] Starting OAuth sign-in flow...
+[2026-12-08T22:48:22.865Z] [INFO] Discovering cluster endpoints from: https://devspaces.apps.cluster.example.com
+[2026-12-08T22:48:22.954Z] [DEBUG] Apps domain: apps.cluster.example.com
+[2026-12-08T22:48:22.954Z] [DEBUG] API URL: https://api.cluster.example.com:6443
+[2026-12-08T22:48:22.954Z] [DEBUG] DevSpaces URL: https://devspaces.apps.cluster.example.com
+[2026-12-08T22:48:22.954Z] [DEBUG] Fetching OAuth metadata from https://api.cluster.example.com:6443/.well-known/oauth-authorization-server
+[2026-12-08T22:48:23.038Z] [DEBUG] HTTP 404 from GET api.cluster.example.com/.well-known/oauth-authorization-server: 404 page not found
+
+[2026-12-08T22:48:23.038Z] [DEBUG] Failed to fetch OAuth metadata from https://api.cluster.example.com:6443: HttpError: HTTP 404: 404 page not found
+
+[2026-12-08T22:48:23.038Z] [DEBUG] Following redirect from https://devspaces.apps.cluster.example.com/oauth/start to discover OAuth endpoints
+[2026-12-08T22:48:23.121Z] [DEBUG] HTTP 302 from GET devspaces.apps.cluster.example.com/oauth/start: <a href="https://keycloak.apps.cluster.example.com/realms/agents/protocol/openid-connect/auth?approval_prompt=force&amp;client_id=devspaces&amp;redirect_uri=https%3A%2F%2Fd
+[2026-12-08T22:48:23.121Z] [DEBUG] Discovered OAuth server from redirect: https://keycloak.apps.cluster.example.com
+[2026-12-08T22:48:23.121Z] [INFO] Cluster discovery complete: API=https://api.cluster.example.com:6443, DevSpaces=https://devspaces.apps.cluster.example.com
+[2026-12-08T22:48:23.121Z] [DEBUG] OAuth callback server listening on port 46371
+[2026-12-08T22:48:23.121Z] [INFO] Opening browser for OAuth authentication...
+[2026-12-08T22:48:23.121Z] [DEBUG] Auth URL: https://keycloak.apps.cluster.example.com/oauth/authorize?client_id=openshift-cli-client&redirect_uri=http%3A%2F%2F127.0.0.1%3A46371%2Fcallback&response_type=code&code_challenge=68N6aGayqVQbQher9vSE9M03eAkyKxpON7Yq7u3V5kc&code_challenge_method=S256&state=33a67eb87257039d01d058f2e4835ee4
+[2026-12-08T22:49:10.931Z] [ERROR] Sign-in failed: OAuth authentication timed out. Please try again.
+[2026-12-08T22:49:17.978Z] [ERROR] Sign-in failed: OAuth authentication timed out. Please try again.
+[2026-12-08T22:49:27.917Z] [ERROR] Sign-in failed: OAuth authentication timed out. Please try again.

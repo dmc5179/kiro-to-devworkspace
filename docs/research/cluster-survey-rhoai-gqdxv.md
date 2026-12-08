@@ -28,7 +28,7 @@ approval and then a slot from that session. Test users are Keycloak realm users,
    `/oauth/start` → `oauth-openshift` redirect (`src/auth/ClusterDiscovery.ts#L292-L323`). Both need
    the built-in OAuth server, which an external-OIDC cluster doesn't have (the endpoint returns 404).
    No OIDC or Keycloak code path exists in `src/auth` at commit `ff3ab0b`. VERIFIED by reading the
-   code; the sign-in failure itself is INFERRED until we try it.
+   code; the sign-in failure is **VERIFIED on the cluster 2026-12-08** (B6: the Connector builds `<keycloak>/oauth/authorize?client_id=openshift-cli-client`, which returns 404; see `../batch-b-rhoai-gqdxv.md`, Results).
 2. **The SSH path's extension probably has the same problem.** `redhat.devspaces-remote-ssh` runs
    `oc login` from the dashboard URL (`src/utils/cluster.ts#L44`). Whether that works on external OIDC
    (which needs `oc login --exec-plugin` / `oc-oidc`) is UNVERIFIED.
@@ -79,7 +79,7 @@ procedure page at all. The Connector itself (GitHub `main` at `ff3ab0b`, 2026-12
 - no way to paste a token or kubeconfig. Inputs are cluster and API URLs only.
 
 So on this cluster Dev Spaces itself can be installed per the docs, but the Connector's sign-in is
-expected to fail at endpoint discovery (404). That is INFERRED from code and the 404 seen in the
+fails (VERIFIED 2026-12-08 in B6; see `../batch-b-rhoai-gqdxv.md`). Before that run it was inferred from code and the 404 seen in the
 survey; confirming it needs the install.
 
 ## State confirmed with the coordinating session (2026-12-08)

@@ -1,6 +1,6 @@
 # Batch B: Dev Spaces 3.31.5 on rhoai-gqdxv (external OIDC) — approval record
 
-Status: **B1–B4 DONE 2026-12-08** (B2 19:59–20:11Z, revision 12; B3/B4 20:39–20:43Z; dashboard https://devspaces.apps.cluster.example.com, so the `red-hat-openshift-devspaces` redirect URI is unused). Evidence: `docs/evidence/batch-b-rhoai-gqdxv/`. B5/B6 pending. Approved by Dan 2026-12-08. **B1 done 2026-12-08** by the cluster coordinator with Dan's direct confirmation: confidential client `devspaces` (standard flow only, both redirect URIs, default scopes), user `devspaces-user1` (no groups, default roles), client secret in `.devspaces-client-secret.local` (mode 600, gitignored; ends in a newline, which the script strips). Realm `agents` also has an `argocd` client: leave it alone. No slot yet: B2 waits until after another team's OpenShell batch 1 (not started as of B1), must run alone, and B3/B4 follow straight after. Nothing in this batch has run yet. After
+Status: **B1–B4 DONE 2026-12-08** (B2 19:59–20:11Z, revision 12; B3/B4 20:39–20:43Z; dashboard https://devspaces.apps.cluster.example.com, so the `red-hat-openshift-devspaces` redirect URI is unused). Evidence: `docs/evidence/batch-b-rhoai-gqdxv/`. B5 passed; B6 confirmed the Connector can't sign in on external OIDC (see Results). Approved by Dan 2026-12-08. **B1 done 2026-12-08** by the cluster coordinator with Dan's direct confirmation: confidential client `devspaces` (standard flow only, both redirect URIs, default scopes), user `devspaces-user1` (no groups, default roles), client secret in `.devspaces-client-secret.local` (mode 600, gitignored; ends in a newline, which the script strips). Realm `agents` also has an `argocd` client: leave it alone. No slot yet: B2 waits until after another team's OpenShell batch 1 (not started as of B1), must run alone, and B3/B4 follow straight after. Nothing in this batch has run yet. After
 approval, B1 goes to the cluster coordinator, then Claude asks it for a quiet slot for B2–B4.
 
 Procedure: Dev Spaces 3.31 "Deploy using an external identity provider"
@@ -130,3 +130,54 @@ from it.
 
    The exact list comes from a before-B3/after-B4 snapshot saved as
    `cluster-scoped-added-by-b3-b4.txt`. Rollback reports anything left over.
+
+## Results (2026-12-08)
+
+| Step | Result | Evidence |
+|---|---|---|
+| B1 | Done by the cluster coordinator (client `devspaces`, user `devspaces-user1`); the unused `red-hat-openshift-devspaces` redirect URI was removed after B5 | Coordinator notes |
+| B2 | Audience added 19:59Z; kube-apiserver revision 12 on all 3 nodes by 20:11Z; OIDC console sign-in as `devspaces-user1` works | `audiences-before-b2.txt` |
+| B3 | Install plan `install-kvjrv` = `devspacesoperator.v3.31.5` + `devworkspace-operator.v1.1.1` only; both Succeeded 20:40Z; other teams' plans untouched; webhook server 2/2; `oc exec` still works cluster-wide | `b3-b5.log`, `dwo-webhooks.tsv` |
+| B4 | CheCluster Active 20:43Z; dashboard `https://devspaces.apps.cluster.example.com`; +72 cluster-scoped objects, no SCC or OAuthClient | `cluster-scoped-added-by-b3-b4.txt` |
+| B5 | **Pass.** Keycloak sign-in to the dashboard as `devspaces-user1`; namespace `devspaces-user1-devspaces` created; user can create `pods/exec` and `pods/portforward` there (C9 RBAC gate passes) | — |
+| B6 | **Fail, as predicted, but for a more specific reason** (see below) | `b6-connector-attempt1-tls.log`, `b6-connector-attempt2-oidc.log` |
+
+First script run aborted at the before-B3 snapshot (no `oauthclient` kind on external-OIDC clusters)
+before changing anything; fixed in commit a770652.
+
+### B6: the Connector on an external-OIDC cluster (Connector 0.11.1, Kiro 1.6.42)
+
+**Attempt 1: TLS.** The lab cluster still uses OpenShift's default certificates (`*.apps` signed by
+`ingress-operator@…`, the API server by `kube-apiserver-lb-signer`). The Connector rejects them
+("self signed certificate in certificate chain") at the console, the API server and the dashboard.
+Not OIDC-specific. Workaround that keeps validation on: start Kiro with
+`NODE_EXTRA_CA_CERTS=<file with the two cluster CAs>`, which the Connector reads at startup. The CAs
+were read from the cluster API (`openshift-config-managed` ConfigMaps `default-ingress-cert` and
+`kube-apiserver-server-ca`, trimmed to the two signers). Customer prerequisite: either publicly
+trusted certificates, or distribute the cluster CAs to desktops.
+`devspaces.certificateValidation.enabled: false` also works, but turns off validation entirely.
+
+**Attempt 2: OIDC.** VERIFIED from the debug log, four attempts:
+
+1. `GET https://api…:6443/.well-known/oauth-authorization-server` returns **404** (no OpenShift OAuth server).
+2. Fallback: the Connector follows the dashboard's `/oauth/start` 302. That correctly points at Keycloak's
+   `…/realms/agents/protocol/openid-connect/auth?client_id=devspaces…`.
+3. The Connector keeps only the **host** of that redirect and builds an OpenShift-OAuth URL:
+   `https://keycloak-…/oauth/authorize?client_id=openshift-cli-client&redirect_uri=http://127.0.0.1:<port>/callback&…` (PKCE).
+4. Keycloak answers that path with "page not found". The loopback callback is never called, and the
+   sign-in ends with `OAuth authentication timed out`.
+
+No workspace was created; the user namespace is the only cluster object B5/B6 produced.
+
+**Conclusion:** the Dev Spaces Connector 0.11.1 can't sign in on an external-OIDC cluster. Dev
+Spaces itself works there (B5). The cause is in the Connector's discovery: it assumes the OpenShift
+OAuth server's path (`/oauth/authorize`) and client (`openshift-cli-client`). What a fix would need
+(INFERRED, for the upstream issue):
+- use OIDC discovery (`<issuer>/.well-known/openid-configuration`, issuer taken from the full
+  redirect path, not just the host);
+- use a public OIDC client with a loopback redirect whose tokens the API server accepts. This
+  cluster's realm already has `oc-cli`, which is in the API server's audience list.
+
+Until then, the only connection paths on OIDC clusters are untested: the SSH path, which runs
+`oc login` and needs the OIDC exec plugin, or a pasted token or kubeconfig, which the Connector
+doesn't accept.
