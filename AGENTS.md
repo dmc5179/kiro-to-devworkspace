@@ -162,8 +162,8 @@ Remote SSH. `*.tar.gz` is gitignored.
 | 15 | Update `docs/findings.md` and the README: 3.29 Connector, CRW-11081, 3.31 status, Kiro 1.x requirements | S | opencode | The key facts appear with citations |
 | 16 | Fix and commit `install.sh`: install from the local tarball or a checksum-verified download, add PATH only once | S | opencode | `shellcheck` is clean, and running it twice leaves one PATH line |
 | 17 | Draft a note to Dev Spaces PM asking about the Kiro GA timeline, the Connector's status, the missing how-to page, and Kiro 1.x support | S | Claude drafts, Dan sends | Sent |
-| 27 | In `provision.sh`, inject `CHE_DASHBOARD_URL` (and `CLUSTER_CONSOLE_URL`) into the `che-code-sshd-kiro-page` component of the generated DevWorkspaceTemplate (the `jq` transform), so the `kiro://` link carries a real `url` | S | opencode | `shellcheck` is clean, and the rendered template JSON contains both env vars (offline test with a sample editor devfile) |
-| 28 | Security note for the Connector: decide the recommendation on `devspaces.kiroCopyCredentials` and `syncKiroIDECredentials` (token in the pod PVC and possibly the audit log) | S | Claude | Recommendation in `docs/findings.md` |
+| 27 | In `provision.sh`, inject `CHE_DASHBOARD_URL` (and `CLUSTER_CONSOLE_URL`) into the `che-code-sshd-kiro-page` component of the generated DevWorkspaceTemplate (the `jq` transform), so the `kiro://` link carries a real `url` — **Done 2026-12-08** (plan S1) | S | opencode | `shellcheck` is clean, and the rendered template JSON contains both env vars (offline test with a sample editor devfile) |
+| 28 | Security note for the Connector: decide the recommendation on `devspaces.kiroCopyCredentials` and `syncKiroIDECredentials` (token in the pod PVC and possibly the audit log) — test design done (plan C6); final recommendation after C13–C15 | S | Claude | Recommendation in `docs/findings.md` |
 
 ### Cluster needed
 
