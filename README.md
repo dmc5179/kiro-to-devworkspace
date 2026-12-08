@@ -61,6 +61,23 @@ Pin a real image before first use: `devfile/kiro-workspace.devfile.yaml` ships
 a placeholder UDI tag, and `preflight.sh` prints the tags your cluster actually
 references.
 
+### Cluster setup
+
+For a **fresh** OpenShift 4.2x cluster, `scripts/cluster-setup.sh` (run as
+cluster-admin; idempotent) does the setup in one command:
+
+```bash
+scripts/cluster-setup.sh --dry-run    # review the oc commands first
+scripts/cluster-setup.sh              # operator + CheCluster + test user
+```
+
+It installs the Dev Spaces operator (stable channel, `redhat-operators`), applies
+`cluster/checluster.yaml` (container-build capabilities disabled — required under
+restricted-v2 — and 30-minute idle timeouts), adds a non-admin htpasswd test user
+without touching existing identity providers, and writes the credentials to
+`.test-user.local` (gitignored). The API server audit profile is not changed:
+the Default profile already logs request URIs, including exec arguments.
+
 ### Optional: Kiro on Amazon WorkSpaces
 
 ```bash

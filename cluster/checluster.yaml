@@ -1,0 +1,39 @@
+---
+# Namespace that hosts the CheCluster. In AllNamespaces mode the operator
+# watches every namespace, but Dev Spaces 3.31.x expects the CheCluster to be
+# named "devspaces" in the "openshift-devspaces" namespace; the dashboard,
+# routing and configmap names all key off that pair.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: openshift-devspaces
+---
+# CheCluster v2 -- the Dev Spaces control plane.
+#
+# Field notes (each setting below is load-bearing for the Phase 3 tests):
+#
+# - devEnvironments.disableContainerBuildCapabilities: true
+#     REQUIRED. With the default restricted-v2 SCC, workspace pods that ask
+#     for SETUID/SETGID/allowPrivilegeEscalation (the container-build
+#     tooling) are rejected by SCC admission, so no workspace ever starts.
+#     This flag strips those requirements from generated pods. See
+#     README.md "Cluster prerequisites" and docs/findings.md.
+#
+# - devEnvironments.secondsOfInactivityBeforeIdling: 1800
+#     Idle a workspace 30 minutes after the last activity. Keeps the lab
+#     cluster cheap; long enough that a Kiro session with pauses in it is
+#     not torn down between prompts.
+#
+# - devEnvironments.secondsOfRunBeforeIdling: -1
+#     Never idle a workspace on total run time alone (-1 disables the
+#     limit), so a long-running Kiro agent job is not killed mid-run.
+apiVersion: org.eclipse.che/v2
+kind: CheCluster
+metadata:
+  name: devspaces
+  namespace: openshift-devspaces
+spec:
+  devEnvironments:
+    disableContainerBuildCapabilities: true
+    secondsOfInactivityBeforeIdling: 1800
+    secondsOfRunBeforeIdling: -1

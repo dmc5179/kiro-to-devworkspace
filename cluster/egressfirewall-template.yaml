@@ -1,0 +1,42 @@
+---
+# EgressFirewall TEMPLATE -- NOT applied by scripts/cluster-setup.sh.
+#
+# OVN-Kubernetes enforces exactly ONE EgressFirewall named "default" per
+# namespace, and the object is namespace-scoped (there is no cluster-wide
+# variant). It is therefore applied per user namespace once that namespace
+# exists (Dev Spaces provisions it on the user's first dashboard login):
+#
+#   oc apply -n <user-namespace> -f cluster/egressfirewall-template.yaml
+#
+# Semantics: rules are evaluated in order and the first match wins; traffic
+# matching NO rule is allowed. The trailing Deny 0.0.0.0/0 is what turns this
+# into an allowlist-only policy -- remove it and everything else flows.
+#
+# The only allow rule shipped here is the host the Kiro Remote Extension Host
+# (REH) is downloaded from. The remaining Kiro auth/service/telemetry
+# endpoints are deliberately left as placeholders: they come from task C5
+# (docs/research/kiro-egress.md), which records the hosts through a logging
+# proxy. Note the Connector path itself talks to the API server from the
+# DESKTOP, not from the pod, so no rule is needed for it here.
+apiVersion: k8s.ovn.org/v1
+kind: EgressFirewall
+metadata:
+  # Must literally be "default"; a namespace may have at most one EgressFirewall.
+  name: default
+  # Placeholder: replaced by the real user namespace at apply time.
+  namespace: CHANGE_ME_USER_NAMESPACE
+spec:
+  egress:
+    # Kiro REH download host (Kiro 1.x built-in remote and Open Remote SSH).
+    - type: Allow
+      to:
+        dnsName: prod.download.desktop.kiro.dev
+    # TODO(C5): fill in from docs/research/kiro-egress.md -- Kiro auth,
+    # agent/service and telemetry endpoints, one Allow rule each:
+    # - type: Allow
+    #   to:
+    #     dnsName: <kiro-endpoint-from-C5>
+    # Allowlist catch-all: deny everything not allowed above.
+    - type: Deny
+      to:
+        cidrSelector: 0.0.0.0/0

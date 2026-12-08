@@ -1,0 +1,22 @@
+---
+# OLM Subscription for OpenShift Dev Spaces (the "devspaces" package).
+#
+# Installed AllNamespaces into openshift-operators. That namespace already has
+# a global OperatorGroup on every stock OpenShift cluster, so NO OperatorGroup
+# is created here -- creating a second, overlapping one would re-scope the
+# existing group and can break other operators installed there.
+#
+# Source: redhat-operators, channel "stable" (the GA channel; 3.31.x ships in
+# it). installPlanApproval is Automatic by default; it is written out so the
+# intent is explicit and an air-gapped mirror cannot silently downgrade it.
+apiVersion: operators.coreos.com/v1alpha1
+kind: Subscription
+metadata:
+  name: devspaces
+  namespace: openshift-operators
+spec:
+  channel: stable
+  installPlanApproval: Automatic
+  name: devspaces
+  source: redhat-operators
+  sourceNamespace: openshift-marketplace
