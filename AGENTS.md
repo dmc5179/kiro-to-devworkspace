@@ -65,6 +65,19 @@ Background research on positioning (Dev Spaces vs. Kiro vs. Codex demo scenarios
   AWS Builder ID.
 - No OpenShift Container Platform or DevWorkspace Operator doc describes this; it is a Dev Spaces
   feature only.
+- **Jira (CRW), checked 2026-12-08:**
+
+  | Issue | What it says | Status |
+  |---|---|---|
+  | CRW-10237 | **Kiro editor GA**, removing the TP label from the tile | Closed; fix version **3.32.0.GA**; validated in CRW-14491 |
+  | CRW-14596 | Bug, regression: **Kiro SSH local-to-remote fails with Kiro 1.4.121 or newer** (`server did not start successfully` under `~/.kiro-server`); tested on DS 3.32.0 RC with Kiro 1.6.8 | New, in the current sprint; fixes in che-code PRs #870/#871. Expect our Kiro 1.6.42 on 3.31.5 to hit it at the server-start step |
+  | CRW-11858 | Epic: **deprecate the SSH-based local-to-remote workflow** in favour of the direct-connection (Connector) extension | New, fix version 3.x |
+  | CRW-13021 | Kiro landing page points users to the SSH-less connection | Done, 3.32.0 |
+  | CRW-14198 | `chectl workspace` commands (list, create, connect over SSH, `--auth`), replacing devspaces-cli-connector | 3.32.0 |
+  | CRW-14511 | Workspace kubeconfig token not refreshed under external OIDC (`oc` stops after about 5 min) | New |
+
+  **No issue covers the Connector on external-OIDC clusters.** The closest is CRW-9763 (Dev Spaces
+  external IdP), which is closed. Filing one is pending Dan's decision.
 
 ## Kiro-side requirements (kiro.dev/docs, checked 2026-12-07)
 
