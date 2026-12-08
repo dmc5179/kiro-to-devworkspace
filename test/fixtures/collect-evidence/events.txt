@@ -1,0 +1,4 @@
+LAST SEEN   TYPE      REASON      OBJECT                                   MESSAGE
+2m          Normal    Scheduled   pod/kiro-workspace-workspacef7a1         Successfully assigned test-ns/kiro-workspace-workspacef7a1 to ip-10-0-12-34
+2m          Normal    Pulling     pod/kiro-workspace-workspacef7a1         Pulling image "quay.io/devfile/universal-developer-image@sha256:deadbeef"
+1m          Normal    Started     pod/kiro-workspace-workspacef7a1         Started container udi

@@ -1,0 +1,8 @@
+drwxr-x--- 750 10001:0 /home/user
+drwxr-xr-x 755 10001:0 /home/user/.aws
+drwxr-xr-x 755 10001:0 /home/user/.aws/sso
+drwx------ 700 10001:0 /home/user/.aws/sso/cache
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme1n1     20G  6.1G   14G  31% /home/user
+TARGET     SOURCE                FSTYPE OPTIONS
+/home/user /dev/nvme1n1[/pv-udi] ext4   rw,relatime

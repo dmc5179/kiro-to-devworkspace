@@ -1,0 +1,60 @@
+{
+  "kind": "PodList",
+  "apiVersion": "v1",
+  "items": [
+    {
+      "kind": "Pod",
+      "apiVersion": "v1",
+      "metadata": {
+        "name": "kiro-workspace-workspacef7a1",
+        "namespace": "test-ns",
+        "labels": {
+          "controller.devfile.io/devworkspace_id": "workspacef7a1b2c3d4e5"
+        },
+        "annotations": {
+          "openshift.io/scc": "restricted-v2"
+        }
+      },
+      "spec": {
+        "nodeName": "ip-10-0-12-34.us-gov-west-1.compute.internal",
+        "containers": [
+          {
+            "name": "udi",
+            "image": "quay.io/devfile/universal-developer-image@sha256:deadbeef",
+            "env": [
+              { "name": "SOME_TOKEN", "value": "super-secret-value-123" },
+              { "name": "HOME", "value": "/home/user" }
+            ],
+            "resources": {
+              "requests": { "memory": "2Gi", "cpu": "500m" },
+              "limits": { "memory": "4Gi", "cpu": "2" }
+            },
+            "securityContext": {
+              "runAsUser": 10001,
+              "runAsNonRoot": true,
+              "allowPrivilegeEscalation": false,
+              "capabilities": { "drop": ["ALL"] },
+              "seccompProfile": { "type": "RuntimeDefault" }
+            }
+          },
+          {
+            "name": "che-gateway",
+            "image": "quay.io/che-incubator/che-gateway@sha256:cafe",
+            "resources": {
+              "requests": { "memory": "128Mi", "cpu": "100m" },
+              "limits": { "memory": "512Mi", "cpu": "500m" }
+            },
+            "securityContext": {
+              "runAsUser": 1001,
+              "runAsNonRoot": true,
+              "allowPrivilegeEscalation": false
+            }
+          }
+        ]
+      },
+      "status": {
+        "phase": "Running"
+      }
+    }
+  ]
+}

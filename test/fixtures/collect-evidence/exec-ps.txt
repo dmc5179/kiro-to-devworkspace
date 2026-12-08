@@ -1,0 +1,5 @@
+  PID USER     RSS ARGS
+    1 10001    2048 /bin/sh -c setup-tools
+   42 10001  512000 /opt/kiro-server/bin/kiro-server --connection-token=11111111-2222-3333-4444-555555555555
+   57 10001  128000 node /opt/kiro-server/node_modules/@kiro/reh-host --connection-token=11111111-2222-3333-4444-555555555555
+   90 10001   96000 ps -eo pid,user,rss,args --sort=-rss

@@ -1,0 +1,11 @@
+/home/user/.kiro-server:
+total 16
+drwxr-xr-x.  4 10001 root  4096 Dec  7 10:00 .
+drwxr-xr-x. 10 10001 root  4096 Dec  7 10:00 ..
+drwxr-xr-x.  2 10001 root  4096 Dec  7 10:00 bin
+
+/home/user/.kiro-server/bin:
+total 62220
+-rwxr-xr-x. 1 10001 root 63310000 Dec  7 10:00 kiro-server
+
+256M	/home/user/.kiro-server

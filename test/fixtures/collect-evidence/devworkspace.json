@@ -1,0 +1,44 @@
+{
+  "apiVersion": "workspace.devfile.io/v1alpha2",
+  "kind": "DevWorkspace",
+  "metadata": {
+    "name": "kiro-workspace",
+    "namespace": "test-ns",
+    "uid": "dw-uid-0001"
+  },
+  "spec": {
+    "started": true,
+    "routingClass": "che",
+    "template": {
+      "components": [
+        {
+          "name": "udi",
+          "container": {
+            "image": "quay.io/devfile/universal-developer-image@sha256:deadbeef",
+            "mountSources": true,
+            "env": [
+              { "name": "SOME_TOKEN", "value": "super-secret-value-123" },
+              { "name": "CHE_DASHBOARD_URL", "value": "https://devspaces.example.com" }
+            ],
+            "resources": {
+              "requests": { "memory": "2Gi", "cpu": "500m" },
+              "limits": { "memory": "4Gi", "cpu": "2" }
+            }
+          }
+        },
+        {
+          "name": "che-gateway-injector",
+          "container": {
+            "image": "quay.io/che-incubator/che-gateway@sha256:cafe",
+            "mountSources": false
+          }
+        }
+      ]
+    }
+  },
+  "status": {
+    "phase": "Running",
+    "devworkspaceId": "workspacef7a1b2c3d4e5",
+    "mainUrl": "https://gateway.example.com/dashboard/user/kiro-workspace/3400/"
+  }
+}

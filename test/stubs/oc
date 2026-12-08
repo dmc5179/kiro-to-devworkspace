@@ -1,0 +1,100 @@
+#!/usr/bin/env bash
+#
+# Stub `oc` for the offline tests of scripts/collect-evidence.sh.
+#
+# Serves canned fixtures from test/fixtures/collect-evidence/ and logs every
+# invocation (argv, one line per call) to $OC_LOG when that variable is set,
+# so tests can assert which commands were run against the workspace.
+#
+# Behaviour switches (environment):
+#   OC_DEVWORKSPACE_NOTFOUND=1   `oc get devworkspace` fails with NotFound
+#   OC_EXEC_FAIL=<substring>     an `oc exec` whose payload contains the
+#                                substring fails with exit 1
+set -euo pipefail
+
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+FIXTURES="$HERE/../fixtures/collect-evidence"
+
+if [[ -n "${OC_LOG:-}" ]]; then
+  printf 'oc %s\n' "$*" >> "$OC_LOG"
+fi
+
+cmd="${1:-}"
+shift || true
+
+case "$cmd" in
+  whoami)
+    echo "test-user" ;;
+
+  get)
+    resource="${1:-}"
+    shift || true
+    case "$resource" in
+      devworkspace)
+        # Expected args: <name> -n <namespace> -o json
+        ws="" out=""
+        while [[ $# -gt 0 ]]; do
+          case "$1" in
+            -n) shift 2 ;;
+            -o) out="${2:-}"; shift 2 ;;
+            *)  ws="$1"; shift ;;
+          esac
+        done
+        if [[ "${OC_DEVWORKSPACE_NOTFOUND:-0}" == "1" ]]; then
+          printf 'Error from server (NotFound): devworkspaces.workspace.devfile.io "%s" not found\n' "$ws" >&2
+          exit 1
+        fi
+        if [[ "$out" != "json" ]]; then
+          echo "stub: oc get devworkspace only supports -o json" >&2
+          exit 2
+        fi
+        cat "$FIXTURES/devworkspace.json" ;;
+
+      pod)
+        # Expected args: -n <namespace> -l <selector> -o json
+        sel="" out=""
+        while [[ $# -gt 0 ]]; do
+          case "$1" in
+            -n) shift 2 ;;
+            -l) sel="${2:-}"; shift 2 ;;
+            -o) out="${2:-}"; shift 2 ;;
+            *)  shift ;;
+          esac
+        done
+        if [[ "$out" != "json" || "$sel" != "controller.devfile.io/devworkspace_id="* ]]; then
+          echo "stub: oc get pod expects -l controller.devfile.io/devworkspace_id=<id> -o json" >&2
+          exit 2
+        fi
+        cat "$FIXTURES/pod-list.json" ;;
+
+      events)
+        cat "$FIXTURES/events.txt" ;;
+
+      *)
+        echo "stub: unsupported oc get resource: $resource" >&2
+        exit 2 ;;
+    esac ;;
+
+  exec)
+    # Expected args: <pod> -n <ns> -c <container> -- sh -c <payload>
+    payload="${*: -1}"
+    if [[ -n "${OC_EXEC_FAIL:-}" && "$payload" == *"${OC_EXEC_FAIL}"* ]]; then
+      echo "stub: simulated exec failure for payload: $payload" >&2
+      exit 1
+    fi
+    case "$payload" in
+      *kiro-auth-token*) cat "$FIXTURES/exec-token-presence.txt" ;;
+      *"df -h"*)         cat "$FIXTURES/exec-home.txt" ;;
+      *kiro-server*)     cat "$FIXTURES/exec-kiro-server.txt" ;;
+      *"ps -eo"*)        cat "$FIXTURES/exec-ps.txt" ;;
+      *cpu.max*)         cat "$FIXTURES/exec-limits.txt" ;;
+      *hostname*)        cat "$FIXTURES/exec-id.txt" ;;
+      *)
+        echo "stub: no canned output for exec payload: $payload" >&2
+        exit 2 ;;
+    esac ;;
+
+  *)
+    echo "stub: unsupported oc command: $cmd" >&2
+    exit 2 ;;
+esac
