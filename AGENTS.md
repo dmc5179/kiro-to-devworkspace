@@ -127,6 +127,22 @@ Background research on positioning (Dev Spaces vs. Kiro vs. Codex demo scenarios
       See `docs/research/kiro-uri-url-undefined.md`.
 - [ ] The test cluster (`*.old-cluster.example.com`) is gone, and its DNS no longer resolves. The
       local `kubeconfig` and `.test-user.local` are stale.
+- [x] **Dev Spaces 3.31.5 installed on the shared lab cluster rhoai-gqdxv** (external OIDC, Keycloak realm
+      `agents`) on 2026-12-08, via Batch B (`docs/batch-b-rhoai-gqdxv.md`; evidence in
+      `docs/evidence/batch-b-rhoai-gqdxv/`). Dashboard `https://devspaces.apps.cluster.example.com`;
+      test user `devspaces-user1`. Access is an admin kubeconfig
+      `<admin kubeconfig>`. Rollback:
+      `scripts/devspaces-oidc-install.sh --rollback`.
+      **Shared-cluster rules (coordinator: the cluster coordinator):**
+      - Every cluster change needs Dan's approval and then a slot from the coordinator, with START and
+        DONE notes sent to it.
+      - Never touch power state, upgrades, other teams' namespaces and the shared Keycloak, or
+        Keycloak realm `agents` (except our own `devspaces` client).
+      - Never approve other teams' pending install plans in `openshift-operators`.
+      - **The DevWorkspace exec webhook (`validate-exec`, failurePolicy Fail, no selector) now gates every
+        `oc exec` on the cluster.** If `devworkspace-webhook-server` (ns `devspaces-operator`) is down, for
+        example after a park and resume, `oc exec` fails everywhere: tell the coordinator, and don't scale or
+        change the webhook without its go.
 
 ## Backlog: TODO
 
