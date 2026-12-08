@@ -123,7 +123,21 @@ readonly DWO_CRDS="devworkspaceroutings.controller.devfile.io devworkspaces.work
 snapshot() {  # $1 label: names of cluster-scoped objects, sorted
   [[ "$DRY_RUN" == yes ]] && { info "[dry-run] would snapshot cluster-scoped objects ($1)"; return; }
   mkdir -p "$EVID"
-  oc get "$CLUSTER_KINDS" -o name 2>/dev/null | sort >"$EVID/cluster-scoped-$1.txt"
+  # One kind at a time: a kind the cluster doesn't serve (oauthclient on an
+  # external-OIDC cluster) is skipped instead of failing the whole listing.
+  local kind out
+  : >"$EVID/cluster-scoped-$1.txt.tmp"
+  for kind in ${CLUSTER_KINDS//,/ }; do
+    if out=$(oc get "$kind" -o name 2>&1); then
+      [[ -z "$out" ]] || printf '%s\n' "$out" >>"$EVID/cluster-scoped-$1.txt.tmp"
+    elif [[ "$out" == *"doesn't have a resource type"* ]]; then
+      info "snapshot: kind $kind not served here; skipped"
+    else
+      die "snapshot: oc get $kind failed: $out"
+    fi
+  done
+  sort "$EVID/cluster-scoped-$1.txt.tmp" >"$EVID/cluster-scoped-$1.txt"; rm -f "$EVID/cluster-scoped-$1.txt.tmp"
+  [[ -s "$EVID/cluster-scoped-$1.txt" ]] || die "snapshot $1 is empty"
   ok "snapshot $EVID/cluster-scoped-$1.txt ($(wc -l <"$EVID/cluster-scoped-$1.txt") objects)"
 }
 

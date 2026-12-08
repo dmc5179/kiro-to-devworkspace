@@ -1,0 +1,28 @@
+20:39:02Z  ok  target https://api.cluster.example.com:6443, OIDC issuer https://keycloak.apps.cluster.example.com/realms/agents
+20:39:05Z ==> snapshot: kind oauthclient not served here; skipped
+20:39:05Z  ok  snapshot ~/workspace/kiro-to-devworkspaces/docs/evidence/batch-b-rhoai-gqdxv/cluster-scoped-before-b3.txt (1779 objects)
+20:39:05Z ==> B3: Dev Spaces operator in devspaces-operator (startingCSV devspacesoperator.v3.31.5, Manual approval)
+20:39:05Z namespace/devspaces-operator created
+20:39:05Z operatorgroup.operators.coreos.com/devspaces-operator created
+20:39:05Z subscription.operators.coreos.com/devspaces created
+20:39:26Z ==> B3: install plan install-kvjrv: devspacesoperator.v3.31.5,devworkspace-operator.v1.1.1
+20:40:07Z  ok  B3: devspacesoperator.v3.31.5 Succeeded
+20:40:07Z MutatingWebhookConfiguration	mutate.devworkspace-controller.svc	Fail	devworkspaces;devworkspaceroutings,components	{}	{}
+20:40:07Z MutatingWebhookConfiguration	mutate-ws-resources.devworkspace-controller.svc	Fail	pods;services;deployments;ingresses;ingresses;jobs;routes	{"matchExpressions":[{"key":"controller.devfile.io/devworkspace_id","operator":"Exists"}]}	{}
+20:40:07Z ValidatingWebhookConfiguration	validate-exec.devworkspace-controller.svc	Fail	pods/exec	{}	{}
+20:40:07Z ValidatingWebhookConfiguration	validate-devfile.devworkspace-controller.svc	Fail	devworkspaces	{}	{}
+20:40:07Z  ok  B3: devworkspace-webhook-server ready; webhook policies saved to ~/workspace/kiro-to-devworkspaces/docs/evidence/batch-b-rhoai-gqdxv/dwo-webhooks.tsv
+20:40:07Z ==> B4: namespace, devspaces-oidc-client-secret, CheCluster (issuer logout URL from https://keycloak.apps.cluster.example.com/realms/agents)
+20:40:07Z namespace/openshift-devspaces created
+20:40:07Z  ok  B4: secret applied (value not printed)
+20:40:08Z checluster.org.eclipse.che/devspaces created
+20:43:09Z  ok  B4: CheCluster Active
+20:43:12Z ==> snapshot: kind oauthclient not served here; skipped
+20:43:12Z  ok  snapshot ~/workspace/kiro-to-devworkspaces/docs/evidence/batch-b-rhoai-gqdxv/cluster-scoped-after-b4.txt (1851 objects)
+20:43:12Z  ok  B3+B4 added 72 cluster-scoped objects: ~/workspace/kiro-to-devworkspaces/docs/evidence/batch-b-rhoai-gqdxv/cluster-scoped-added-by-b3-b4.txt
+20:43:13Z  ok  B5: dashboard https://devspaces.apps.cluster.example.com
+20:43:13Z Next (as the non-admin Keycloak test user, in a private browser window):
+20:43:13Z   1. Open https://devspaces.apps.cluster.example.com and sign in through Keycloak; the dashboard loads.
+20:43:13Z   2. Confirm the user namespace was created:  oc get ns -l app.kubernetes.io/component=workspaces-namespace
+20:43:13Z   3. B6: in Kiro, Dev Spaces > Sign In > https://devspaces.apps.cluster.example.com  (expected to fail at endpoint discovery)
+20:43:14Z SCRIPT EXIT 0

@@ -1,0 +1,4 @@
+MutatingWebhookConfiguration	mutate.devworkspace-controller.svc	Fail	devworkspaces;devworkspaceroutings,components	{}	{}
+MutatingWebhookConfiguration	mutate-ws-resources.devworkspace-controller.svc	Fail	pods;services;deployments;ingresses;ingresses;jobs;routes	{"matchExpressions":[{"key":"controller.devfile.io/devworkspace_id","operator":"Exists"}]}	{}
+ValidatingWebhookConfiguration	validate-exec.devworkspace-controller.svc	Fail	pods/exec	{}	{}
+ValidatingWebhookConfiguration	validate-devfile.devworkspace-controller.svc	Fail	devworkspaces	{}	{}
