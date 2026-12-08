@@ -1,0 +1,60 @@
+# Workspace container for the Kiro egress lab: a Dev Spaces UDI that mimics a
+# workspace pod closely enough for Kiro's built-in "Connect to Host" remote SSH:
+#   - runs as uid 10001 (Dev Spaces workspace-user convention; the uid that owns
+#     /home/user in the UDI), so Kiro's $HOME ownership check passes
+#   - sshd on 2022 as that non-root user, key-only auth for account "user"
+#   - every outbound connection must go through the squid proxy container
+#
+# sshd source (task option b): the binaries staged by Dev Spaces itself in
+# /sshd-staging of registry.redhat.io/devspaces/code-sshd-rhel9. Chosen over
+# `dnf install openssh-server` because the UDI carries no RHEL entitlement
+# certificates and UBI repos may not ship openssh-server; this needs no dnf.
+# Verified (2026-12-08): the staged binaries resolve all shared libraries against
+# the UDI's own /lib64 (OpenSSH 9.9p1, glibc 2.34), so no LD_PRELOAD is needed.
+FROM registry.redhat.io/devspaces/code-sshd-rhel9@sha256:3d87666cb1b5528ce62a7e4ea22aa9b54e79a530c294824e0ce7636c7444a078 AS sshd-src
+
+FROM registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a
+
+USER root
+
+COPY --from=sshd-src /sshd-staging/ubi9/ /opt/sshd/
+COPY sshd_config /opt/sshd/sshd_config
+COPY entrypoint-workspace.sh /opt/egress-lab/entrypoint.sh
+
+# The UDI ships two conflicting passwd entries:
+#   user:x:1000:1000:...:/home/user:/bin/bash        (uid 1000)
+#   10001:*:10001:0:container user:/projects:/bin/sh (uid 10001, locked, /bin/sh, /projects)
+# sshd authenticates the NAME "user"; with the stock passwd it would resolve to
+# uid 1000 and run the session as 1000, while /home/user is owned by 10001 and
+# Kiro's home check would fail. Collapse into one entry: name "user", uid 10001,
+# gid 0 (Dev Spaces convention), home /home/user, shell bash.
+#
+# HOME permission fix (Kiro requirement): /home/user ships as 770 user(10001):0
+# with a group-writable .bashrc. Kiro's built-in remote rejects any $HOME with
+# mode & 022, so it must be 750 (rwxr-x---) here; entrypoint-workspace.sh
+# re-enforces it at every start.
+RUN sed -i -e '/^user:x:1000:/d' -e '/^10001:/d' /etc/passwd \
+ && echo 'user:x:10001:0:Kiro egress lab:/home/user:/bin/bash' >> /etc/passwd \
+ && printf '%s\n' \
+      'export HTTP_PROXY=http://proxy:3128' \
+      'export HTTPS_PROXY=http://proxy:3128' \
+      'export http_proxy=http://proxy:3128' \
+      'export https_proxy=http://proxy:3128' \
+      'export NO_PROXY=localhost,127.0.0.1,::1' \
+      'export no_proxy=localhost,127.0.0.1,::1' \
+      > /home/user/.proxy-env \
+ && printf '%s\n' '[ -f "$HOME/.proxy-env" ] && . "$HOME/.proxy-env"' > /home/user/.bash_profile \
+ && printf '%s\n' '[ -f "$HOME/.proxy-env" ] && . "$HOME/.proxy-env"' >> /home/user/.bashrc \
+ && chown -R 10001:0 /home/user \
+ && chmod -R go-w /home/user \
+ && chmod 750 /home/user \
+ && chmod 755 /opt/egress-lab/entrypoint.sh \
+ && chmod 755 /opt/sshd/sshd /opt/sshd/sshd-session /opt/sshd/ssh-keygen
+
+# Non-interactive SSH exec sessions (the Kiro remote extension host is installed
+# and started through those) read neither .bashrc nor .profile, so the shells
+# above are only a convenience for interactive terminals; the authoritative proxy
+# environment for all SSH sessions is injected by SetEnv in sshd_config.
+USER 10001:0
+WORKDIR /home/user
+ENTRYPOINT ["/opt/egress-lab/entrypoint.sh"]

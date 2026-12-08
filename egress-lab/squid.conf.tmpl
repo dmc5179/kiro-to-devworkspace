@@ -1,0 +1,39 @@
+# Kiro egress lab - logging forward HTTP/HTTPS proxy (squid 5.5 on UBI 9).
+# Rendered by up.sh, which replaces @SUBNET@ with the subnet of the
+# kiro-egress-internal network. The workspace container sits only on that
+# internal network (no outbound route at all), so this proxy is its only path
+# to anything external and every request shows up in the access log below.
+
+http_port 3128
+
+# Who may use the proxy: only containers on the internal lab network.
+acl lab_clients src @SUBNET@
+
+# What they may ask for: CONNECT tunneling only to 443, plain HTTP only to 80.
+# NOTE: 443 must ALSO be in Safe_ports - the "deny !Safe_ports" rule evaluates
+# the CONNECT target port first, and without 443 there every HTTPS tunnel would
+# be denied before the CONNECT/SSL_ports rule is reached (measured: 403).
+acl SSL_ports port 443
+acl Safe_ports port 80 443
+acl CONNECT method CONNECT
+
+# Order matters: these deny rules MUST precede the allow rule, otherwise a lab
+# client could tunnel to arbitrary ports with CONNECT.
+http_access deny !Safe_ports
+http_access deny CONNECT !SSL_ports
+http_access allow lab_clients
+http_access deny all
+
+# Logging: one line per request. Format (kiro_egress):
+#   <epoch-seconds> <client-ip> <method> "<request-url>" <http-status> <reply-bytes>
+# For CONNECT the URL is "host:443"; for plain HTTP it is "http://host[:port]/path".
+# report.sh parses exactly this format - change it here and in report.sh together.
+logformat kiro_egress %ts %>a %rm "%ru" %Hs %<st
+access_log /var/log/squid/access.log kiro_egress
+
+# Lab settings: never cache anything, tiny memory cache.
+cache deny all
+cache_mem 8 MB
+coredump_dir /var/spool/squid
+pid_filename /tmp/squid.pid
+visible_hostname kiro-egress-proxy

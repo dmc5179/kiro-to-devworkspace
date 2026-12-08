@@ -1,0 +1,44 @@
+# sshd for the Kiro egress lab, running as NON-ROOT uid 10001 on port 2022.
+# Adapted from the Dev Spaces code-sshd image (/sshd-staging/sshd_config plus the
+# sed edits its sshd.start applies): running sshd as a non-root user requires
+# StrictModes no, UsePAM no, a PidFile under /tmp, and SshdSessionPath pointing at
+# the staged sshd-session binary (OpenSSH >= 9.8 splits sshd-session out of sshd).
+# NOTE: sshd_config does not support trailing comments; keep comments on their own line.
+Port 2022
+ListenAddress 0.0.0.0
+HostKey /tmp/egress-ssh/ssh_host_ed25519_key
+PidFile /tmp/egress-sshd.pid
+
+# Authentication: key-only, account "user" (uid 10001).
+# StrictModes no: as non-root, sshd cannot verify ownership the way root does and
+# Dev Spaces' own workspace sshd runs with the same setting; the lab relies on the
+# 750/700 permissions enforced by the image build and entrypoint instead.
+StrictModes no
+UsePAM no
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+AuthorizedKeysFile .ssh/authorized_keys
+
+# Sessions.
+PermitTTY yes
+PrintMotd no
+UseDNS no
+X11Forwarding no
+AllowAgentForwarding no
+AllowTcpForwarding yes
+Subsystem sftp internal-sftp
+SshdSessionPath /opt/sshd/sshd-session
+LogLevel VERBOSE
+
+# Proxy environment injected into EVERY session, including the non-interactive
+# exec sessions that install and start the Kiro remote extension host (those do
+# not read .bashrc/.profile). http://proxy:3128 resolves on the internal lab
+# network, which has no other outbound route.
+SetEnv HTTP_PROXY=http://proxy:3128
+SetEnv HTTPS_PROXY=http://proxy:3128
+SetEnv http_proxy=http://proxy:3128
+SetEnv https_proxy=http://proxy:3128
+SetEnv NO_PROXY=localhost,127.0.0.1,::1
+SetEnv no_proxy=localhost,127.0.0.1,::1

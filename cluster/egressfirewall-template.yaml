@@ -12,12 +12,11 @@
 # matching NO rule is allowed. The trailing Deny 0.0.0.0/0 is what turns this
 # into an allowlist-only policy -- remove it and everything else flows.
 #
-# The only allow rule shipped here is the host the Kiro Remote Extension Host
-# (REH) is downloaded from. The remaining Kiro auth/service/telemetry
-# endpoints are deliberately left as placeholders: they come from task C5
-# (docs/research/kiro-egress.md), which records the hosts through a logging
-# proxy. Note the Connector path itself talks to the API server from the
-# DESKTOP, not from the pod, so no rule is needed for it here.
+# The allow rules are the hosts the Kiro remote server (REH) and agent
+# contacted in task C5 (docs/research/kiro-egress.md), recorded through a
+# logging proxy. They are a starting point, validated on a cluster in C17.
+# Note the Connector path itself talks to the API server from the DESKTOP, not
+# from the pod, so no rule is needed for it here.
 apiVersion: k8s.ovn.org/v1
 kind: EgressFirewall
 metadata:
@@ -31,11 +30,28 @@ spec:
     - type: Allow
       to:
         dnsName: prod.download.desktop.kiro.dev
-    # TODO(C5): fill in from docs/research/kiro-egress.md -- Kiro auth,
-    # agent/service and telemetry endpoints, one Allow rule each:
-    # - type: Allow
-    #   to:
-    #     dnsName: <kiro-endpoint-from-C5>
+    # From task C5 (docs/research/kiro-egress.md), measured 2026-12-08 with
+    # Kiro IDE 1.6.42, AWS Builder ID sign-in, region us-east-1:
+    # AWS SSO OIDC: Builder ID sign-in and token refresh from the remote window.
+    - type: Allow
+      to:
+        dnsName: oidc.us-east-1.amazonaws.com
+    # Kiro sign-in web app.
+    - type: Allow
+      to:
+        dnsName: app.kiro.dev
+    # Kiro service APIs used by the agent (profile/management and runtime).
+    - type: Allow
+      to:
+        dnsName: management.us-east-1.kiro.dev
+    - type: Allow
+      to:
+        dnsName: runtime.us-east-1.kiro.dev
+    # Telemetry. Optional: block it if the customer disables Kiro telemetry,
+    # but first test that the agent still works without it.
+    - type: Allow
+      to:
+        dnsName: telemetry.us-east-1.kiro.dev
     # Allowlist catch-all: deny everything not allowed above.
     - type: Deny
       to:

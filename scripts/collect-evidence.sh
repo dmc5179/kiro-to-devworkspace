@@ -217,7 +217,7 @@ sed -E -i 's/[^[:space:]]*[Tt]oken[^[:space:]]*/<redacted>/g' "$OUTDIR/ps.txt"
 
 # shellcheck disable=SC2016  # expanded by the remote shell, see above
 run_exec kiro-server.txt "exec: kiro-server.txt" \
-  'ls -la "$HOME/.kiro-server" 2>/dev/null; ls -la "$HOME/.kiro-server/bin" 2>/dev/null; du -sh "$HOME/.kiro-server" 2>/dev/null; true'
+  'for d in "$HOME/.kiro-server" "$HOME/.kiro-ssh"; do [ -d "$d" ] && { echo "== $d"; ls -la "$d"; ls -la "$d/bin" 2>/dev/null; du -sh "$d"; }; done; true'
 
 # shellcheck disable=SC2016  # expanded by the remote shell, see above
 run_exec home.txt "exec: home.txt" \
@@ -238,9 +238,9 @@ run_exec limits.txt "exec: limits.txt" \
 # --- 5. Derived findings -----------------------------------------------------
 
 if [[ -s "$OUTDIR/kiro-server.txt" ]] && ! grep -qi "no such file" "$OUTDIR/kiro-server.txt" 2>/dev/null; then
-  add_row "kiro-server (~/.kiro-server)" "installed" "PASS"
+  add_row "Kiro REH (~/.kiro-server or ~/.kiro-ssh)" "installed" "PASS"
 else
-  add_row "kiro-server (~/.kiro-server)" "not found (Connector REH not installed yet?)" "WARN"
+  add_row "Kiro REH (~/.kiro-server or ~/.kiro-ssh)" "not found (Connector REH not installed yet?)" "WARN"
 fi
 
 if grep -q "absent" "$OUTDIR/token-presence.txt" 2>/dev/null; then

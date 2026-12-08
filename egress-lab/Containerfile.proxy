@@ -1,0 +1,17 @@
+# Logging egress proxy for the Kiro egress lab.
+# Base: UBI 9 minimal (pinned). squid 5.5 is in the UBI AppStream repo
+# (ubi-9-appstream-rpms) and installs without RHEL entitlements, so no
+# docker.io image is needed and the whole lab stays Red Hat based.
+FROM registry.access.redhat.com/ubi9/ubi-minimal@sha256:ad46a275b07f104fed21342bb7c84928d966aaf1d3dd280e384f734b6db8ad8d
+
+RUN microdnf --setopt=install_weak_deps=0 --setopt=tsflags=nodocs install -y squid \
+ && microdnf clean all \
+ && rm -rf /var/cache/dnf
+
+COPY entrypoint-proxy.sh /opt/egress-lab/entrypoint.sh
+COPY squid.conf.tmpl /opt/egress-lab/squid.conf.tmpl
+RUN chmod 755 /opt/egress-lab/entrypoint.sh
+
+EXPOSE 3128
+USER root
+ENTRYPOINT ["/opt/egress-lab/entrypoint.sh"]
