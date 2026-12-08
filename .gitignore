@@ -1,5 +1,6 @@
 # Saved reference material, not part of the project
 *.pdf
+*.tar.gz
 
 # Local environment / credentials
 .env
