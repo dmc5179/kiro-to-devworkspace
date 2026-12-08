@@ -1,13 +1,18 @@
 # Kiro to OpenShift Dev Spaces
 
-Scripts to provision an OpenShift DevWorkspace wired to the **Kiro (desktop)
-(SSH)** editor, and optionally an Amazon WorkSpaces desktop to run the Kiro
-client from.
+Scripts to provision an OpenShift DevWorkspace for a local **Kiro** desktop,
+and optionally an Amazon WorkSpaces desktop to run the Kiro client from.
 
-The OpenShift half follows a real, shipped Dev Spaces feature — Technology
-Preview since 3.26. The AWS half does not; see
-[docs/findings.md](docs/findings.md) for exactly which parts Red Hat stands
-behind.
+Kiro attaches to a workspace one of two ways (updated 2026-12-08). The **Dev
+Spaces Connector extension** (`redhat.devspaces-remote-connector`, Technology
+Preview since 3.29) connects over Kubernetes exec and port-forward and needs
+no Kiro editor tile, sshd or landing page — only desktop access to the
+OpenShift API server; it is the primary focus of the test plan. The **Kiro
+(desktop) (SSH) editor** (Technology Preview since 3.26, still TP in 3.31.5)
+is what the provisioning scripts below set up. The plan for proving both is
+[docs/phase3-test-plan.md](docs/phase3-test-plan.md); the comparison table and
+the data-flow findings are in
+[docs/findings.md](docs/findings.md).
 
 ## Architecture
 
@@ -27,16 +32,19 @@ behind.
 
 Kiro runs **on a desktop**, never in the cluster. The workspace needs no sshd
 sidecar — Dev Spaces injects one when the Kiro editor definition is applied as
-a contribution.
+a contribution. The diagram shows the **SSH path**; the Connector path uses
+Kubernetes exec and port-forward instead, with no sshd, landing page or editor
+tile involved.
 
 ## Prerequisites
 
 | | |
 |---|---|
-| OpenShift Dev Spaces | **3.26+** (editor tile introduced in 3.26) |
-| Local tooling | `oc`, `jq`, `yq`; plus `aws` for the WorkSpaces script |
-| Kiro | Installed on the desktop, signed in with an **AWS Builder ID** |
-| Kiro extensions | DevSpaces Local/Remote Support, Open Remote SSH |
+| OpenShift Dev Spaces | **3.26+** for the SSH editor tile; **3.29+** for the Connector extension and for external-OIDC clusters |
+| Kiro IDE | **Kiro 1.x** desktop on Linux, macOS or Windows, signed in with an **AWS Builder ID** (Kiro CLI is not needed) |
+| Kiro extensions | Connector path: `redhat.devspaces-remote-connector` (from OpenVSX). SSH path: DevSpaces Local/Remote Support (`redhat.devspaces-remote-ssh`) plus Open Remote SSH (`jeanp413.open-remote-ssh`) |
+| Local tooling | `oc`, `jq`, `yq`; `oc` **on the PATH is required for the SSH path** (`oc login`, `oc port-forward`); plus `aws` for the WorkSpaces script |
+| Network | Connector path: desktop → OpenShift API server (`:6443`) and a browser for OAuth. SSH path: desktop → cluster routes (443). Both paths: pod HTTPS egress to the hosts listed in [docs/research/kiro-egress.md](docs/research/kiro-egress.md) |
 | Licensing | Dev Spaces is included with OpenShift; Kiro is licensed separately |
 
 ## Usage
@@ -57,9 +65,9 @@ scripts/connect.sh --name my-workspace
 `provision.sh` chains into `connect.sh` on success, so step 3 is only needed
 when reconnecting later.
 
-Pin a real image before first use: `devfile/kiro-workspace.devfile.yaml` ships
-a placeholder UDI tag, and `preflight.sh` prints the tags your cluster actually
-references.
+The devfile pins `udi-rhel9` to the digest from the Dev Spaces **3.31.5**
+bundle (updated 2026-12-08), which also covers the UBI 9 SSH known issue
+CRW-11081. `preflight.sh` still prints the image tags your cluster references.
 
 ### Cluster setup
 
@@ -149,11 +157,21 @@ creating the workspace from the dashboard Editor Selector and then running
 ## Layout
 
 ```
-devfile/kiro-workspace.devfile.yaml   workspace definition (no sshd sidecar)
-scripts/lib.sh                        shared helpers, cluster discovery
+devfile/kiro-workspace.devfile.yaml   workspace definition (UDI pinned to the 3.31.5 digest; no sshd sidecar)
+scripts/lib.sh                        shared helpers, cluster discovery, editor-template transform
 scripts/preflight.sh                  version + editor + known-issue checks
 scripts/provision.sh                  create DevWorkspace, attach editor, wait
-scripts/connect.sh                    verify and print the Cluster URL
+scripts/connect.sh                    verify and print the connection URL
+scripts/cluster-setup.sh              one-command cluster setup (operator, CheCluster, htpasswd test user)
+scripts/devspaces-oidc-install.sh     install Dev Spaces on an external-OIDC cluster
+scripts/collect-evidence.sh           capture pod/SCC/limits/token-presence evidence for a test run
 scripts/aws-workspace.sh              optional Amazon WorkSpaces desktop
+cluster/                              CheCluster, subscription and EgressFirewall manifests
+egress-lab/                           local podman lab that measured the Kiro egress allowlist
+test/                                 offline bats tests (stub oc)
 docs/findings.md                      what Red Hat documents, and what it doesn't
+docs/phase3-test-plan.md              Connector-first Phase 3 test plan (C1–C20, S1–S5)
+docs/research/                        per-topic research notes behind findings.md
+docs/batch-b-rhoai-gqdxv.md           Batch B approval record for the external-OIDC lab cluster
+kiro-ide-install/install.sh           untracked: install the Kiro IDE 1.x on Linux
 ```

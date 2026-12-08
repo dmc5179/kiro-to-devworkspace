@@ -52,6 +52,18 @@ spec:
     - type: Allow
       to:
         dnsName: telemetry.us-east-1.kiro.dev
+    # Listed as required in Kiro's allowlist doc
+    # (https://kiro.dev/docs/privacy-and-security/firewalls/, read 2026-12-08)
+    # but NOT seen in the C5 lab session. Kept so token refresh and older code
+    # paths don't fail; C17 tests whether removing them breaks anything.
+    # Token exchange, refresh and logout.
+    - type: Allow
+      to:
+        dnsName: prod.us-east-1.auth.desktop.kiro.dev
+    # Legacy service endpoint ("must still be allowed until deprecated").
+    - type: Allow
+      to:
+        dnsName: q.us-east-1.amazonaws.com
     # Allowlist catch-all: deny everything not allowed above.
     - type: Deny
       to:
