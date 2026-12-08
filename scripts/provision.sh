@@ -17,6 +17,7 @@
 # is Technology Preview. If provisioning breaks after an upgrade, fall back to
 # the dashboard URL this script prints at the end.
 
+# shellcheck disable=SC1091  # resolved at runtime from BASH_SOURCE
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
 repo=""
@@ -54,25 +55,45 @@ info "Using editor: $editor_id"
 
 # --- 1. Materialise the editor as a DevWorkspaceTemplate --------------------
 
+# The landing-page container (che-code-sshd-kiro-page) reads CHE_DASHBOARD_URL
+# from its own environment when it builds the kiro:// handoff link. Only the
+# Dev Spaces dashboard injects that env (into every container component) when
+# it materialises the editor template, so a template created here must do the
+# same injection or the link degrades to url=undefined and
+# redhat.devspaces-remote-ssh aborts before `oc login`.
+# Root cause and evidence: docs/research/kiro-uri-url-undefined.md.
+
 template_name="${name}-kiro-editor"
 info "Creating DevWorkspaceTemplate $template_name in $user_ns"
 
 editor_devfile=$(get_editor_devfile "$ds_ns" "$editor_id") \
   || die "could not extract the devfile for editor '$editor_id' from $ds_ns."
 
-# The editor devfile's components/commands/events become the template spec.
-# oc accepts JSON, so there is no need to round-trip back to YAML.
-yaml2json <<<"$editor_devfile" \
-  | jq --arg tmpl "$template_name" '{
-      apiVersion: "workspace.devfile.io/v1alpha2",
-      kind: "DevWorkspaceTemplate",
-      metadata: {name: $tmpl},
-      spec: {
-        components: (.components // []),
-        commands:   (.commands // []),
-        events:     (.events // {})
-      }
-    }' \
+# Dashboard URL: env override first, else the CheCluster's .status.cheURL.
+dash_url="${DEVSPACES_DASHBOARD_URL:-}"
+if [[ -z "$dash_url" ]]; then
+  dash_url=$(dashboard_url "$ds_ns") || true
+fi
+[[ -n "$dash_url" ]] \
+  || die "could not determine the Dev Spaces dashboard URL (CheCluster .status.cheURL is unset or unreadable in namespace '$ds_ns'); set DEVSPACES_DASHBOARD_URL explicitly."
+
+# Console URL: env override first, else `oc whoami --show-console`. A failure
+# is non-fatal -- CLUSTER_CONSOLE_URL is a nicety on the landing page, not a
+# requirement -- so warn and leave it unset.
+console_url="${CLUSTER_CONSOLE_URL:-}"
+if [[ -z "$console_url" ]]; then
+  console_url=$(oc whoami --show-console 2>/dev/null) || true
+fi
+if [[ -z "$console_url" ]]; then
+  warn "could not determine the cluster console URL (oc whoami --show-console failed); CLUSTER_CONSOLE_URL will not be injected."
+fi
+
+# The editor devfile's components/commands/events become the template spec,
+# with CHE_DASHBOARD_URL / CLUSTER_CONSOLE_URL added to every container
+# component (editor_devfile_to_template does the injection). oc accepts JSON,
+# so there is no need to round-trip back to YAML.
+editor_devfile_to_template "$template_name" "$dash_url" "$console_url" \
+  <<<"$editor_devfile" \
   | oc apply -n "$user_ns" -f - >&2 \
   || die "failed to create the editor template."
 

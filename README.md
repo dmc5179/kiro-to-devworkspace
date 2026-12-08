@@ -98,6 +98,8 @@ Environment variables, all optional:
 | `DEVSPACES_NAMESPACE` | autodetected from the CheCluster | Where Dev Spaces is installed |
 | `WORKSPACE_NAME` | `kiro-workspace` | Default `--name` |
 | `KIRO_EDITOR_ID` | discovered from the cluster | Override if discovery picks wrong |
+| `DEVSPACES_DASHBOARD_URL` | CheCluster `.status.cheURL` | Dashboard URL injected as `CHE_DASHBOARD_URL` into every editor container; without it the `kiro://` handoff link carries `url=undefined` (see `docs/research/kiro-uri-url-undefined.md`) |
+| `CLUSTER_CONSOLE_URL` | `oc whoami --show-console` | Console URL injected as `CLUSTER_CONSOLE_URL`; left unset when it cannot be determined |
 
 ## Cluster prerequisites
 

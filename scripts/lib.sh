@@ -204,6 +204,52 @@ get_editor_devfile() {
   return 1
 }
 
+# --- editor template --------------------------------------------------------
+#
+# Turn an editor devfile (YAML or JSON on stdin) into a DevWorkspaceTemplate
+# JSON document, injecting the dashboard URL (and, when known, the console
+# URL) into every container component.
+#
+#   editor_devfile_to_template <template-name> <dashboard-url> [console-url]
+#
+# Why this injection exists: the Kiro (desktop) (SSH) editor's landing-page
+# container (che-code-sshd-kiro-page) builds its kiro:// handoff link from the
+# CHE_DASHBOARD_URL env var of that container. When the Dev Spaces dashboard
+# materialises the editor template it strips and re-adds CHE_DASHBOARD_URL (and
+# CLUSTER_CONSOLE_URL) on every component that has a .container; a template
+# created outside the dashboard carries none, the link degrades to
+# url=undefined, and redhat.devspaces-remote-ssh aborts before it ever runs
+# `oc login`. Root cause and evidence:
+# docs/research/kiro-uri-url-undefined.md.
+editor_devfile_to_template() {
+  local tmpl="$1" dash="$2" console="${3:-}"
+  yaml2json | jq \
+    --arg tmpl "$tmpl" \
+    --arg dash "$dash" \
+    --arg console "$console" '
+    {
+      apiVersion: "workspace.devfile.io/v1alpha2",
+      kind: "DevWorkspaceTemplate",
+      metadata: {name: $tmpl},
+      spec: {
+        components: ((.components // []) | map(
+          # Mirror the dashboard: only components that have a .container get
+          # the env; non-container components (volumes, plugins) pass through.
+          if has("container") then
+            .container.env =
+              ((.container.env // [])
+               | map(select(.name != "CHE_DASHBOARD_URL"
+                        and .name != "CLUSTER_CONSOLE_URL")))
+              + [{name: "CHE_DASHBOARD_URL", value: $dash}]
+              + (if $console == "" then []
+                 else [{name: "CLUSTER_CONSOLE_URL", value: $console}] end)
+          else . end)),
+        commands: (.commands // []),
+        events:   (.events // {})
+      }
+    }'
+}
+
 # Universal Developer Image refs, read from the operator CSV's relatedImages
 # (authoritative and digest-pinned) rather than scraped from the CheCluster.
 list_udi_images() {

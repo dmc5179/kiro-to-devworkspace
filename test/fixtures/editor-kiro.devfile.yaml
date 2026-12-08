@@ -1,0 +1,36 @@
+---
+# Offline fixture modeled on the real "Kiro (desktop) (SSH)" editor definition
+# from the editors-definitions ConfigMap (Dev Spaces 3.30.x). The image digest
+# is a stub; only its presence and shape matter to the tests.
+schemaVersion: 2.2.0
+metadata:
+  name: che-incubator_che-code-sshd-kiro_latest
+  attributes:
+    publisher: che-incubator
+    version: latest
+components:
+  - name: che-code-sshd-kiro
+    container:
+      image: registry.redhat.io/devspaces/code-sshd-rhel9@sha256:76d8e2f14a91b0c3d5f6a7b8c9d0e1f2a3b4c5d6e7f8091a2b3c4d5e6f70819a
+      memoryLimit: 1024Mi
+      env:
+        - name: CODE_CLIENT_IMAGE
+          value: registry.redhat.io/devspaces/code-rhel9:latest
+        - name: CHE_DASHBOARD_URL
+          value: https://wrong-legacy-value.example.com
+  - name: che-code-sshd-kiro-page
+    container:
+      image: registry.redhat.io/devspaces/code-sshd-rhel9@sha256:76d8e2f14a91b0c3d5f6a7b8c9d0e1f2a3b4c5d6e7f8091a2b3c4d5e6f70819a
+      command: ["sh", "-c", "/sshd-staging/sshd.init code kiro"]
+      memoryLimit: 128Mi
+  - name: kiro-state
+    volume:
+      size: 2Gi
+commands:
+  - id: init-sshd
+    exec:
+      component: che-code-sshd-kiro-page
+      commandLine: /sshd-staging/sshd.init code kiro
+events:
+  postStart:
+    - init-sshd
