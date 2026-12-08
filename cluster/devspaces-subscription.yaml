@@ -9,6 +9,11 @@
 # Source: redhat-operators, channel "stable" (the GA channel; 3.31.x ships in
 # it). installPlanApproval is Automatic by default; it is written out so the
 # intent is explicit and an air-gapped mirror cannot silently downgrade it.
+#
+# scripts/devspaces-oidc-install.sh (shared clusters) overrides this at apply
+# time: its own namespace and OperatorGroup, installPlanApproval Manual, and a
+# pinned startingCSV, so a namespace-wide install plan can't bundle other
+# operators' pending upgrades.
 apiVersion: operators.coreos.com/v1alpha1
 kind: Subscription
 metadata:

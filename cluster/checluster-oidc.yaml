@@ -1,0 +1,41 @@
+---
+# CheCluster for a cluster that uses external OIDC (no OpenShift OAuth server).
+# Follows Red Hat OpenShift Dev Spaces 3.31 "Deploy using an external identity
+# provider" (install-proc_installing_dev_spaces_on_openshift_with_keycloak_as_oidc).
+# The docs apply these fields as a `dsc server:deploy --che-operator-cr-patch-yaml`
+# patch; this repo applies the same fields as a CheCluster through OLM instead
+# (dsc is not installed here). scripts/devspaces-oidc-install.sh substitutes
+# ISSUER_URL before applying.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: openshift-devspaces
+---
+apiVersion: org.eclipse.che/v2
+kind: CheCluster
+metadata:
+  name: devspaces
+  namespace: openshift-devspaces
+spec:
+  devEnvironments:
+    # Without this, workspace pods request SETUID/SETGID and are rejected by
+    # restricted-v2 SCC admission (see docs/findings.md).
+    disableContainerBuildCapabilities: true
+    # Idle after 30 min without activity; no hard run limit. Exercised in C16.
+    secondsOfInactivityBeforeIdling: 1800
+    secondsOfRunBeforeIdling: -1
+  networking:
+    auth:
+      # Confidential Keycloak client created in the OpenShift sign-in realm.
+      oAuthClientName: devspaces
+      # Secret in openshift-devspaces holding key oAuthSecret.
+      oAuthSecret: devspaces-oidc-client-secret
+      gateway:
+        oAuthProxy:
+          cookieExpireSeconds: 300
+        deployment:
+          containers:
+            - name: oauth-proxy
+              env:
+                - name: OAUTH2_PROXY_BACKEND_LOGOUT_URL
+                  value: "ISSUER_URL/protocol/openid-connect/logout?id_token_hint={id_token}"
