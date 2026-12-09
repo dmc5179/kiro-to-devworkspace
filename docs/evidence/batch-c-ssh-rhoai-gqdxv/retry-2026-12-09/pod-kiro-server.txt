@@ -1,0 +1,36 @@
+== ~/.sshd_profile tail
+export PATH=$PATH:$HOME/bin
+unset LD_LIBRARY_PATH  # Batch C workaround for CRW-14596
+== processes
+     39 user           11:43 sshd: /sshd/ubi9/sshd -D -f /var/tmp/ssh/sshd_config -E /tmp/sshd.log [listener] 0 of 10-100 startups
+    199 user           11:41 /sshd/ubi9/machine-exec --url 127.0.0.1:3333
+   5034 user           02:11 sshd-session: user [priv]
+   5036 user           02:11 sshd-session: user@notty
+   5241 user           02:09 sh /home/user/.kiro-server/bin/6288901a51b6052d20cab8352e289898f9bc2961/bin/kiro-server --start-server --host=127.0.0.1 --port=0 --connection-token-file /home/user/.kiro-s
+   5258 user           02:09 /home/user/.kiro-server/bin/6288901a51b6052d20cab8352e289898f9bc2961/node /home/user/.kiro-server/bin/6288901a51b6052d20cab8352e289898f9bc2961/out/server-main.js --start-s
+   5325 user           02:08 /home/user/.kiro-server/bin/6288901a51b6052d20cab8352e289898f9bc2961/node --dns-result-order=ipv4first /home/user/.kiro-server/bin/6288901a51b6052d20cab8352e289898f9bc2961
+   5375 user           02:06 /home/user/.kiro-server/bin/6288901a51b6052d20cab8352e289898f9bc2961/node /home/user/.kiro-server/bin/6288901a51b6052d20cab8352e289898f9bc2961/out/bootstrap-fork --type=fi
+== server log
+Server bound to 127.0.0.1:40559 (IPv4)
+Extension host agent listening on 40559
+
+[14:52:26] 
+
+
+
+
+[reconnection-grace-time] No CLI argument provided, using default: 10800000ms (10800s)
+[14:52:26] [AgentHostChannel] Registered lazy IPC channel 'agentHostProxy' (upstream: /tmp/vscode-ipc-2665ace7-c964-4e16-a3b0-b62b0675975b.sock)
+[14:52:26] Extension host agent started.
+[14:52:26] Started initializing default profile extensions in extensions installation folder. file:///home/user/.kiro-server/extensions
+[14:52:26] Completed initializing default profile extensions in extensions installation folder. file:///home/user/.kiro-server/extensions
+[14:52:26] [127.0.0.1][e05e0eab][ManagementConnection] New connection established.
+[14:52:26] [127.0.0.1][c4fe1602][ExtensionHostConnection] New connection established.
+[14:52:26] [127.0.0.1][c4fe1602][ExtensionHostConnection] Starting extension host process...
+[14:52:26] [127.0.0.1][c4fe1602][ExtensionHostConnection] <5325> Launched Extension Host Process.
+[14:52:26] [127.0.0.1][c4fe1602][ExtensionHostConnection] <5325> [reconnection-grace-time] Extension host: read VSCODE_RECONNECTION_GRACE_TIME=10800000ms (10800s)
+
+[14:52:27] [127.0.0.1][c4fe1602][ExtensionHostConnection] <5325><stderr> /bin/sh: line 1: hostname: command not found
+
+[14:52:34] [127.0.0.1][c4fe1602][ExtensionHostConnection] <5325><stderr> Cannot open directory /local/p4clients/pkgbuild-const/workspace/src/NodeJSOpenssl/build/private/install/ssl/certs to load OpenSSL certificates.
+

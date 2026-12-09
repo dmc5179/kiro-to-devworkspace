@@ -1,0 +1,5 @@
+total 4
+-rw-r--r--. 1 1001080000 1001080000 12 Dec  9 15:05 hello.txt
+== content
+dan was here
+/dev/nvme1n1    9.8G  902M  8.9G  10% /projects

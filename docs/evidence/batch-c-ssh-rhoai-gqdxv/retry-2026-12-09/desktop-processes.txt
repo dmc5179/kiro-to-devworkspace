@@ -1,0 +1,5 @@
+== local Kiro main processes
+2456113 ~/.local/share/kiro/kiro
+== oc port-forward
+2474203 2456884 ~/.kiro/extensions/redhat.devspaces-remote-ssh-0.7.2-linux-x64/out/oc/linux-x64/oc port-forward -n devspaces-user1-devspaces workspacef8b9651e48f0443b-67c8b74b4-4dn6l 56747:2022
+KUBECONFIG=~/.kube/rhoai-gqdxv-devspaces-user1.kubeconfig

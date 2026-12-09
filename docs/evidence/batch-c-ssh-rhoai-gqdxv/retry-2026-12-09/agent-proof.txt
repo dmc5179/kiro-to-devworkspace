@@ -1,0 +1,18 @@
+== /projects/kiro-test
+total 8
+-rw-rw-r--. 1 1001080000 1001080000 12 Dec  9 15:05 hello.txt
+-rw-r--r--. 1 1001080000 1001080000 23 Dec  9 15:41 hello_world.py
+== hello_world.py
+print("Hello, World!")
+== run in pod
+Hello, World!
+== where is HOME
+/dev/nvme1n1    9.8G  903M  8.9G  10% /home/user
+== outbound connections from kiro processes
+      1 00000000000000000000000001000000:07E6
+      1 00000000000000000000000001000000:EA0E
+      1 0100007F:8B42
+      1 0100007F:A411
+      2 0100007F:AD4B
+      1 0100007F:E7DE
+      1 0100007F:E7E6

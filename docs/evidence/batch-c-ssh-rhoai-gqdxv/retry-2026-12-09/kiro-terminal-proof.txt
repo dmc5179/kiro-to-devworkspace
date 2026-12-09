@@ -1,0 +1,6 @@
+# Typed by Dan in the Kiro 1.6.42 remote window terminal (SSH: empty-02q9), 2026-12-09
+$ uname -n; id; echo "LD=${LD_LIBRARY_PATH-unset}"; pwd
+workspacef8b9651e48f0443b-67c8b74b4-4dn6l
+uid=1001080000(user) gid=0(root) groups=0(root),1001080000
+LD=unset
+/home/user

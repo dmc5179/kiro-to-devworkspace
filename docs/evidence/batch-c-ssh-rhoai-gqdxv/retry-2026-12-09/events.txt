@@ -1,0 +1,21 @@
+LAST SEEN   TYPE     REASON                   OBJECT                                           MESSAGE
+11m         Normal   Scheduled                pod/workspacef8b9651e48f0443b-67c8b74b4-4dn6l    Successfully assigned devspaces-user1-devspaces/workspacef8b9651e48f0443b-67c8b74b4-4dn6l to worker-a.compute.internal
+11m         Normal   ScalingReplicaSet        deployment/workspacef8b9651e48f0443b             Scaled up replica set workspacef8b9651e48f0443b-67c8b74b4 from 0 to 1
+11m         Normal   SuccessfulCreate         replicaset/workspacef8b9651e48f0443b-67c8b74b4   Created pod: workspacef8b9651e48f0443b-67c8b74b4-4dn6l
+11m         Normal   SuccessfulAttachVolume   pod/workspacef8b9651e48f0443b-67c8b74b4-4dn6l    AttachVolume.Attach succeeded for volume "pvc-b8c259ed-4585-41e6-b936-478af5e87df8"
+11m         Normal   AddedInterface           pod/workspacef8b9651e48f0443b-67c8b74b4-4dn6l    Add eth0 [10.128.2.38/23] from ovn-kubernetes
+11m         Normal   Pulling                  pod/workspacef8b9651e48f0443b-67c8b74b4-4dn6l    Pulling image "registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a"
+11m         Normal   Pulled                   pod/workspacef8b9651e48f0443b-67c8b74b4-4dn6l    Successfully pulled image "registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a" in 1.927s (1.927s including waiting). Image size: 4933020647 bytes.
+11m         Normal   Created                  pod/workspacef8b9651e48f0443b-67c8b74b4-4dn6l    Container created
+11m         Normal   Started                  pod/workspacef8b9651e48f0443b-67c8b74b4-4dn6l    Container started
+11m         Normal   Pulling                  pod/workspacef8b9651e48f0443b-67c8b74b4-4dn6l    Pulling image "registry.redhat.io/devspaces/code-sshd-rhel9@sha256:76d812af53e07e2f8b0cf958d4d8a2d443d0d8b73ef968316ea8366175c9920c"
+11m         Normal   Started                  pod/workspacef8b9651e48f0443b-67c8b74b4-4dn6l    Container started
+11m         Normal   Pulling                  pod/workspacef8b9651e48f0443b-67c8b74b4-4dn6l    Pulling image "registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a"
+11m         Normal   Created                  pod/workspacef8b9651e48f0443b-67c8b74b4-4dn6l    Container created
+11m         Normal   Pulled                   pod/workspacef8b9651e48f0443b-67c8b74b4-4dn6l    Successfully pulled image "registry.redhat.io/devspaces/code-sshd-rhel9@sha256:76d812af53e07e2f8b0cf958d4d8a2d443d0d8b73ef968316ea8366175c9920c" in 3.975s (3.975s including waiting). Image size: 390865738 bytes.
+11m         Normal   Pulled                   pod/workspacef8b9651e48f0443b-67c8b74b4-4dn6l    Successfully pulled image "registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a" in 1.143s (1.143s including waiting). Image size: 4933020647 bytes.
+11m         Normal   Created                  pod/workspacef8b9651e48f0443b-67c8b74b4-4dn6l    Container created
+11m         Normal   Started                  pod/workspacef8b9651e48f0443b-67c8b74b4-4dn6l    Container started
+11m         Normal   Pulled                   pod/workspacef8b9651e48f0443b-67c8b74b4-4dn6l    Container image "registry.redhat.io/devspaces/traefik-rhel9@sha256:54df5cd37cad42e58ac2bd64266cfb30d097ad8eeddcf6fb331d3cc4c308a065" already present on machine and can be accessed by the pod
+11m         Normal   Created                  pod/workspacef8b9651e48f0443b-67c8b74b4-4dn6l    Container created
+11m         Normal   Started                  pod/workspacef8b9651e48f0443b-67c8b74b4-4dn6l    Container started
