@@ -1,0 +1,37 @@
+== /home/user/.kiro-server/.6288901a51b6052d20cab8352e289898f9bc2961.log
+/home/user/.kiro-server/bin/6288901a51b6052d20cab8352e289898f9bc2961/node: /usr/lib64/libstdc++.so.6: version `GLIBCXX_3.4.30' not found (required by /home/user/.kiro-server/bin/6288901a51b6052d20cab8352e289898f9bc2961/node)
+== sshd.start lines 70-90
+# Common tools needed to set up service
+mkdir -p $HOME/bin
+cp $sshd_libdir/tar $sshd_libdir/gzip $sshd_libdir/which $HOME/bin/
+
+# Set up environment variables injected into PID 1 (.profile & .bashrc)
+# Each file is validated independently, so a missing source line in either one
+# (or a deleted .sshd_profile) is repaired instead of skipping the whole block.
+for rc in $HOME/.profile $HOME/.bashrc; do
+  if ! grep -qsF '.sshd_profile' "$rc"; then
+    echo 'source $HOME/.sshd_profile' >> "$rc"
+  fi
+done
+
+env | sed -e 's|^|export |' -e 's|=|="|' -e 's|$|"|' > $HOME/.sshd_profile
+echo 'export PATH=$PATH:$HOME/bin' >> $HOME/.sshd_profile
+
+# Configure SSHD as non-root user
+
+mkdir /var/tmp/ssh
+chmod 755 /var/tmp/ssh
+
+== ldd
+/home/user/.kiro-server/bin/6288901a51b6052d20cab8352e289898f9bc2961//node: /usr/lib64/libstdc++.so.6: version `GLIBCXX_3.4.30' not found (required by /home/user/.kiro-server/bin/6288901a51b6052d20cab8352e289898f9bc2961//node)
+	linux-vdso.so.1 (0x00007ffff0abf000)
+	librt.so.1 => /usr/lib64/librt.so.1 (0x00007f9601ba5000)
+	libdl.so.2 => /usr/lib64/libdl.so.2 (0x00007f9601ba0000)
+	libstdc++.so.6 => /usr/lib64/libstdc++.so.6 (0x00007f9601977000)
+	libm.so.6 => /usr/lib64/libm.so.6 (0x00007f960189a000)
+	libgcc_s.so.1 => /usr/lib64/libgcc_s.so.1 (0x00007f960187b000)
+	libpthread.so.0 => /usr/lib64/libpthread.so.0 (0x00007f9601876000)
+	libc.so.6 => /usr/lib64/libc.so.6 (0x00007f960166b000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f9601bac000)
+== without LD_LIBRARY_PATH
+v24.22.1

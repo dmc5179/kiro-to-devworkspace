@@ -1,0 +1,25 @@
+LAST SEEN   TYPE     REASON                   OBJECT                                           MESSAGE
+9m48s       Normal   WaitForFirstConsumer     persistentvolumeclaim/claim-devworkspace         waiting for first consumer to be created before binding
+9m47s       Normal   Provisioning             persistentvolumeclaim/claim-devworkspace         External provisioner is provisioning volume for claim "devspaces-user1-devspaces/claim-devworkspace"
+9m47s       Normal   ExternalProvisioning     persistentvolumeclaim/claim-devworkspace         Waiting for a volume to be created either by the external provisioner 'ebs.csi.aws.com' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+9m47s       Normal   SuccessfulCreate         replicaset/workspacef8b9651e48f0443b-67c8b74b4   Created pod: workspacef8b9651e48f0443b-67c8b74b4-6zgvz
+9m47s       Normal   ScalingReplicaSet        deployment/workspacef8b9651e48f0443b             Scaled up replica set workspacef8b9651e48f0443b-67c8b74b4 from 0 to 1
+9m45s       Normal   ProvisioningSucceeded    persistentvolumeclaim/claim-devworkspace         Successfully provisioned volume pvc-b8c259ed-4585-41e6-b936-478af5e87df8
+9m44s       Normal   Scheduled                pod/workspacef8b9651e48f0443b-67c8b74b4-6zgvz    Successfully assigned devspaces-user1-devspaces/workspacef8b9651e48f0443b-67c8b74b4-6zgvz to worker-a.compute.internal
+9m42s       Normal   SuccessfulAttachVolume   pod/workspacef8b9651e48f0443b-67c8b74b4-6zgvz    AttachVolume.Attach succeeded for volume "pvc-b8c259ed-4585-41e6-b936-478af5e87df8"
+9m37s       Normal   AddedInterface           pod/workspacef8b9651e48f0443b-67c8b74b4-6zgvz    Add eth0 [10.128.2.138/23] from ovn-kubernetes
+9m37s       Normal   Pulling                  pod/workspacef8b9651e48f0443b-67c8b74b4-6zgvz    Pulling image "registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a"
+8m40s       Normal   Created                  pod/workspacef8b9651e48f0443b-67c8b74b4-6zgvz    Container created
+8m40s       Normal   Started                  pod/workspacef8b9651e48f0443b-67c8b74b4-6zgvz    Container started
+8m40s       Normal   Pulled                   pod/workspacef8b9651e48f0443b-67c8b74b4-6zgvz    Successfully pulled image "registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a" in 56.681s (56.681s including waiting). Image size: 4933020647 bytes.
+8m39s       Normal   Pulling                  pod/workspacef8b9651e48f0443b-67c8b74b4-6zgvz    Pulling image "registry.redhat.io/devspaces/code-sshd-rhel9@sha256:76d812af53e07e2f8b0cf958d4d8a2d443d0d8b73ef968316ea8366175c9920c"
+8m33s       Normal   Pulled                   pod/workspacef8b9651e48f0443b-67c8b74b4-6zgvz    Successfully pulled image "registry.redhat.io/devspaces/code-sshd-rhel9@sha256:76d812af53e07e2f8b0cf958d4d8a2d443d0d8b73ef968316ea8366175c9920c" in 5.351s (5.351s including waiting). Image size: 390865738 bytes.
+8m33s       Normal   Pulling                  pod/workspacef8b9651e48f0443b-67c8b74b4-6zgvz    Pulling image "registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a"
+8m33s       Normal   Started                  pod/workspacef8b9651e48f0443b-67c8b74b4-6zgvz    Container started
+8m33s       Normal   Created                  pod/workspacef8b9651e48f0443b-67c8b74b4-6zgvz    Container created
+8m32s       Normal   Pulled                   pod/workspacef8b9651e48f0443b-67c8b74b4-6zgvz    Successfully pulled image "registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a" in 1.462s (1.462s including waiting). Image size: 4933020647 bytes.
+8m31s       Normal   Created                  pod/workspacef8b9651e48f0443b-67c8b74b4-6zgvz    Container created
+8m31s       Normal   Started                  pod/workspacef8b9651e48f0443b-67c8b74b4-6zgvz    Container started
+8m31s       Normal   Pulled                   pod/workspacef8b9651e48f0443b-67c8b74b4-6zgvz    Container image "registry.redhat.io/devspaces/traefik-rhel9@sha256:54df5cd37cad42e58ac2bd64266cfb30d097ad8eeddcf6fb331d3cc4c308a065" already present on machine and can be accessed by the pod
+8m31s       Normal   Created                  pod/workspacef8b9651e48f0443b-67c8b74b4-6zgvz    Container created
+8m31s       Normal   Started                  pod/workspacef8b9651e48f0443b-67c8b74b4-6zgvz    Container started

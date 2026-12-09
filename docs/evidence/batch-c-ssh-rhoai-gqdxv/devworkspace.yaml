@@ -1,0 +1,92 @@
+apiVersion: v1
+items:
+- apiVersion: workspace.devfile.io/v1alpha2
+  kind: DevWorkspace
+  metadata:
+    annotations:
+      che.eclipse.org/che-editor: che-incubator/che-code-sshd-kiro/latest
+      che.eclipse.org/devfile: |
+        schemaVersion: 2.2.0
+        metadata:
+          generateName: empty
+      che.eclipse.org/devfile-source: |
+        url:
+          location: >-
+            https://devspaces.apps.cluster.example.com/dashboard/devfile-registry/devfiles/empty.yaml
+        factory:
+          params: >-
+            che-editor=che-incubator/che-code-sshd-kiro/latest&storageType=per-user&url=https://devspaces.apps.cluster.example.com/dashboard/devfile-registry/devfiles/empty.yaml
+      che.eclipse.org/last-updated-timestamp: "2026-12-09T00:34:18.125Z"
+      controller.devfile.io/started-at: "1796776539016"
+      controller.devfile.io/validated-kubernetes-resources: '[]'
+      controller.devfile.io/validated-scc: ""
+    creationTimestamp: "2026-12-09T00:34:17Z"
+    finalizers:
+    - storage.controller.devfile.io
+    - rbac.controller.devfile.io
+    generation: 3
+    labels:
+      controller.devfile.io/creator: fc9dd291-2650-4bd4-8cf3-65a7d46439b3
+      kubernetes.io/metadata.name: empty-02q9
+    name: empty-02q9
+    namespace: devspaces-user1-devspaces
+    resourceVersion: "4472060"
+    uid: f8b9651e-48f0-443b-a3a4-93432b4549e1
+  spec:
+    contributions:
+    - kubernetes:
+        name: che-code-sshd-kiro-empty-02q9
+      name: editor
+    routingClass: che
+    started: true
+    template:
+      attributes:
+        controller.devfile.io/devworkspace-config:
+          name: devworkspace-config
+          namespace: openshift-devspaces
+        controller.devfile.io/storage-type: per-user
+      components:
+      - container:
+          image: registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a
+          sourceMapping: /projects
+        name: universal-developer-image
+  status:
+    conditions:
+    - lastTransitionTime: "2026-12-09T00:34:18Z"
+      message: DevWorkspace is starting
+      status: "True"
+      type: Started
+    - lastTransitionTime: "2026-12-09T00:34:18Z"
+      message: Resolved plugins and parents from DevWorkspace
+      status: "True"
+      type: DevWorkspaceResolved
+    - lastTransitionTime: "2026-12-09T00:34:18Z"
+      message: Storage ready
+      status: "True"
+      type: StorageReady
+    - lastTransitionTime: "2026-12-09T00:34:19Z"
+      message: Networking ready
+      status: "True"
+      type: RoutingReady
+    - lastTransitionTime: "2026-12-09T00:34:19Z"
+      message: DevWorkspace serviceaccount ready
+      status: "True"
+      type: ServiceAccountReady
+    - lastTransitionTime: "2026-12-09T00:34:19Z"
+      message: DevWorkspace secrets ready
+      status: "True"
+      type: PullSecretsReady
+    - lastTransitionTime: "2026-12-09T00:35:35Z"
+      message: DevWorkspace deployment ready
+      status: "True"
+      type: DeploymentReady
+    - lastTransitionTime: "2026-12-09T00:35:39Z"
+      status: "True"
+      type: Ready
+    devworkspaceId: workspacef8b9651e48f0443b
+    mainUrl: https://devspaces.apps.cluster.example.com/devspaces-user1/empty-02q9/3400/
+    message: https://devspaces.apps.cluster.example.com/devspaces-user1/empty-02q9/3400/
+    phase: Running
+kind: List
+metadata:
+  resourceVersion: ""
