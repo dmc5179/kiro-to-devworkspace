@@ -19,3 +19,6 @@ docs/jira-drafts/
 # Full cluster-scoped inventories from devspaces-oidc-install.sh stay local (shared clusters)
 docs/evidence/**/cluster-scoped-before-*.txt
 docs/evidence/**/cluster-scoped-after-*.txt
+
+# Local-only notes that must never be published (restricted Jira, lab details). Mode 700.
+private/

@@ -39,6 +39,8 @@ Background research on positioning (Dev Spaces vs. Kiro vs. Codex demo scenarios
 - Read `.status.mainUrl`; never construct the workspace URL.
 - `kubeconfig` and `*.local` are gitignored and hold short-lived test-cluster credentials. Never
   commit them.
+- `private/` (gitignored, mode 700) holds local-only notes that must never be published. Read it
+  before Jira or security work; never copy its content into tracked files. The repo is public.
 - Distinguish in docs between **documented by Red Hat**, **documented by AWS only**, and
   **inferred by this repo**. `docs/findings.md` is the place for that.
 
@@ -70,14 +72,15 @@ Background research on positioning (Dev Spaces vs. Kiro vs. Codex demo scenarios
   | Issue | What it says | Status |
   |---|---|---|
   | CRW-10237 | **Kiro editor GA**, removing the TP label from the tile | Closed; fix version **3.32.0.GA**; validated in CRW-14491 |
-  | CRW-14596 | Bug, regression: **Kiro SSH local-to-remote fails with Kiro 1.4.121 or newer** (`server did not start successfully` under `~/.kiro-server`); tested on DS 3.32.0 RC with Kiro 1.6.8 | New, in the current sprint; fixes in che-code PRs #870/#871. Expect our Kiro 1.6.42 on 3.31.5 to hit it at the server-start step |
+  | CRW-14596 | Bug, regression: **Kiro SSH local-to-remote fails with Kiro 1.4.121 or newer** (`server did not start successfully` under `~/.kiro-server`); tested on DS 3.32.0 RC with Kiro 1.6.8 | Closed, fixed in 3.32.0.GA (che-code PRs #870/#871). Hit on 3.31.5 with Kiro 1.6.42; workaround `unset LD_LIBRARY_PATH` (see the how-to; posted as a CRW-14596 comment 2026-12-09) |
   | CRW-11858 | Epic: **deprecate the SSH-based local-to-remote workflow** in favour of the direct-connection (Connector) extension | New, fix version 3.x |
   | CRW-13021 | Kiro landing page points users to the SSH-less connection | Done, 3.32.0 |
   | CRW-14198 | `chectl workspace` commands (list, create, connect over SSH, `--auth`), replacing devspaces-cli-connector | 3.32.0 |
   | CRW-14511 | Workspace kubeconfig token not refreshed under external OIDC (`oc` stops after about 5 min) | New |
 
-  **No issue covers the Connector on external-OIDC clusters.** The closest is CRW-9763 (Dev Spaces
-  external IdP), which is closed. Filing one is pending Dan's decision.
+  **No existing issue covered the Connector on external-OIDC clusters.** The closest was CRW-9763 (Dev Spaces
+  external IdP), which is closed. Filed as **CRW-15054** (Feature Request, 2026-12-09). CRW-14596
+  is now Closed, fixed in 3.32.0.GA.
 
 ## Kiro-side requirements (kiro.dev/docs, checked 2026-12-07)
 
@@ -134,8 +137,8 @@ Background research on positioning (Dev Spaces vs. Kiro vs. Codex demo scenarios
       file edit on the PVC, and the Kiro agent creating and running code in the pod. Findings: the workspace
       idles while connected; the link uses the already-running Kiro's environment. Procedure:
       `docs/howto-kiro-ssh-external-oidc.md`; evidence `docs/evidence/batch-c-ssh-rhoai-gqdxv/`.
-- [ ] **Phase 3, Connector path:** blocked on external-OIDC clusters (Connector 0.11.1 can't sign in; FR
-      draft in `~/workspace/jira-drafts/`, not filed). Dan has ruled out a built-in-OAuth test cluster.
+- [ ] **Phase 3, Connector path:** blocked on external-OIDC clusters (Connector 0.11.1 can't sign in; Feature
+      Request CRW-15054 filed 2026-12-09). Dan has ruled out a built-in-OAuth test cluster.
 - [ ] Unresolved: a workspace created **by an ordinary user** in a user namespace returned 403
       **without** the oauth-proxy login page, while the admin-created workspace showed it. The
       suspected cause is the `che.eclipse.org/username` namespace annotation, but nobody confirmed it.

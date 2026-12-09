@@ -159,6 +159,18 @@ contribution wiring, which is inferred rather than documented. Fall back to
 creating the workspace from the dashboard Editor Selector and then running
 `connect.sh`.
 
+## Related Jira issues
+
+Public issues in the Red Hat OpenShift Dev Spaces (CRW) project, as of 2026-12-09.
+
+| Issue | What it covers | Status |
+|---|---|---|
+| [CRW-14596](https://redhat.atlassian.net/browse/CRW-14596) | Kiro SSH local-to-remote fails with Kiro 1.4.121 or newer (`server did not start successfully`) | Closed, fixed in 3.32.0.GA. The `unset LD_LIBRARY_PATH` workaround for 3.31.x is in a comment there and in the [how-to](docs/howto-kiro-ssh-external-oidc.md) |
+| [CRW-15054](https://redhat.atlassian.net/browse/CRW-15054) | Dev Spaces Connector can't sign in on clusters that use external OIDC authentication (feature request from this work) | Open |
+| [CRW-10237](https://redhat.atlassian.net/browse/CRW-10237) | Kiro editor GA (Technology Preview label removed) | Fixed in 3.32.0.GA |
+| [CRW-11858](https://redhat.atlassian.net/browse/CRW-11858) | Epic: deprecate the SSH-based local-to-remote workflow in favour of the Connector | Open |
+| [CRW-14511](https://redhat.atlassian.net/browse/CRW-14511) | Workspace kubeconfig token not refreshed under external OIDC | Open |
+
 ## Layout
 
 ```
