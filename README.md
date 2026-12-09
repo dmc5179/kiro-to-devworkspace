@@ -1,5 +1,10 @@
 # Kiro to OpenShift Dev Spaces
 
+> **Start here:** [docs/howto-kiro-ssh-external-oidc.md](docs/howto-kiro-ssh-external-oidc.md) is the
+> step-by-step procedure that worked end to end on 2026-12-09 (Kiro 1.6.42, Dev Spaces 3.31.5,
+> external-OIDC cluster): SSH path, with a workaround for CRW-14596. The Connector extension below
+> can't sign in on external-OIDC clusters.
+
 Scripts to provision an OpenShift DevWorkspace for a local **Kiro** desktop,
 and optionally an Amazon WorkSpaces desktop to run the Kiro client from.
 

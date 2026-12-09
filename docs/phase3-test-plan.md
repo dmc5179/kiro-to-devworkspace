@@ -128,5 +128,19 @@ test, a separate cluster with the built-in OAuth server, or both. Dan decides be
   - TLS prerequisite found along the way: default self-signed cluster certificates need
     `NODE_EXTRA_CA_CERTS`, or validation turned off.
 - Next options: a cluster with the built-in OAuth server for C10–C18 (option B in
-  `docs/research/cluster-survey-rhoai-gqdxv.md`), and/or the SSH path (S4) on this cluster, which tests
-  `oc login` with the OIDC exec plugin.
+  `docs/research/cluster-survey-rhoai-gqdxv.md`; Dan ruled this out on 2026-12-08), and/or the SSH path
+  (S4) on this cluster, which tests `oc login` with the OIDC exec plugin.
+
+### SSH path results on rhoai-gqdxv (Batch C), 2026-12-08/09
+
+| Check | Result | Evidence (`docs/evidence/batch-c-ssh-rhoai-gqdxv/`) |
+|---|---|---|
+| S4: OIDC `oc` login (exec plugin), port-forward, SSH into the pod | Pass | `retry-2026-12-09/desktop-processes.txt` |
+| S4: Kiro server starts | Fail as shipped (CRW-14596, `GLIBCXX_3.4.30 not found`); **pass with `unset LD_LIBRARY_PATH`** in `~/.sshd_profile` | `kiro-server-diagnosis.txt`, `retry-2026-12-09/pod-kiro-server.txt` |
+| C12 on SSH: terminal in the pod, file edit on the PVC | Pass | `retry-2026-12-09/kiro-terminal-proof.txt`, `file-edit-proof.txt` |
+| C13 on SSH: agent creates and runs code in the pod | Pass, no extra sign-in | `retry-2026-12-09/agent-proof.txt` |
+| C16 (partial): idling while connected | The workspace idled after 30 min while Kiro was connected | (observed; pod restarted) |
+| Reconnect via the link with no Kiro running | Fails: the browser starts Kiro with the desktop session's `KUBECONFIG` | (observed) |
+
+Not run: C14 audit-log check, C15 credential copy off, C16 limits and SCC proofs beyond `restricted-v2`
+in `pod.yaml`, C17 egress, C18 resilience.

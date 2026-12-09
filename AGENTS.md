@@ -128,9 +128,14 @@ Background research on positioning (Dev Spaces vs. Kiro vs. Codex demo scenarios
 
 ### Not done / open questions
 
-- [ ] **Phase 3: the actual proof.** The Kiro desktop client has never connected to a workspace. Nobody
-      has verified an SSH session, the remote extension host install, a terminal, file edits, or the
-      Kiro agent and specs running against remote files.
+- [x] **Phase 3, SSH path (2026-12-09, Batch C on rhoai-gqdxv, external OIDC):** Kiro 1.6.42 connected
+      as `devspaces-user1` through the landing page link: OIDC `oc` login, port-forward, Kiro server
+      start (**only with `unset LD_LIBRARY_PATH` in `~/.sshd_profile`, CRW-14596**), terminal in the pod,
+      file edit on the PVC, and the Kiro agent creating and running code in the pod. Findings: the workspace
+      idles while connected; the link uses the already-running Kiro's environment. Procedure:
+      `docs/howto-kiro-ssh-external-oidc.md`; evidence `docs/evidence/batch-c-ssh-rhoai-gqdxv/`.
+- [ ] **Phase 3, Connector path:** blocked on external-OIDC clusters (Connector 0.11.1 can't sign in; FR
+      draft in `~/workspace/jira-drafts/`, not filed). Dan has ruled out a built-in-OAuth test cluster.
 - [ ] Unresolved: a workspace created **by an ordinary user** in a user namespace returned 403
       **without** the oauth-proxy login page, while the admin-created workspace showed it. The
       suspected cause is the `che.eclipse.org/username` namespace annotation, but nobody confirmed it.
@@ -201,7 +206,7 @@ Remote SSH. `*.tar.gz` is gitignored.
 | 18 | Get OpenShift with Dev Spaces 3.31; run the setup script (#11) and `preflight.sh` | M | Dan orders it; Claude runs the scripts | `preflight.sh` passes and lists the Kiro editor |
 | 19 | Provision a workspace as a non-admin user with the least-privilege scripts (#9) | S | Claude | `provision.sh` succeeds without cluster-admin read access |
 | 20 | Fix the 403 without a login page for user-created workspaces (#6) | M | Claude | `connect.sh` shows the oauth-proxy login page for the user's workspace |
-| 21 | **Phase 3, SSH path:** Kiro 1.6.42 connects through the landing page and `kiro://` handoff | M | Dan at Kiro; Claude watches the cluster | `hostname` in a Kiro terminal is the pod; `/tmp/sshd.log` shows the session; evidence in `docs/evidence/` |
+| 21 | **Phase 3, SSH path:** Kiro 1.6.42 connects through the landing page and `kiro://` handoff — **Done 2026-12-09** on rhoai-gqdxv with the CRW-14596 workaround; see `docs/howto-kiro-ssh-external-oidc.md` | M | Dan at Kiro; Claude watches the cluster | `hostname` in a Kiro terminal is the pod; `/tmp/sshd.log` shows the session; evidence in `docs/evidence/` |
 | 22 | **Phase 3, Connector path:** same with the Dev Spaces Connector extension | M | Dan and Claude | Same evidence; methods compared |
 | 23 | Kiro agent creates a spec and edits, builds and tests in the pod | S | Dan | Screenshots and logs saved |
 | 24 | Value proofs: CPU and memory limits hold, `restricted-v2` SCC with no escalation, egress NetworkPolicy using the #8 allowlist, idling while connected, `kiro-state` survives a restart | L | Claude runs it (opencode can summarize logs); Dan in Kiro for idling | Each check passes and is recorded per `docs/phase3-test-plan.md` |
