@@ -167,7 +167,7 @@ Background research on positioning (Dev Spaces vs. Kiro vs. Codex demo scenarios
 
 ## Backlog: TODO
 
-**Focus (2026-12-07): the Connector path.** The detailed Phase 3 plan with task IDs C1–C20 (Connector) and S1–S5 (SSH)
+**Focus (updated 2026-12-09): the SSH path works on external OIDC; the Connector path is blocked there (CRW-15054). Next: one cluster session for #23 and #24 (spec workflow, limits, EgressFirewall), then #26.** The detailed Phase 3 plan with task IDs C1–C20 (Connector) and S1–S5 (SSH)
 is in `docs/phase3-test-plan.md`, which supersedes #13. The table below keeps the cross-cutting items; when a
 C/S task closes, mark it in the plan.
 
@@ -188,11 +188,11 @@ Remote SSH. `*.tar.gz` is gitignored.
 | 4 | Look inside the Dev Spaces Connector extension (TP 3.29) from OpenVSX: auth flow, cluster endpoints, whether it really skips SSH, Kiro 1.x compatibility — **Done 2026-12-07:** K8s exec/port-forward, no SSH; needs desktop access to the API server; copies the Kiro token into the pod by default. Provisional primary path. `docs/research/devspaces-connector.md` | M | Claude | Summary in `docs/findings.md` and a recommended connection method |
 | 5 | Find the cause of `url=undefined` in the `kiro://` link, from the upstream che-code sshd landing-page source — **Done 2026-12-07:** `CHE_DASHBOARD_URL` is unset outside the dashboard. `docs/research/kiro-uri-url-undefined.md` | S–M | opencode | Cause with file:line citations |
 | 6 | Research the 403 without a login page for workspaces created by ordinary users (che-operator gateway, namespace provisioning, KCS) | M | Claude, plus an opencode `--agent build` worker | A hypothesis and fix to test on the cluster (#20) |
-| 7 | Practice the SSH connection locally: UDI plus sshd in podman, connect from Kiro 1.6.42 | M | opencode builds the setup; Dan does the Kiro clicks | A Kiro terminal shows the container hostname, and Kiro's remote setup installs |
-| 8 | Record the endpoints Kiro's remote agent calls (during #7, through a logging proxy) | M | Claude | An endpoint list for an egress allowlist |
+| 7 | Practice the SSH connection locally: UDI plus sshd in podman, connect from Kiro 1.6.42 — **Done 2026-12-08** as the egress lab (plan C5, `egress-lab/`), with Kiro's built-in "Connect to Host" | M | opencode builds the setup; Dan does the Kiro clicks | A Kiro terminal shows the container hostname, and Kiro's remote setup installs |
+| 8 | Record the endpoints Kiro's remote agent calls (during #7, through a logging proxy) — **Done 2026-12-08:** `docs/research/kiro-egress.md`; template `cluster/egressfirewall-template.yaml` (not yet tested on a cluster, see #24) | M | Claude | An endpoint list for an egress allowlist |
 | 9 | Remove the CheCluster read requirement from the scripts (take the namespace and dashboard URL as settings) | M | opencode | `shellcheck` is clean and #10's tests pass |
-| 10 | Offline bats tests with a stub `oc` and saved data (upstream editor definition, DevWorkspace status) | M–L | opencode | `bats test/` passes |
-| 11 | Write a cluster setup script: Dev Spaces 3.31 operator, CheCluster with `disableContainerBuildCapabilities: true`, htpasswd user, namespace annotation | M | opencode | yamllint and kubeconform pass |
+| 10 | Offline bats tests with a stub `oc` and saved data (upstream editor definition, DevWorkspace status) — **Partly done:** `test/` has 25 passing tests (stub `oc` for `collect-evidence.sh`, the editor-template transform, `install.sh`); `preflight.sh` and `connect.sh` against saved DevWorkspace status are not covered | M–L | opencode | `bats test/` passes |
+| 11 | Write a cluster setup script: Dev Spaces 3.31 operator, CheCluster with `disableContainerBuildCapabilities: true`, htpasswd user, namespace annotation — **Done 2026-12-07** (plan C3, `scripts/cluster-setup.sh`, for clusters with the built-in OAuth server). External-OIDC clusters use `scripts/devspaces-oidc-install.sh` | M | opencode | yamllint and kubeconform pass |
 | 12 | Re-pin the devfile UDI to the 3.31 bundle digest (also covers the UBI 9 SSH issue, CRW-11081) — **Done 2026-12-07:** `udi-rhel9@sha256:8e5097ec…` from `devspacesoperator.v3.31.5` | S | Claude (pull secret) | Digest matches `skopeo inspect` of the 3.31 bundle |
 | 13 | Write a Phase 3 and value-proof test plan with exact commands and evidence to save (`docs/phase3-test-plan.md`) — **Done 2026-12-07:** `docs/phase3-test-plan.md` (Connector focus) | M | opencode drafts, Claude reviews | Reviewed plan committed |
 | 14 | Data-flow and security research: what leaves the pod and the desktop for AWS, telemetry opt-outs, Builder ID vs. IAM Identity Center — **Done 2026-12-08:** `docs/research/kiro-data-flow.md`; Builder ID content may be used for service improvement, IdC is opted out automatically; external IdPs may not sign in by device flow in remote windows (affects #28) | M | Claude (`maas-ask` for summaries) | Section in `docs/findings.md` |
@@ -200,21 +200,23 @@ Remote SSH. `*.tar.gz` is gitignored.
 | 16 | Fix and commit `install.sh`: install from the local tarball or a checksum-verified download, add PATH only once — **Done 2026-12-08:** always verifies the openssl signature against a **pinned** Kiro signing-cert fingerprint (`--cert-sha256` when Amazon rotates it; current cert expires 2027-03-26); never edits rc files; `test/install-kiro.bats` (6 tests, including a look-alike cert) | S | opencode | `shellcheck` is clean, and running it twice leaves one PATH line |
 | 17 | Draft a note to Dev Spaces PM asking about the Kiro GA timeline, the Connector's status, the missing how-to page, and Kiro 1.x support | S | Claude drafts, Dan sends | Sent |
 | 27 | In `provision.sh`, inject `CHE_DASHBOARD_URL` (and `CLUSTER_CONSOLE_URL`) into the `che-code-sshd-kiro-page` component of the generated DevWorkspaceTemplate (the `jq` transform), so the `kiro://` link carries a real `url` — **Done 2026-12-08** (plan S1) | S | opencode | `shellcheck` is clean, and the rendered template JSON contains both env vars (offline test with a sample editor devfile) |
-| 28 | Security note for the Connector: decide the recommendation on `devspaces.kiroCopyCredentials` and `syncKiroIDECredentials` (token in the pod PVC and possibly the audit log) — test design done (plan C6); final recommendation after C13–C15 | S | Claude | Recommendation in `docs/findings.md` |
+| 28 | Security note for the Connector: decide the recommendation on `devspaces.kiroCopyCredentials` and `syncKiroIDECredentials` (token in the pod PVC and possibly the audit log) — test design done (plan C6); final recommendation after C13–C15. **Blocked** with the Connector path on external OIDC (CRW-15054) | S | Claude | Recommendation in `docs/findings.md` |
 
 ### Cluster needed
 
 | # | Task | Effort | Who | Done when |
 |---|---|---|---|---|
-| 18 | Get OpenShift with Dev Spaces 3.31; run the setup script (#11) and `preflight.sh` | M | Dan orders it; Claude runs the scripts | `preflight.sh` passes and lists the Kiro editor |
+| 18 | Get OpenShift with Dev Spaces 3.31; run the setup script (#11) and `preflight.sh` — **Done 2026-12-08** differently: Dev Spaces 3.31.5 on the shared external-OIDC cluster rhoai-gqdxv via Batch B (`scripts/devspaces-oidc-install.sh`); the Kiro (desktop) (SSH) editor is listed in the dashboard | M | Dan orders it; Claude runs the scripts | `preflight.sh` passes and lists the Kiro editor |
 | 19 | Provision a workspace as a non-admin user with the least-privilege scripts (#9) | S | Claude | `provision.sh` succeeds without cluster-admin read access |
 | 20 | Fix the 403 without a login page for user-created workspaces (#6) | M | Claude | `connect.sh` shows the oauth-proxy login page for the user's workspace |
 | 21 | **Phase 3, SSH path:** Kiro 1.6.42 connects through the landing page and `kiro://` handoff — **Done 2026-12-09** on rhoai-gqdxv with the CRW-14596 workaround; see `docs/howto-kiro-ssh-external-oidc.md` | M | Dan at Kiro; Claude watches the cluster | `hostname` in a Kiro terminal is the pod; `/tmp/sshd.log` shows the session; evidence in `docs/evidence/` |
-| 22 | **Phase 3, Connector path:** same with the Dev Spaces Connector extension | M | Dan and Claude | Same evidence; methods compared |
-| 23 | Kiro agent creates a spec and edits, builds and tests in the pod | S | Dan | Screenshots and logs saved |
-| 24 | Value proofs: CPU and memory limits hold, `restricted-v2` SCC with no escalation, egress NetworkPolicy using the #8 allowlist, idling while connected, `kiro-state` survives a restart | L | Claude runs it (opencode can summarize logs); Dan in Kiro for idling | Each check passes and is recorded per `docs/phase3-test-plan.md` |
+| 22 | **Phase 3, Connector path:** same with the Dev Spaces Connector extension — **Blocked:** Connector 0.11.1 can't sign in on external OIDC (verified, B6; CRW-15054). Dan ruled out a built-in-OAuth test cluster | M | Dan and Claude | Same evidence; methods compared |
+| 23 | Kiro agent creates a spec and edits, builds and tests in the pod — **Partly done 2026-12-09:** the agent created and ran a script in the pod (`retry-2026-12-09/agent-proof.txt`); the spec workflow (requirements, design, tasks) is not tested yet | S | Dan | Screenshots and logs saved |
+| 24 | Value proofs: CPU and memory limits hold, `restricted-v2` SCC with no escalation, egress NetworkPolicy using the #8 allowlist, idling while connected, `kiro-state` survives a restart — **Partly done 2026-12-09:** the pod ran under `restricted-v2`; the workspace **idled after 30 min while Kiro was connected**; files in `/projects` survived the idle restart. Limits under load and the EgressFirewall are next (one cluster session with #23) | L | Claude runs it (opencode can summarize logs); Dan in Kiro for idling | Each check passes and is recorded per `docs/phase3-test-plan.md` |
 | 25 | Optional: behind a proxy or air-gapped (`kiroRemote.httpsProxy`) | L | Claude | Documented result |
-| 26 | Final write-up: findings, README and demo script updated with evidence | M | opencode drafts, Claude reviews | Committed |
+| 26 | Final write-up: findings, README and demo script updated with evidence — **Started:** `docs/howto-kiro-ssh-external-oidc.md`, README "Start here" and "Related Jira issues", test-plan results | M | opencode drafts, Claude reviews | Committed |
+| 29 | Retest the SSH path on Dev Spaces **3.32** (Kiro GA, CRW-14596 fix, landing page pointing to the no-SSH connection) without the workaround | M | Dan and Claude | Needs a cluster that may be upgraded (rhoai-gqdxv allows no upgrades) |
+| 30 | Have someone follow `docs/howto-kiro-ssh-external-oidc.md` from scratch and fix the gaps | S | Dan finds a volunteer | Kiro connects using only the how-to |
 
 Optional, unprioritized: MCP servers over the remote session (`kiro-mcp.md`); the Amazon WorkSpaces
 desktop path (`scripts/aws-workspace.sh`, unsupported).
