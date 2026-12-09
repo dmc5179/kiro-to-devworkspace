@@ -12,3 +12,6 @@ kubeconfig
 # Kiro egress lab: generated SSH keys and proxy logs (C5)
 egress-lab/.keys/
 egress-lab/logs/
+
+# Jira drafts live in ~/workspace/jira-drafts/, never in git
+docs/jira-drafts/
