@@ -15,3 +15,7 @@ egress-lab/logs/
 
 # Jira drafts live in ~/workspace/jira-drafts/, never in git
 docs/jira-drafts/
+
+# Full cluster-scoped inventories from devspaces-oidc-install.sh stay local (shared clusters)
+docs/evidence/**/cluster-scoped-before-*.txt
+docs/evidence/**/cluster-scoped-after-*.txt
