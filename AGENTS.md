@@ -217,6 +217,7 @@ Remote SSH. `*.tar.gz` is gitignored.
 | 26 | Final write-up: findings, README and demo script updated with evidence — **Started:** `docs/howto-kiro-ssh-external-oidc.md`, README "Start here" and "Related Jira issues", test-plan results | M | opencode drafts, Claude reviews | Committed |
 | 29 | Retest the SSH path on Dev Spaces **3.32** (Kiro GA, CRW-14596 fix, landing page pointing to the no-SSH connection) without the workaround | M | Dan and Claude | Needs a cluster that may be upgraded (rhoai-gqdxv allows no upgrades) |
 | 30 | Have someone follow `docs/howto-kiro-ssh-external-oidc.md` from scratch and fix the gaps | S | Dan finds a volunteer | Kiro connects using only the how-to |
+| 31 | **Batch D:** evidence and a prototype for CRW-15054 (Connector on external OIDC): token seeding to show whether sign-in is the only blocker and how expiry behaves, then a patched Connector using the kubeconfig with an exec plugin. Plan: `docs/batch-d-connector-oidc-plan.md` (draft); local-only steps in `private/` | M | Claude (prep, prototype), Dan at Kiro, coordinator slot | Results table and prototype result recorded; CRW-15054 comment drafted for Dan |
 
 Optional, unprioritized: MCP servers over the remote session (`kiro-mcp.md`); the Amazon WorkSpaces
 desktop path (`scripts/aws-workspace.sh`, unsupported).
