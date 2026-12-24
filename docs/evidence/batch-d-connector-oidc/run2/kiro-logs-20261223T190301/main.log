@@ -1,0 +1,25 @@
+2026-12-23 19:03:01.869 [info] [node-compile-cache] main: packaged cache inactive (status: disabled, configured: /home/<desktop-user>/.local/share/kiro/resources/app/node-compile-cache/main, active: none)
+2026-12-23 19:03:01.871 [info] StorageMainService: creating application shared storage
+2026-12-23 19:03:01.874 [info] LinuxUrlHandlerManager: Starting automatic URL handler detection and registration
+2026-12-23 19:03:01.900 [info] [WebviewProcessMonitor] Service starting
+2026-12-23 19:03:01.978 [info] [shared storage] Creating shared storage database at '/home/<desktop-user>/.kiro-shared/sharedStorage/state.vscdb' (wasCreated: false)
+2026-12-23 19:03:01.979 [info] [shared storage] Initializing fallback application storage (path: /home/<desktop-user>/.config/Kiro/User/globalStorage/state.vscdb)
+2026-12-23 19:03:02.040 [info] LinuxUrlHandlerDetector: Handler detected via XDG MIME query
+2026-12-23 19:03:02.040 [info] LinuxUrlHandlerManager: Existing URL handler detected, skipping registration
+2026-12-23 19:03:02.041 [info] [shared storage] Fallback application storage initialized with 101 items
+2026-12-23 19:03:02.379 [info] update#setState idle
+2026-12-23 19:03:04.204 [info] [AgentRegistry] Registered agent endpoint :43375 for window 1 (folders=none)
+2026-12-23 19:03:17.818 [info] [WebviewProcessMonitor] Tracking webview renderer: pid=1305561, origin=vscode-webview://1hjvdhsf7jb0o13pbaabqkmmt0qt8t8vlt801iklt76972esjm0e, windowId=2 (total tracked processes: 1)
+2026-12-23 19:03:20.364 [info] [AgentRegistry] Registered agent endpoint :40657 for window 2 (folders=user)
+2026-12-23 19:03:32.379 [info] update#setState checking for updates
+2026-12-23 19:03:32.598 [info] update#setState available for download
+2026-12-23 19:05:36.566 [info] Extension host with pid 1303659 exited with code: 0, signal: unknown.
+2026-12-23 19:05:36.566 [info] Extension host with pid 1303619 exited with code: 0, signal: unknown.
+2026-12-23 19:05:36.686 [info] [AgentRegistry] Window 1 closed, removed agent endpoint
+2026-12-23 19:06:15.318 [error] ptyHost terminated unexpectedly with code 15
+2026-12-23 19:06:15.319 [warning] [UtilityProcess type: ptyHost, pid: 1322793]: unable to kill the process
+2026-12-23 19:06:15.334 [error] [UtilityProcessWorker]: terminated unexpectedly with code 15, signal: unknown
+2026-12-23 19:06:15.335 [error] [UtilityProcess type: shared-process, pid: 1303587]: crashed with code 15 and reason 'killed'
+2026-12-23 19:06:15.343 [info] Extension host with pid 1305003 exited with code: 15, signal: unknown.
+2026-12-23 19:06:15.344 [error] [UtilityProcess id: 3, type: extensionHost, pid: 1305003]: crashed with code 15 and reason 'killed'
+2026-12-23 19:06:15.359 [error] CodeWindow: renderer process gone (reason: clean-exit, code: <unknown>)

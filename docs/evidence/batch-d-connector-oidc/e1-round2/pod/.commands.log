@@ -1,0 +1,9 @@
+oc get devworkspace python -n devspaces-user1-devspaces -o json
+oc get pod -n devspaces-user1-devspaces -l controller.devfile.io/devworkspace_id=workspace0135b74ee6dd4f8e -o json
+oc get events -n devspaces-user1-devspaces --field-selector involvedObject.name=workspace0135b74ee6dd4f8e-5845bd7894-6ktfw --sort-by=.lastTimestamp
+timeout 60 oc exec workspace0135b74ee6dd4f8e-5845bd7894-6ktfw -n devspaces-user1-devspaces -c py -- sh -c id\;\ hostname
+timeout 60 oc exec workspace0135b74ee6dd4f8e-5845bd7894-6ktfw -n devspaces-user1-devspaces -c py -- sh -c ps\ -eo\ pid\,user\,rss\,args\ --sort=-rss\ \|\ head\ -40
+timeout 60 oc exec workspace0135b74ee6dd4f8e-5845bd7894-6ktfw -n devspaces-user1-devspaces -c py -- sh -c for\ d\ in\ \"\$HOME/.kiro-server\"\ \"\$HOME/.kiro-ssh\"\;\ do\ \[\ -d\ \"\$d\"\ \]\ \&\&\ \{\ echo\ \"==\ \$d\"\;\ ls\ -la\ \"\$d\"\;\ ls\ -la\ \"\$d/bin\"\ 2\>/dev/null\;\ du\ -sh\ \"\$d\"\;\ \}\;\ done\;\ true
+timeout 60 oc exec workspace0135b74ee6dd4f8e-5845bd7894-6ktfw -n devspaces-user1-devspaces -c py -- sh -c stat\ -c\ \"%A\ %a\ %U:%G\ %n\"\ \"\$HOME\"\ \"\$HOME/.aws\"\ \"\$HOME/.aws/sso\"\ \"\$HOME/.aws/sso/cache\"\ 2\>/dev/null\;\ df\ -h\ \"\$HOME\"\ 2\>/dev/null\;\ findmnt\ -T\ \"\$HOME\"\ 2\>/dev/null\ \|\|\ \{\ mount\ 2\>/dev/null\ \|\ grep\ \"\$HOME\"\;\ true\;\ \}
+timeout 60 oc exec workspace0135b74ee6dd4f8e-5845bd7894-6ktfw -n devspaces-user1-devspaces -c py -- sh -c if\ \[\ -f\ \"\$HOME/.aws/sso/cache/kiro-auth-token.json\"\ \]\;\ then\ stat\ -c\ \"%n\ mode=%a\ owner=%U:%G\ size=%s\ bytes\ mtime=%y\"\ \"\$HOME/.aws/sso/cache/kiro-auth-token.json\"\;\ else\ echo\ \"kiro-auth-token.json:\ absent\"\;\ fi
+timeout 60 oc exec workspace0135b74ee6dd4f8e-5845bd7894-6ktfw -n devspaces-user1-devspaces -c py -- sh -c cat\ /sys/fs/cgroup/cpu.max\ /sys/fs/cgroup/memory.max\ 2\>/dev/null

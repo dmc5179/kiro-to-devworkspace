@@ -1,0 +1,5 @@
+drwxrwxr-x 775 default:root /opt/app-root/src
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         120G   63G   57G  53% /
+TARGET SOURCE  FSTYPE  OPTIONS
+/      overlay overlay rw,relatime,context="system_u:object_r:container_file_t:s0:c12,c33",lowerdir=/var/lib/containers/storage/overlay/l/43ADZRSKZFD4EH7VFMSVL4T2LF:/var/lib/containers/storage/overlay/l/5S3YEXEWKZPP6VIK2OCM7TIPY6:/var/lib/containers/storage/overlay/l/IVWNHQLCG3H2YPNYBANH2JBOQN:/var/lib/containers/storage/overlay/l/FRHS3TD6RTBKBOCRQUGEESINOE,upperdir=/var/lib/containers/storage/overlay/0ae2b16eedcf6e114b9d3d5b78e225ee02b38c2565e44c53ef1b10dba49018cb/diff,workdir=/var/lib/containers/storage/overlay/0ae2b16eedcf6e114b9d3d5b78e225ee02b38c2565e44c53ef1b10dba49018cb/work,uuid=on,volatile

@@ -1,0 +1,32 @@
+2026-12-23 18:20:24.588 [info] [node-compile-cache] main: packaged cache inactive (status: disabled, configured: /home/<desktop-user>/.local/share/kiro/resources/app/node-compile-cache/main, active: none)
+2026-12-23 18:20:24.591 [info] StorageMainService: creating application shared storage
+2026-12-23 18:20:24.594 [info] LinuxUrlHandlerManager: Starting automatic URL handler detection and registration
+2026-12-23 18:20:24.619 [info] [WebviewProcessMonitor] Service starting
+2026-12-23 18:20:24.697 [info] [shared storage] Creating shared storage database at '/home/<desktop-user>/.kiro-shared/sharedStorage/state.vscdb' (wasCreated: false)
+2026-12-23 18:20:24.698 [info] [shared storage] Initializing fallback application storage (path: /home/<desktop-user>/.config/Kiro/User/globalStorage/state.vscdb)
+2026-12-23 18:20:24.750 [info] LinuxUrlHandlerDetector: Handler detected via XDG MIME query
+2026-12-23 18:20:24.750 [info] LinuxUrlHandlerManager: Existing URL handler detected, skipping registration
+2026-12-23 18:20:24.751 [info] [shared storage] Fallback application storage initialized with 101 items
+2026-12-23 18:20:25.075 [info] update#setState idle
+2026-12-23 18:20:26.736 [info] [AgentRegistry] Registered agent endpoint :42075 for window 1 (folders=none)
+2026-12-23 18:20:55.077 [info] update#setState checking for updates
+2026-12-23 18:20:55.174 [info] update#setState available for download
+2026-12-23 18:20:58.735 [info] [WebviewProcessMonitor] Tracking webview renderer: pid=1200979, origin=vscode-webview://1hjvdhsf7jb0o13pbaabqkmmt0qt8t8vlt801iklt76972esjm0e, windowId=2 (total tracked processes: 1)
+2026-12-23 18:20:59.003 [info] [AgentRegistry] Registered agent endpoint :38117 for window 2 (folders=user)
+2026-12-23 18:22:33.342 [info] Extension host with pid 1199829 exited with code: 0, signal: unknown.
+2026-12-23 18:22:34.697 [error] [WebviewProcessMonitor] Webview renderer process gone: pid=1200979, origins=[vscode-webview://1hjvdhsf7jb0o13pbaabqkmmt0qt8t8vlt801iklt76972esjm0e], frames=1, windows=[2]
+2026-12-23 18:22:37.818 [info] [WebviewProcessMonitor] Tracking webview renderer: pid=1207321, origin=vscode-webview://1hjvdhsf7jb0o13pbaabqkmmt0qt8t8vlt801iklt76972esjm0e, windowId=2 (total tracked processes: 1)
+2026-12-23 18:22:40.572 [info] [AgentRegistry] Registered agent endpoint :35859 for window 2 (folders=user)
+2026-12-23 18:24:28.740 [error] [WebviewProcessMonitor] Webview renderer process gone: pid=1207321, origins=[vscode-webview://1hjvdhsf7jb0o13pbaabqkmmt0qt8t8vlt801iklt76972esjm0e], frames=1, windows=[2]
+2026-12-23 18:24:30.778 [info] Extension host with pid 1206849 exited with code: 0, signal: unknown.
+2026-12-23 18:24:35.163 [info] [WebviewProcessMonitor] Tracking webview renderer: pid=1215965, origin=vscode-webview://1hjvdhsf7jb0o13pbaabqkmmt0qt8t8vlt801iklt76972esjm0e, windowId=2 (total tracked processes: 1)
+2026-12-23 18:24:37.921 [info] [AgentRegistry] Registered agent endpoint :43139 for window 2 (folders=user)
+2026-12-23 18:51:23.130 [error] [WebviewProcessMonitor] Webview renderer process gone: pid=1215965, origins=[vscode-webview://1hjvdhsf7jb0o13pbaabqkmmt0qt8t8vlt801iklt76972esjm0e], frames=1, windows=[2]
+2026-12-23 18:51:23.499 [info] Extension host with pid 1215752 exited with code: 0, signal: unknown.
+2026-12-23 18:51:25.484 [info] [AgentRegistry] Registered agent endpoint :42371 for window 2 (folders=none)
+2026-12-23 18:51:25.886 [info] Extension host with pid 1261289 exited with code: 0, signal: unknown.
+2026-12-23 18:51:25.886 [info] Extension host with pid 1261263 exited with code: 0, signal: unknown.
+2026-12-23 18:51:25.899 [info] [AgentRegistry] Window 2 closed, removed agent endpoint
+2026-12-23 18:52:13.862 [info] Extension host with pid 1197497 exited with code: 0, signal: unknown.
+2026-12-23 18:52:13.862 [info] Extension host with pid 1197404 exited with code: 0, signal: unknown.
+2026-12-23 18:52:13.889 [info] [AgentRegistry] Window 1 closed, removed agent endpoint

@@ -1,0 +1,111 @@
+[2026-12-23T22:45:08.602Z] [INFO] Dev Spaces Connector activating...
+[2026-12-23T22:45:08.602Z] [INFO] [Version] 0.11.1 (3627da0)
+[2026-12-23T22:45:08.603Z] [INFO] [detectIDE] appName: kiro, uriScheme: kiro
+[2026-12-23T22:45:08.603Z] [INFO] [detectIDE] Detection result: isVSCode=false, isOSS=false, isVSCodium=false, isUnknownFork=true, isKiro=true
+[2026-12-23T22:45:08.603Z] [INFO] [IDE Detection] isVSCode=false, isOSS=false, isVSCodium=false, isUnknownFork=true, isKiro=true
+[2026-12-23T22:45:08.603Z] [INFO] [IDE Detection] App Name: Kiro, URI Scheme: kiro
+[2026-12-23T22:45:08.603Z] [DEBUG] [TLS] No bundled CA bundle found, falling back to system CAs.
+[2026-12-23T22:45:08.603Z] [DEBUG] [TLS] Loaded CAs from NODE_EXTRA_CA_CERTS: /home/<desktop-user>/.config/kiro-devspaces/rhoai-gqdxv-ca.pem
+[2026-12-23T22:45:08.603Z] [INFO] Remote authority resolver registered (K8s exec transport)
+[2026-12-23T22:45:08.604Z] [INFO] Discovering cluster endpoints from: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T22:45:08.605Z] [DEBUG] [TLS] HTTPS agent created with 120 total CA certs (118 Node built-in + 2 extra).
+[2026-12-23T22:45:08.613Z] [DEBUG] Token needs refresh, triggering silent re-auth
+[2026-12-23T22:45:08.613Z] [WARN] Proactive refresh failed: Error: No cluster endpoints — cannot refresh
+[2026-12-23T22:45:08.633Z] [DEBUG] Token needs refresh, triggering silent re-auth
+[2026-12-23T22:45:08.633Z] [WARN] Proactive refresh failed: Error: No cluster endpoints — cannot refresh
+[2026-12-23T22:45:08.638Z] [DEBUG] Token needs refresh, triggering silent re-auth
+[2026-12-23T22:45:08.638Z] [WARN] Proactive refresh failed: Error: No cluster endpoints — cannot refresh
+[2026-12-23T22:45:08.728Z] [DEBUG] Apps domain: apps.rhoai.cluster.example.com
+[2026-12-23T22:45:08.728Z] [DEBUG] API URL: https://api.rhoai.cluster.example.com:6443
+[2026-12-23T22:45:08.728Z] [DEBUG] DevSpaces URL: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T22:45:08.728Z] [DEBUG] Fetching OAuth metadata from https://api.rhoai.cluster.example.com:6443/.well-known/oauth-authorization-server
+[2026-12-23T22:45:08.825Z] [DEBUG] HTTP 404 from GET api.rhoai.cluster.example.com/.well-known/oauth-authorization-server: 404 page not found
+
+[2026-12-23T22:45:08.826Z] [DEBUG] Failed to fetch OAuth metadata from https://api.rhoai.cluster.example.com:6443: HttpError: HTTP 404: 404 page not found
+
+[2026-12-23T22:45:08.826Z] [DEBUG] Following redirect from https://devspaces.apps.rhoai.cluster.example.com/oauth/start to discover OAuth endpoints
+[2026-12-23T22:45:08.934Z] [DEBUG] HTTP 302 from GET devspaces.apps.rhoai.cluster.example.com/oauth/start: <a href="https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com/realms/agents/protocol/openid-connect/auth?approval_prompt=force&amp;client_id=devspaces&amp;redirect_uri=https%3A%2F%2Fd
+[2026-12-23T22:45:08.934Z] [DEBUG] Discovered OAuth server from redirect: https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com
+[2026-12-23T22:45:08.934Z] [INFO] Cluster discovery complete: API=https://api.rhoai.cluster.example.com:6443, DevSpaces=https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T22:45:08.935Z] [INFO] Restored session for https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T22:45:08.935Z] [DEBUG] Token needs refresh, triggering silent re-auth
+[2026-12-23T22:45:08.935Z] [INFO] Silently re-authenticating...
+[2026-12-23T22:45:08.935Z] [DEBUG] OAuth callback server listening on port 44641
+[2026-12-23T22:45:08.936Z] [INFO] Opening browser for OAuth authentication...
+[2026-12-23T22:45:08.936Z] [DEBUG] Auth URL: https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com/oauth/authorize?client_id=openshift-cli-client&redirect_uri=http%3A%2F%2F127.0.0.1%3A44641%2Fcallback&response_type=code&code_challenge=hG9i-_qMH5MSdUJt1IsAOFKz-3e02MYkOyE-XaF0-HI&code_challenge_method=S256&state=<redacted>
+[2026-12-23T22:47:08.939Z] [WARN] Proactive refresh failed: Error: OAuth authentication timed out. Please try again.
+[2026-12-23T22:47:08.941Z] [DEBUG] KubeConfig created for https://api.rhoai.cluster.example.com:6443
+[2026-12-23T22:47:09.089Z] [DEBUG] Cluster rhoai updated: api=https://api.rhoai.cluster.example.com:6443, devspaces=https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T22:47:09.089Z] [INFO] Looking for namespace for user: devspaces-user1
+[2026-12-23T22:47:09.192Z] [DEBUG] [Strategy 1] devspaces-user1-devspaces not found
+[2026-12-23T22:47:09.192Z] [DEBUG] [Strategy 3] Querying: https://devspaces.apps.rhoai.cluster.example.com/api/kubernetes/namespace
+[2026-12-23T22:47:09.314Z] [DEBUG] HTTP 401 from GET devspaces.apps.rhoai.cluster.example.com/api/kubernetes/namespace: {}
+[2026-12-23T22:47:09.314Z] [DEBUG] [Strategy 3] DevSpaces API failed: HTTP 401: {}
+[2026-12-23T22:47:09.314Z] [DEBUG] [Strategy 4] Listing OpenShift projects...
+[2026-12-23T22:47:09.419Z] [DEBUG] [Strategy 4] Projects API failed: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"0102fe95-b5ee-4f6b-a158-5f696c82f6a6","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 22:47:09 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T22:47:09.419Z] [DEBUG] [Strategy 5] Listing all namespaces...
+[2026-12-23T22:47:09.535Z] [WARN] [Strategy 5] Failed: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"76b7415f-bf28-4840-8de1-dffed512db08","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 22:47:09 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T22:47:09.535Z] [WARN] No namespace found for user devspaces-user1
+[2026-12-23T22:47:09.535Z] [WARN] No namespace found for user devspaces-user1
+[2026-12-23T22:47:09.535Z] [INFO] No namespace for devspaces-user1 — prompting to open dashboard
+[2026-12-23T22:47:09.535Z] [INFO] Cluster rhoai initialized with 0 workspaces
+[2026-12-23T22:47:09.538Z] [DEBUG] To hide the Remote Explorer sidebar: right-click its icon in the activity bar → Hide
+[2026-12-23T22:47:09.538Z] [INFO] Dev Spaces Connector activated
+[2026-12-23T22:47:18.024Z] [INFO] Looking for namespace for user: devspaces-user1
+[2026-12-23T22:47:18.129Z] [DEBUG] [Strategy 1] devspaces-user1-devspaces not found
+[2026-12-23T22:47:18.129Z] [DEBUG] [Strategy 3] Querying: https://devspaces.apps.rhoai.cluster.example.com/api/kubernetes/namespace
+[2026-12-23T22:47:18.232Z] [DEBUG] HTTP 401 from GET devspaces.apps.rhoai.cluster.example.com/api/kubernetes/namespace: {}
+[2026-12-23T22:47:18.233Z] [DEBUG] [Strategy 3] DevSpaces API failed: HTTP 401: {}
+[2026-12-23T22:47:18.233Z] [DEBUG] [Strategy 4] Listing OpenShift projects...
+[2026-12-23T22:47:18.344Z] [DEBUG] [Strategy 4] Projects API failed: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"beb5a355-2842-4eaf-a403-5b15cd469cc4","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 22:47:18 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T22:47:18.344Z] [DEBUG] [Strategy 5] Listing all namespaces...
+[2026-12-23T22:47:18.440Z] [WARN] [Strategy 5] Failed: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"b1e5d08f-3bbe-4e29-a019-8c8f70842573","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 22:47:18 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T22:47:18.440Z] [WARN] No namespace found for user devspaces-user1
+[2026-12-23T22:47:18.440Z] [WARN] No namespace found for user devspaces-user1
+[2026-12-23T22:47:23.441Z] [INFO] Looking for namespace for user: devspaces-user1
+[2026-12-23T22:47:23.564Z] [DEBUG] [Strategy 1] devspaces-user1-devspaces not found
+[2026-12-23T22:47:23.565Z] [DEBUG] [Strategy 3] Querying: https://devspaces.apps.rhoai.cluster.example.com/api/kubernetes/namespace
+[2026-12-23T22:47:23.666Z] [DEBUG] HTTP 401 from GET devspaces.apps.rhoai.cluster.example.com/api/kubernetes/namespace: {}
+[2026-12-23T22:47:23.667Z] [DEBUG] [Strategy 3] DevSpaces API failed: HTTP 401: {}
+[2026-12-23T22:47:23.667Z] [DEBUG] [Strategy 4] Listing OpenShift projects...
+[2026-12-23T22:47:23.786Z] [DEBUG] [Strategy 4] Projects API failed: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"26a67e65-36ee-4aad-af24-ea41ee4fa24b","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 22:47:23 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T22:47:23.786Z] [DEBUG] [Strategy 5] Listing all namespaces...
+[2026-12-23T22:47:23.900Z] [WARN] [Strategy 5] Failed: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"9102aeee-a163-40e3-8704-a9195412483d","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 22:47:23 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T22:47:23.900Z] [WARN] No namespace found for user devspaces-user1
+[2026-12-23T22:47:23.900Z] [WARN] No namespace found for user devspaces-user1
+[2026-12-23T22:47:28.901Z] [INFO] Looking for namespace for user: devspaces-user1
+[2026-12-23T22:47:29.009Z] [DEBUG] [Strategy 1] devspaces-user1-devspaces not found
+[2026-12-23T22:47:29.009Z] [DEBUG] [Strategy 3] Querying: https://devspaces.apps.rhoai.cluster.example.com/api/kubernetes/namespace
+[2026-12-23T22:47:29.118Z] [DEBUG] HTTP 401 from GET devspaces.apps.rhoai.cluster.example.com/api/kubernetes/namespace: {}
+[2026-12-23T22:47:29.118Z] [DEBUG] [Strategy 3] DevSpaces API failed: HTTP 401: {}
+[2026-12-23T22:47:29.118Z] [DEBUG] [Strategy 4] Listing OpenShift projects...
+[2026-12-23T22:47:29.218Z] [DEBUG] [Strategy 4] Projects API failed: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"704002d0-ff07-482c-8695-ed013bf30d18","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 22:47:29 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T22:47:29.218Z] [DEBUG] [Strategy 5] Listing all namespaces...
+[2026-12-23T22:47:29.331Z] [WARN] [Strategy 5] Failed: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"2c51e727-8748-476a-98e7-694209265a1d","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 22:47:29 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T22:47:29.331Z] [WARN] No namespace found for user devspaces-user1
+[2026-12-23T22:47:29.331Z] [WARN] No namespace found for user devspaces-user1
+[2026-12-23T22:47:30.168Z] [INFO] Dev Spaces Connector deactivated

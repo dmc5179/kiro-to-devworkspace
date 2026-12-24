@@ -1,0 +1,160 @@
+[2026-12-12T02:39:35.620Z] [INFO] Dev Spaces Connector activating...
+[2026-12-12T02:39:35.620Z] [INFO] [Version] 0.11.1 (3627da0)
+[2026-12-12T02:39:35.620Z] [INFO] [detectIDE] appName: kiro, uriScheme: kiro
+[2026-12-12T02:39:35.620Z] [INFO] [detectIDE] Detection result: isVSCode=false, isOSS=false, isVSCodium=false, isUnknownFork=true, isKiro=true
+[2026-12-12T02:39:35.620Z] [INFO] [IDE Detection] isVSCode=false, isOSS=false, isVSCodium=false, isUnknownFork=true, isKiro=true
+[2026-12-12T02:39:35.620Z] [INFO] [IDE Detection] App Name: Kiro, URI Scheme: kiro
+[2026-12-12T02:39:35.621Z] [DEBUG] [TLS] No bundled CA bundle found, falling back to system CAs.
+[2026-12-12T02:39:35.621Z] [DEBUG] [TLS] Loaded CAs from NODE_EXTRA_CA_CERTS: /home/<desktop-user>/.config/kiro-devspaces/rhoai-gqdxv-ca.pem
+[2026-12-12T02:39:35.621Z] [INFO] Remote authority resolver registered (K8s exec transport)
+[2026-12-12T02:39:35.622Z] [INFO] Running in remote session: devspaces
+[2026-12-12T02:39:35.622Z] [INFO] Remote session: found connection info for python
+[2026-12-12T02:39:35.623Z] [INFO] Remote commands registered
+[2026-12-12T02:39:35.623Z] [INFO] Discovering cluster endpoints from: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-12T02:39:35.623Z] [DEBUG] [TLS] HTTPS agent created with 120 total CA certs (118 Node built-in + 2 extra).
+[2026-12-12T02:39:35.729Z] [DEBUG] Apps domain: apps.rhoai.cluster.example.com
+[2026-12-12T02:39:35.729Z] [DEBUG] API URL: https://api.rhoai.cluster.example.com:6443
+[2026-12-12T02:39:35.729Z] [DEBUG] DevSpaces URL: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-12T02:39:35.729Z] [DEBUG] Fetching OAuth metadata from https://api.rhoai.cluster.example.com:6443/.well-known/oauth-authorization-server
+[2026-12-12T02:39:35.808Z] [DEBUG] HTTP 404 from GET api.rhoai.cluster.example.com/.well-known/oauth-authorization-server: 404 page not found
+
+[2026-12-12T02:39:35.808Z] [DEBUG] Failed to fetch OAuth metadata from https://api.rhoai.cluster.example.com:6443: HttpError: HTTP 404: 404 page not found
+
+[2026-12-12T02:39:35.808Z] [DEBUG] Following redirect from https://devspaces.apps.rhoai.cluster.example.com/oauth/start to discover OAuth endpoints
+[2026-12-12T02:39:35.895Z] [DEBUG] HTTP 302 from GET devspaces.apps.rhoai.cluster.example.com/oauth/start: <a href="https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com/realms/agents/protocol/openid-connect/auth?approval_prompt=force&amp;client_id=devspaces&amp;redirect_uri=https%3A%2F%2Fd
+[2026-12-12T02:39:35.895Z] [DEBUG] Discovered OAuth server from redirect: https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com
+[2026-12-12T02:39:35.896Z] [INFO] Cluster discovery complete: API=https://api.rhoai.cluster.example.com:6443, DevSpaces=https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-12T02:39:35.896Z] [DEBUG] KubeConfig created for https://api.rhoai.cluster.example.com:6443
+[2026-12-12T02:39:38.643Z] [INFO] Resolving 'devspaces+python@rhoai' (attempt #1)
+[2026-12-12T02:39:38.643Z] [DEBUG] Resolver getKubeConfig: clusterUrl=https://devspaces.apps.rhoai.cluster.example.com, extraKeys=[rhoai]
+[2026-12-12T02:39:38.643Z] [DEBUG] Token resolved (key=https://devspaces.apps.rhoai.cluster.example.com)
+[2026-12-12T02:39:38.643Z] [INFO] Discovering cluster endpoints from: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-12T02:39:38.741Z] [DEBUG] Apps domain: apps.rhoai.cluster.example.com
+[2026-12-12T02:39:38.741Z] [DEBUG] API URL: https://api.rhoai.cluster.example.com:6443
+[2026-12-12T02:39:38.741Z] [DEBUG] DevSpaces URL: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-12T02:39:38.741Z] [DEBUG] Fetching OAuth metadata from https://api.rhoai.cluster.example.com:6443/.well-known/oauth-authorization-server
+[2026-12-12T02:39:38.847Z] [DEBUG] HTTP 404 from GET api.rhoai.cluster.example.com/.well-known/oauth-authorization-server: 404 page not found
+
+[2026-12-12T02:39:38.847Z] [DEBUG] Failed to fetch OAuth metadata from https://api.rhoai.cluster.example.com:6443: HttpError: HTTP 404: 404 page not found
+
+[2026-12-12T02:39:38.847Z] [DEBUG] Following redirect from https://devspaces.apps.rhoai.cluster.example.com/oauth/start to discover OAuth endpoints
+[2026-12-12T02:39:38.951Z] [DEBUG] HTTP 302 from GET devspaces.apps.rhoai.cluster.example.com/oauth/start: <a href="https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com/realms/agents/protocol/openid-connect/auth?approval_prompt=force&amp;client_id=devspaces&amp;redirect_uri=https%3A%2F%2Fd
+[2026-12-12T02:39:38.952Z] [DEBUG] Discovered OAuth server from redirect: https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com
+[2026-12-12T02:39:38.952Z] [INFO] Cluster discovery complete: API=https://api.rhoai.cluster.example.com:6443, DevSpaces=https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-12T02:39:38.952Z] [DEBUG] KubeConfig created for https://api.rhoai.cluster.example.com:6443
+[2026-12-12T02:39:38.952Z] [DEBUG] Token resolved (key=https://devspaces.apps.rhoai.cluster.example.com)
+[2026-12-12T02:39:38.952Z] [INFO] Discovering cluster endpoints from: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-12T02:39:39.035Z] [DEBUG] Apps domain: apps.rhoai.cluster.example.com
+[2026-12-12T02:39:39.035Z] [DEBUG] API URL: https://api.rhoai.cluster.example.com:6443
+[2026-12-12T02:39:39.035Z] [DEBUG] DevSpaces URL: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-12T02:39:39.035Z] [DEBUG] Fetching OAuth metadata from https://api.rhoai.cluster.example.com:6443/.well-known/oauth-authorization-server
+[2026-12-12T02:39:39.109Z] [DEBUG] HTTP 404 from GET api.rhoai.cluster.example.com/.well-known/oauth-authorization-server: 404 page not found
+
+[2026-12-12T02:39:39.109Z] [DEBUG] Failed to fetch OAuth metadata from https://api.rhoai.cluster.example.com:6443: HttpError: HTTP 404: 404 page not found
+
+[2026-12-12T02:39:39.109Z] [DEBUG] Following redirect from https://devspaces.apps.rhoai.cluster.example.com/oauth/start to discover OAuth endpoints
+[2026-12-12T02:39:39.186Z] [DEBUG] HTTP 302 from GET devspaces.apps.rhoai.cluster.example.com/oauth/start: <a href="https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com/realms/agents/protocol/openid-connect/auth?approval_prompt=force&amp;client_id=devspaces&amp;redirect_uri=https%3A%2F%2Fd
+[2026-12-12T02:39:39.186Z] [DEBUG] Discovered OAuth server from redirect: https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com
+[2026-12-12T02:39:39.186Z] [INFO] Cluster discovery complete: API=https://api.rhoai.cluster.example.com:6443, DevSpaces=https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-12T02:39:39.186Z] [DEBUG] KubeConfig created for https://api.rhoai.cluster.example.com:6443
+[2026-12-12T02:39:39.274Z] [INFO] Workspace python phase: Running
+[2026-12-12T02:39:39.274Z] [INFO] Finding pod for python
+[2026-12-12T02:39:39.515Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-12T02:39:39.515Z] [INFO] Installing REH on workspace0135b74ee6dd4f8e-5845bd7894-6ktfw/py
+[2026-12-12T02:39:39.516Z] [INFO] ServerConfig: rehDownloadUrl = '(using product.json)'
+[2026-12-12T02:39:39.516Z] [DEBUG] Server config: version=1.145.0 commit=6288901a app=kiro-server
+[2026-12-12T02:39:39.517Z] [INFO] Installing REH server on workspace0135b74ee6dd4f8e-5845bd7894-6ktfw/py via K8s exec
+[2026-12-12T02:39:53.116Z] [DEBUG] Server install output:
+Downloading server from https://prod.download.desktop.kiro.dev/releases/remotes/6288901a51b6052d20cab8352e289898f9bc2961/kiro-reh-linux-x64.tar.gz
+Server installed to /opt/app-root/src/.kiro-server/bin/6288901a51b6052d20cab8352e289898f9bc2961
+f14a33125e15637fb602d32c: start
+exitCode==0==
+serverScript==/opt/app-root/src/.kiro-server/bin/6288901a51b6052d20cab8352e289898f9bc2961/bin/kiro-server==
+listeningOn==34361==
+connectionToken==<redacted>==
+osReleaseId==rhel==
+arch==x86_64==
+platform==linux==
+tmpDir==/tmp==
+f14a33125e15637fb602d32c: end
+
+[2026-12-12T02:39:53.116Z] [INFO] REH server ready: script=/opt/app-root/src/.kiro-server/bin/6288901a51b6052d20cab8352e289898f9bc2961/bin/kiro-server, port=34361, platform=linux, arch=x86_64
+[2026-12-12T02:39:53.116Z] [INFO] REH listening on port 34361
+[2026-12-12T02:39:53.116Z] [INFO] Port-forward: localhost:43761 → workspace0135b74ee6dd4f8e-5845bd7894-6ktfw:34361
+[2026-12-12T02:39:58.522Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-12T02:39:58.539Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-12T02:39:58.539Z] [INFO] App tunnel: localhost:39609 → workspace0135b74ee6dd4f8e-5845bd7894-6ktfw:39609
+[2026-12-12T02:40:03.419Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-12T02:40:08.391Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-12T02:40:13.390Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-12T02:40:18.483Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-12T02:40:23.485Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-12T02:40:28.449Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-12T02:40:33.406Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-12T02:40:38.466Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-12T02:40:43.472Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-12T02:40:48.469Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-12T02:40:53.568Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-12T02:40:58.396Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-12T02:41:03.330Z] [INFO] Pod not found, waiting for new pod before reloading...
+[2026-12-12T02:41:03.330Z] [INFO] Waiting for DevWorkspace phase to reach Running...
+[2026-12-12T02:41:06.416Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"63f6c987-1281-41b5-89c1-44163a72fca2","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Sat, 12 Dec 2026 02:41:06 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-12T02:41:09.510Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"1a7e560d-c47b-4110-b9e1-7cf403924b7a","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Sat, 12 Dec 2026 02:41:09 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-12T02:41:12.604Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"6bc69638-a4fa-451c-889c-befa14293f49","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Sat, 12 Dec 2026 02:41:12 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-12T02:41:15.693Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"6d10b9dd-14dc-4c62-95f1-58410fbb70fd","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Sat, 12 Dec 2026 02:41:15 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-12T02:41:18.789Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"bf0adf00-4933-4a48-ad70-d66e9f1140f2","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Sat, 12 Dec 2026 02:41:18 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-12T02:41:21.878Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"4daea99b-50ac-4411-9d6f-cebd889cf43d","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Sat, 12 Dec 2026 02:41:21 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-12T02:41:25.014Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"cfd5e190-41d9-4374-8d28-657c1fe58546","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Sat, 12 Dec 2026 02:41:25 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-12T02:41:28.091Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"5906b359-bb67-40af-96c5-48c3347174b2","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Sat, 12 Dec 2026 02:41:28 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-12T02:41:31.201Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"a66c3177-21db-4b2f-b36b-70df8a4a0b92","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Sat, 12 Dec 2026 02:41:31 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-12T02:41:34.298Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"6e2314a1-c33a-4e4f-808c-26b31dff5db6","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Sat, 12 Dec 2026 02:41:34 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-12T02:41:37.372Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"0081f31a-f1ff-43d9-bde6-b529ec369b24","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Sat, 12 Dec 2026 02:41:37 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-12T02:41:40.455Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"a3c34512-dd71-4a8d-9384-813662a9a0f8","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Sat, 12 Dec 2026 02:41:40 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-12T02:41:43.545Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"2b1807f2-989e-407c-a466-82b9253c9064","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Sat, 12 Dec 2026 02:41:43 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-12T02:41:46.635Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"2a6a5ca2-8517-40f7-87fb-68b3aa1557ad","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Sat, 12 Dec 2026 02:41:46 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-12T02:41:49.711Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"0a8d114c-660b-4dda-8136-fa9bad673061","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Sat, 12 Dec 2026 02:41:49 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}

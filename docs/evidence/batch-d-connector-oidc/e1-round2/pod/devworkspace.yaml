@@ -1,0 +1,187 @@
+apiVersion: workspace.devfile.io/v1alpha2
+kind: DevWorkspace
+metadata:
+  annotations:
+    che.eclipse.org/che-editor: che-incubator/che-code/latest
+    che.eclipse.org/devfile: |
+      schemaVersion: 2.2.0
+      metadata:
+        attributes:
+          alpha.dockerimage-port: 8081
+        name: python
+        projectType: Python
+        displayName: Python
+        icon: https://raw.githubusercontent.com/devfile-samples/devfile-stack-icons/main/python.svg
+        description: Python is an interpreted, object-oriented, high-level programming language with dynamic semantics. Its high-level built in data structures, combined with dynamic typing and dynamic binding, make it very attractive for Rapid Application Development, as well as for use as a scripting or glue language to connect existing components together.
+        language: Python
+        version: 1.0.1
+        provider: Red Hat
+        tags:
+          - Python
+          - Pip
+          - Flask
+        supportUrl: https://github.com/devfile-samples/devfile-support#support-information
+      components:
+        - name: image-build
+          image:
+            imageName: python-image:latest
+            dockerfile:
+              uri: docker/Dockerfile
+              buildContext: .
+              rootRequired: false
+        - attributes:
+            deployment/replicas: 1
+            deployment/cpuRequest: 10m
+            deployment/memoryRequest: 50Mi
+            deployment/container-port: 8081
+          name: kubernetes-deploy
+          kubernetes:
+            uri: deploy.yaml
+            endpoints:
+              - name: http-8081
+                targetPort: 8081
+                path: /
+                secure: true
+      commands:
+        - id: build-image
+          apply:
+            component: image-build
+        - id: deployk8s
+          apply:
+            component: kubernetes-deploy
+        - id: deploy
+          composite:
+            commands:
+              - build-image
+              - deployk8s
+            group:
+              kind: deploy
+              isDefault: true
+      parent:
+        id: python
+        registryUrl: https://registry.devfile.io
+        version: 2.1.0
+    che.eclipse.org/devfile-source: |
+      scm:
+        repo: https://github.com/devfile-samples/devfile-sample-python-basic.git
+        fileName: devfile.yaml
+      factory:
+        params: url=https://github.com/devfile-samples/devfile-sample-python-basic
+    che.eclipse.org/last-updated-timestamp: "2026-12-12T02:38:10.300Z"
+    controller.devfile.io/started-at: "1797043173702"
+    controller.devfile.io/validated-kubernetes-resources: '[]'
+    controller.devfile.io/validated-scc: ""
+  creationTimestamp: "2026-12-12T02:38:08Z"
+  finalizers:
+    - storage.controller.devfile.io
+    - rbac.controller.devfile.io
+  generation: 3
+  labels:
+    controller.devfile.io/creator: fc9dd291-2650-4bd4-8cf3-65a7d46439b3
+    kubernetes.io/metadata.name: python
+  name: python
+  namespace: devspaces-user1-devspaces
+  resourceVersion: "7557050"
+  uid: 0135b74e-e6dd-4f8e-8758-76ec4ec853e9
+spec:
+  contributions:
+    - kubernetes:
+        name: che-code-python
+      name: editor
+  routingClass: che
+  started: true
+  template:
+    attributes:
+      alpha.dockerimage-port: 8081
+      controller.devfile.io/devworkspace-config:
+        name: devworkspace-config
+        namespace: openshift-devspaces
+      controller.devfile.io/storage-type: per-user
+    commands:
+      - apply:
+          component: image-build
+        id: build-image
+      - apply:
+          component: kubernetes-deploy
+        id: deployk8s
+      - composite:
+          commands:
+            - build-image
+            - deployk8s
+          group:
+            isDefault: true
+            kind: deploy
+        id: deploy
+    components:
+      - image:
+          dockerfile:
+            buildContext: .
+            rootRequired: false
+            uri: docker/Dockerfile
+          imageName: python-image:latest
+        name: image-build
+      - attributes:
+          deployment/container-port: 8081
+          deployment/cpuRequest: 10m
+          deployment/memoryRequest: 50Mi
+          deployment/replicas: 1
+        kubernetes:
+          endpoints:
+            - exposure: public
+              name: http-8081
+              path: /
+              protocol: http
+              secure: true
+              targetPort: 8081
+          uri: deploy.yaml
+        name: kubernetes-deploy
+    parent:
+      id: python
+      registryUrl: https://registry.devfile.io
+      version: 2.1.0
+    projects:
+      - git:
+          remotes:
+            origin: https://github.com/devfile-samples/devfile-sample-python-basic.git
+        name: devfile-sample-python-basic
+status:
+  conditions:
+    - lastTransitionTime: "2026-12-12T02:38:10Z"
+      message: DevWorkspace is starting
+      status: "True"
+      type: Started
+    - lastTransitionTime: "2026-12-12T02:38:11Z"
+      message: Resolved plugins and parents from DevWorkspace
+      status: "True"
+      type: DevWorkspaceResolved
+    - lastTransitionTime: "2026-12-12T02:38:11Z"
+      message: Storage ready
+      status: "True"
+      type: StorageReady
+    - lastTransitionTime: "2026-12-12T02:38:12Z"
+      message: Networking ready
+      status: "True"
+      type: RoutingReady
+    - lastTransitionTime: "2026-12-12T02:38:13Z"
+      message: DevWorkspace serviceaccount ready
+      status: "True"
+      type: ServiceAccountReady
+    - lastTransitionTime: "2026-12-12T02:38:13Z"
+      message: DevWorkspace secrets ready
+      status: "True"
+      type: PullSecretsReady
+    - lastTransitionTime: "2026-12-12T02:38:13Z"
+      message: Kubernetes components ready
+      status: "True"
+      type: KubernetesComponentsProvisioned
+    - lastTransitionTime: "2026-12-12T02:39:32Z"
+      message: DevWorkspace deployment ready
+      status: "True"
+      type: DeploymentReady
+    - lastTransitionTime: "2026-12-12T02:39:33Z"
+      status: "True"
+      type: Ready
+  devworkspaceId: workspace0135b74ee6dd4f8e
+  mainUrl: https://devspaces.apps.rhoai.cluster.example.com/devspaces-user1/python/3100/
+  message: https://devspaces.apps.rhoai.cluster.example.com/devspaces-user1/python/3100/
+  phase: Running

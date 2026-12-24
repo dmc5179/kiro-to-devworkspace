@@ -1,0 +1,191 @@
+[2026-12-23T23:22:33.949Z] [INFO] Dev Spaces Connector activating...
+[2026-12-23T23:22:33.949Z] [INFO] [Version] 0.11.1 (3627da0)
+[2026-12-23T23:22:33.949Z] [INFO] [detectIDE] appName: kiro, uriScheme: kiro
+[2026-12-23T23:22:33.949Z] [INFO] [detectIDE] Detection result: isVSCode=false, isOSS=false, isVSCodium=false, isUnknownFork=true, isKiro=true
+[2026-12-23T23:22:33.949Z] [INFO] [IDE Detection] isVSCode=false, isOSS=false, isVSCodium=false, isUnknownFork=true, isKiro=true
+[2026-12-23T23:22:33.949Z] [INFO] [IDE Detection] App Name: Kiro, URI Scheme: kiro
+[2026-12-23T23:22:33.949Z] [DEBUG] [TLS] No bundled CA bundle found, falling back to system CAs.
+[2026-12-23T23:22:33.950Z] [DEBUG] [TLS] Loaded CAs from NODE_EXTRA_CA_CERTS: /home/<desktop-user>/.config/kiro-devspaces/rhoai-gqdxv-ca.pem
+[2026-12-23T23:22:33.951Z] [INFO] Remote authority resolver registered (K8s exec transport)
+[2026-12-23T23:22:33.951Z] [INFO] Running in remote session: devspaces
+[2026-12-23T23:22:33.952Z] [INFO] Remote session: found connection info for python
+[2026-12-23T23:22:33.952Z] [INFO] Remote commands registered
+[2026-12-23T23:22:33.952Z] [INFO] Discovering cluster endpoints from: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T23:22:33.952Z] [DEBUG] [TLS] HTTPS agent created with 120 total CA certs (118 Node built-in + 2 extra).
+[2026-12-23T23:22:34.068Z] [DEBUG] Apps domain: apps.rhoai.cluster.example.com
+[2026-12-23T23:22:34.068Z] [DEBUG] API URL: https://api.rhoai.cluster.example.com:6443
+[2026-12-23T23:22:34.068Z] [DEBUG] DevSpaces URL: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T23:22:34.068Z] [DEBUG] Fetching OAuth metadata from https://api.rhoai.cluster.example.com:6443/.well-known/oauth-authorization-server
+[2026-12-23T23:22:34.181Z] [DEBUG] HTTP 404 from GET api.rhoai.cluster.example.com/.well-known/oauth-authorization-server: 404 page not found
+
+[2026-12-23T23:22:34.181Z] [DEBUG] Failed to fetch OAuth metadata from https://api.rhoai.cluster.example.com:6443: HttpError: HTTP 404: 404 page not found
+
+[2026-12-23T23:22:34.181Z] [DEBUG] Following redirect from https://devspaces.apps.rhoai.cluster.example.com/oauth/start to discover OAuth endpoints
+[2026-12-23T23:22:34.294Z] [DEBUG] HTTP 302 from GET devspaces.apps.rhoai.cluster.example.com/oauth/start: <a href="https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com/realms/agents/protocol/openid-connect/auth?approval_prompt=force&amp;client_id=devspaces&amp;redirect_uri=https%3A%2F%2Fd
+[2026-12-23T23:22:34.294Z] [DEBUG] Discovered OAuth server from redirect: https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com
+[2026-12-23T23:22:34.294Z] [INFO] Cluster discovery complete: API=https://api.rhoai.cluster.example.com:6443, DevSpaces=https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T23:22:34.295Z] [DEBUG] KubeConfig created for https://api.rhoai.cluster.example.com:6443
+[2026-12-23T23:22:34.455Z] [INFO] Resolving 'devspaces+python@rhoai' (attempt #1)
+[2026-12-23T23:22:34.455Z] [DEBUG] Resolver getKubeConfig: clusterUrl=https://devspaces.apps.rhoai.cluster.example.com, extraKeys=[rhoai]
+[2026-12-23T23:22:34.455Z] [DEBUG] Token resolved (key=https://devspaces.apps.rhoai.cluster.example.com)
+[2026-12-23T23:22:34.455Z] [INFO] Discovering cluster endpoints from: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T23:22:34.559Z] [DEBUG] Apps domain: apps.rhoai.cluster.example.com
+[2026-12-23T23:22:34.559Z] [DEBUG] API URL: https://api.rhoai.cluster.example.com:6443
+[2026-12-23T23:22:34.559Z] [DEBUG] DevSpaces URL: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T23:22:34.559Z] [DEBUG] Fetching OAuth metadata from https://api.rhoai.cluster.example.com:6443/.well-known/oauth-authorization-server
+[2026-12-23T23:22:34.663Z] [DEBUG] HTTP 404 from GET api.rhoai.cluster.example.com/.well-known/oauth-authorization-server: 404 page not found
+
+[2026-12-23T23:22:34.663Z] [DEBUG] Failed to fetch OAuth metadata from https://api.rhoai.cluster.example.com:6443: HttpError: HTTP 404: 404 page not found
+
+[2026-12-23T23:22:34.663Z] [DEBUG] Following redirect from https://devspaces.apps.rhoai.cluster.example.com/oauth/start to discover OAuth endpoints
+[2026-12-23T23:22:34.761Z] [DEBUG] HTTP 302 from GET devspaces.apps.rhoai.cluster.example.com/oauth/start: <a href="https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com/realms/agents/protocol/openid-connect/auth?approval_prompt=force&amp;client_id=devspaces&amp;redirect_uri=https%3A%2F%2Fd
+[2026-12-23T23:22:34.761Z] [DEBUG] Discovered OAuth server from redirect: https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com
+[2026-12-23T23:22:34.761Z] [INFO] Cluster discovery complete: API=https://api.rhoai.cluster.example.com:6443, DevSpaces=https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T23:22:34.761Z] [DEBUG] KubeConfig created for https://api.rhoai.cluster.example.com:6443
+[2026-12-23T23:22:34.761Z] [DEBUG] Token resolved (key=https://devspaces.apps.rhoai.cluster.example.com)
+[2026-12-23T23:22:34.761Z] [INFO] Discovering cluster endpoints from: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T23:22:34.861Z] [DEBUG] Apps domain: apps.rhoai.cluster.example.com
+[2026-12-23T23:22:34.861Z] [DEBUG] API URL: https://api.rhoai.cluster.example.com:6443
+[2026-12-23T23:22:34.861Z] [DEBUG] DevSpaces URL: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T23:22:34.861Z] [DEBUG] Fetching OAuth metadata from https://api.rhoai.cluster.example.com:6443/.well-known/oauth-authorization-server
+[2026-12-23T23:22:34.963Z] [DEBUG] HTTP 404 from GET api.rhoai.cluster.example.com/.well-known/oauth-authorization-server: 404 page not found
+
+[2026-12-23T23:22:34.963Z] [DEBUG] Failed to fetch OAuth metadata from https://api.rhoai.cluster.example.com:6443: HttpError: HTTP 404: 404 page not found
+
+[2026-12-23T23:22:34.963Z] [DEBUG] Following redirect from https://devspaces.apps.rhoai.cluster.example.com/oauth/start to discover OAuth endpoints
+[2026-12-23T23:22:35.065Z] [DEBUG] HTTP 302 from GET devspaces.apps.rhoai.cluster.example.com/oauth/start: <a href="https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com/realms/agents/protocol/openid-connect/auth?approval_prompt=force&amp;client_id=devspaces&amp;redirect_uri=https%3A%2F%2Fd
+[2026-12-23T23:22:35.065Z] [DEBUG] Discovered OAuth server from redirect: https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com
+[2026-12-23T23:22:35.065Z] [INFO] Cluster discovery complete: API=https://api.rhoai.cluster.example.com:6443, DevSpaces=https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T23:22:35.066Z] [DEBUG] KubeConfig created for https://api.rhoai.cluster.example.com:6443
+[2026-12-23T23:22:35.172Z] [INFO] Workspace python phase: Running
+[2026-12-23T23:22:35.172Z] [INFO] Finding pod for python
+[2026-12-23T23:22:35.414Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:22:35.414Z] [INFO] Installing REH on workspaceb3e069a4cff449a1-696d45df7f-4kdt2/py
+[2026-12-23T23:22:35.415Z] [INFO] ServerConfig: rehDownloadUrl = '(using product.json)'
+[2026-12-23T23:22:35.415Z] [DEBUG] Server config: version=1.145.0 commit=6288901a app=kiro-server
+[2026-12-23T23:22:35.415Z] [INFO] Installing REH server on workspaceb3e069a4cff449a1-696d45df7f-4kdt2/py via K8s exec
+[2026-12-23T23:22:37.122Z] [DEBUG] Server install output:
+Server already installed at /opt/app-root/src/.kiro-server/bin/6288901a51b6052d20cab8352e289898f9bc2961/bin/kiro-server
+Killed existing server (PID 66)
+7a3127f58dc959e0d8cdd36b: start
+exitCode==0==
+serverScript==/opt/app-root/src/.kiro-server/bin/6288901a51b6052d20cab8352e289898f9bc2961/bin/kiro-server==
+listeningOn==44815==
+connectionToken==<redacted>==
+osReleaseId==rhel==
+arch==x86_64==
+platform==linux==
+tmpDir==/tmp==
+7a3127f58dc959e0d8cdd36b: end
+
+[2026-12-23T23:22:37.122Z] [INFO] REH server ready: script=/opt/app-root/src/.kiro-server/bin/6288901a51b6052d20cab8352e289898f9bc2961/bin/kiro-server, port=44815, platform=linux, arch=x86_64
+[2026-12-23T23:22:37.122Z] [INFO] REH listening on port 44815
+[2026-12-23T23:22:37.123Z] [INFO] Port-forward: localhost:39701 → workspaceb3e069a4cff449a1-696d45df7f-4kdt2:44815
+[2026-12-23T23:22:40.800Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:22:40.800Z] [INFO] App tunnel: localhost:32959 → workspaceb3e069a4cff449a1-696d45df7f-4kdt2:3128
+[2026-12-23T23:22:41.051Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:22:41.051Z] [INFO] App tunnel: localhost:45995 → workspaceb3e069a4cff449a1-696d45df7f-4kdt2:32959
+[2026-12-23T23:22:41.301Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:22:41.302Z] [INFO] App tunnel: localhost:36895 → workspaceb3e069a4cff449a1-696d45df7f-4kdt2:36895
+[2026-12-23T23:22:41.521Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:22:41.522Z] [INFO] App tunnel: localhost:39715 → workspaceb3e069a4cff449a1-696d45df7f-4kdt2:37455
+[2026-12-23T23:22:41.766Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:22:41.766Z] [INFO] App tunnel: localhost:34815 → workspaceb3e069a4cff449a1-696d45df7f-4kdt2:42103
+[2026-12-23T23:22:42.022Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:22:42.022Z] [INFO] App tunnel: localhost:34567 → workspaceb3e069a4cff449a1-696d45df7f-4kdt2:34815
+[2026-12-23T23:22:42.257Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:22:42.257Z] [INFO] App tunnel: localhost:38117 → workspaceb3e069a4cff449a1-696d45df7f-4kdt2:38117
+[2026-12-23T23:22:42.470Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:22:42.497Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:22:42.498Z] [INFO] App tunnel: localhost:35703 → workspaceb3e069a4cff449a1-696d45df7f-4kdt2:38029
+[2026-12-23T23:22:42.742Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:22:42.742Z] [INFO] App tunnel: localhost:40569 → workspaceb3e069a4cff449a1-696d45df7f-4kdt2:35703
+[2026-12-23T23:22:42.973Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:22:42.974Z] [INFO] App tunnel: localhost:35859 → workspaceb3e069a4cff449a1-696d45df7f-4kdt2:35859
+[2026-12-23T23:22:44.144Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:22:44.144Z] [INFO] App tunnel: localhost:40663 → workspaceb3e069a4cff449a1-696d45df7f-4kdt2:44053
+[2026-12-23T23:22:44.423Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:22:44.424Z] [INFO] App tunnel: localhost:36577 → workspaceb3e069a4cff449a1-696d45df7f-4kdt2:40663
+[2026-12-23T23:22:47.462Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:22:52.467Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:22:57.461Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:23:02.475Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:23:07.481Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:23:12.486Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:23:17.492Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:23:22.477Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:23:27.464Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:23:37.273Z] [INFO] Resolving 'devspaces+python@rhoai' (attempt #2)
+[2026-12-23T23:23:37.273Z] [DEBUG] Resolver getKubeConfig: clusterUrl=https://devspaces.apps.rhoai.cluster.example.com, extraKeys=[rhoai]
+[2026-12-23T23:23:37.273Z] [DEBUG] Token resolved (key=https://devspaces.apps.rhoai.cluster.example.com)
+[2026-12-23T23:23:37.273Z] [INFO] Discovering cluster endpoints from: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T23:23:37.388Z] [DEBUG] Apps domain: apps.rhoai.cluster.example.com
+[2026-12-23T23:23:37.389Z] [DEBUG] API URL: https://api.rhoai.cluster.example.com:6443
+[2026-12-23T23:23:37.389Z] [DEBUG] DevSpaces URL: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T23:23:37.389Z] [DEBUG] Fetching OAuth metadata from https://api.rhoai.cluster.example.com:6443/.well-known/oauth-authorization-server
+[2026-12-23T23:23:37.485Z] [DEBUG] HTTP 404 from GET api.rhoai.cluster.example.com/.well-known/oauth-authorization-server: 404 page not found
+
+[2026-12-23T23:23:37.486Z] [DEBUG] Failed to fetch OAuth metadata from https://api.rhoai.cluster.example.com:6443: HttpError: HTTP 404: 404 page not found
+
+[2026-12-23T23:23:37.486Z] [DEBUG] Following redirect from https://devspaces.apps.rhoai.cluster.example.com/oauth/start to discover OAuth endpoints
+[2026-12-23T23:23:37.583Z] [DEBUG] HTTP 302 from GET devspaces.apps.rhoai.cluster.example.com/oauth/start: <a href="https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com/realms/agents/protocol/openid-connect/auth?approval_prompt=force&amp;client_id=devspaces&amp;redirect_uri=https%3A%2F%2Fd
+[2026-12-23T23:23:37.583Z] [DEBUG] Discovered OAuth server from redirect: https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com
+[2026-12-23T23:23:37.583Z] [INFO] Cluster discovery complete: API=https://api.rhoai.cluster.example.com:6443, DevSpaces=https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T23:23:37.583Z] [DEBUG] KubeConfig created for https://api.rhoai.cluster.example.com:6443
+[2026-12-23T23:23:37.583Z] [DEBUG] Token resolved (key=https://devspaces.apps.rhoai.cluster.example.com)
+[2026-12-23T23:23:37.583Z] [INFO] Discovering cluster endpoints from: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T23:23:37.683Z] [DEBUG] Apps domain: apps.rhoai.cluster.example.com
+[2026-12-23T23:23:37.683Z] [DEBUG] API URL: https://api.rhoai.cluster.example.com:6443
+[2026-12-23T23:23:37.683Z] [DEBUG] DevSpaces URL: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T23:23:37.683Z] [DEBUG] Fetching OAuth metadata from https://api.rhoai.cluster.example.com:6443/.well-known/oauth-authorization-server
+[2026-12-23T23:23:37.781Z] [DEBUG] HTTP 404 from GET api.rhoai.cluster.example.com/.well-known/oauth-authorization-server: 404 page not found
+
+[2026-12-23T23:23:37.781Z] [DEBUG] Failed to fetch OAuth metadata from https://api.rhoai.cluster.example.com:6443: HttpError: HTTP 404: 404 page not found
+
+[2026-12-23T23:23:37.781Z] [DEBUG] Following redirect from https://devspaces.apps.rhoai.cluster.example.com/oauth/start to discover OAuth endpoints
+[2026-12-23T23:23:37.886Z] [DEBUG] HTTP 302 from GET devspaces.apps.rhoai.cluster.example.com/oauth/start: <a href="https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com/realms/agents/protocol/openid-connect/auth?approval_prompt=force&amp;client_id=devspaces&amp;redirect_uri=https%3A%2F%2Fd
+[2026-12-23T23:23:37.886Z] [DEBUG] Discovered OAuth server from redirect: https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com
+[2026-12-23T23:23:37.886Z] [INFO] Cluster discovery complete: API=https://api.rhoai.cluster.example.com:6443, DevSpaces=https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T23:23:37.886Z] [DEBUG] KubeConfig created for https://api.rhoai.cluster.example.com:6443
+[2026-12-23T23:23:37.995Z] [INFO] Workspace python phase: Failed
+[2026-12-23T23:23:37.995Z] [INFO] Starting workspace python...
+[2026-12-23T23:24:18.993Z] [INFO] Finding pod for python
+[2026-12-23T23:24:19.226Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:24:19.226Z] [INFO] Installing REH on workspaceb3e069a4cff449a1-696d45df7f-7hvdw/py
+[2026-12-23T23:24:19.226Z] [INFO] Installing REH server on workspaceb3e069a4cff449a1-696d45df7f-7hvdw/py via K8s exec
+[2026-12-23T23:24:27.182Z] [DEBUG] Server install output:
+Downloading server from https://prod.download.desktop.kiro.dev/releases/remotes/6288901a51b6052d20cab8352e289898f9bc2961/kiro-reh-linux-x64.tar.gz
+Server installed to /opt/app-root/src/.kiro-server/bin/6288901a51b6052d20cab8352e289898f9bc2961
+845af0ebada6539eb6459fc4: start
+exitCode==0==
+serverScript==/opt/app-root/src/.kiro-server/bin/6288901a51b6052d20cab8352e289898f9bc2961/bin/kiro-server==
+listeningOn==43725==
+connectionToken==<redacted>==
+osReleaseId==rhel==
+arch==x86_64==
+platform==linux==
+tmpDir==/tmp==
+845af0ebada6539eb6459fc4: end
+
+[2026-12-23T23:24:27.182Z] [INFO] REH server ready: script=/opt/app-root/src/.kiro-server/bin/6288901a51b6052d20cab8352e289898f9bc2961/bin/kiro-server, port=43725, platform=linux, arch=x86_64
+[2026-12-23T23:24:27.182Z] [INFO] REH listening on port 43725
+[2026-12-23T23:24:27.182Z] [INFO] Port-forward: localhost:36607 → workspaceb3e069a4cff449a1-696d45df7f-7hvdw:43725
+[2026-12-23T23:24:29.937Z] [DEBUG] Token resolved (key=https://devspaces.apps.rhoai.cluster.example.com)
+[2026-12-23T23:24:29.937Z] [INFO] Discovering cluster endpoints from: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T23:24:30.038Z] [DEBUG] Apps domain: apps.rhoai.cluster.example.com
+[2026-12-23T23:24:30.038Z] [DEBUG] API URL: https://api.rhoai.cluster.example.com:6443
+[2026-12-23T23:24:30.038Z] [DEBUG] DevSpaces URL: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T23:24:30.038Z] [DEBUG] Fetching OAuth metadata from https://api.rhoai.cluster.example.com:6443/.well-known/oauth-authorization-server
+[2026-12-23T23:24:30.144Z] [DEBUG] HTTP 404 from GET api.rhoai.cluster.example.com/.well-known/oauth-authorization-server: 404 page not found
+
+[2026-12-23T23:24:30.145Z] [DEBUG] Failed to fetch OAuth metadata from https://api.rhoai.cluster.example.com:6443: HttpError: HTTP 404: 404 page not found
+
+[2026-12-23T23:24:30.145Z] [DEBUG] Following redirect from https://devspaces.apps.rhoai.cluster.example.com/oauth/start to discover OAuth endpoints
+[2026-12-23T23:24:30.244Z] [DEBUG] HTTP 302 from GET devspaces.apps.rhoai.cluster.example.com/oauth/start: <a href="https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com/realms/agents/protocol/openid-connect/auth?approval_prompt=force&amp;client_id=devspaces&amp;redirect_uri=https%3A%2F%2Fd
+[2026-12-23T23:24:30.244Z] [DEBUG] Discovered OAuth server from redirect: https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com
+[2026-12-23T23:24:30.244Z] [INFO] Cluster discovery complete: API=https://api.rhoai.cluster.example.com:6443, DevSpaces=https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T23:24:30.244Z] [DEBUG] KubeConfig created for https://api.rhoai.cluster.example.com:6443
+[2026-12-23T23:24:30.353Z] [INFO] Workspace python phase: Running
+[2026-12-23T23:24:30.587Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:24:30.777Z] [INFO] Dev Spaces Connector deactivated
+[2026-12-23T23:24:30.777Z] [ERROR] Restart failed: Canceled: Canceled

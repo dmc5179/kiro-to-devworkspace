@@ -1,0 +1,29 @@
+devworkspace.name	python	INFO
+outdir	docs/evidence/batch-d-connector-oidc/e1-round2/pod	INFO
+devworkspace.id	workspace0135b74ee6dd4f8e	INFO
+devworkspace.phase	Running	PASS
+pod.name	workspace0135b74ee6dd4f8e-5845bd7894-6ktfw	INFO
+pod.node	worker-1.cluster.example.internal	INFO
+pod.phase	Running	PASS
+pod.scc (expect restricted-v2)	restricted-v2	PASS
+pod.container.py.runAsUser	1001080000	INFO
+pod.container.py.runAsNonRoot	true	PASS
+pod.container.py.allowPrivilegeEscalation	false	PASS
+pod.container.py.resources.requests	memory=384Mi	INFO
+pod.container.py.resources.limits	memory=1280Mi	INFO
+pod.container.che-gateway.runAsUser	1001080000	INFO
+pod.container.che-gateway.runAsNonRoot	true	PASS
+pod.container.che-gateway.allowPrivilegeEscalation	false	PASS
+pod.container.che-gateway.resources.requests	cpu=50m,memory=64Mi	INFO
+pod.container.che-gateway.resources.limits	memory=256Mi	INFO
+events (pod-scoped)	23 lines	INFO
+main container	py (fallback: first container not che-gateway/*-page)	INFO
+exec: id.txt	collected	PASS
+exec: ps.txt	collected	PASS
+exec: kiro-server.txt	collected	PASS
+exec: home.txt	collected	PASS
+exec: token-presence.txt	collected	PASS
+exec: limits.txt	collected	PASS
+Kiro REH (~/.kiro-server or ~/.kiro-ssh)	installed	PASS
+kiro auth token file	absent	INFO
+redaction	env values matching TOKEN\|SECRET\|PASSWORD\|KEY -> <redacted> (devworkspace.yaml, pod.yaml); ps args containing token -> <redacted>	INFO

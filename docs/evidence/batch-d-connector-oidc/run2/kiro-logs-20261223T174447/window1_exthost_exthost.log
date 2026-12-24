@@ -1,0 +1,23 @@
+2026-12-23 17:44:48.602 [info] Extension host with pid 1119567 started
+2026-12-23 17:44:48.628 [info] ExtensionService#_doActivateExtension vscode.github-authentication, startup: false, activationEvent: 'onAuthenticationRequest:github'
+2026-12-23 17:44:48.634 [info] ExtensionService#_doActivateExtension vscode.emmet, startup: false, activationEvent: 'onLanguage'
+2026-12-23 17:44:48.657 [info] ExtensionService#_doActivateExtension vscode.git-base, startup: true, activationEvent: '*', root cause: vscode.git
+2026-12-23 17:44:48.659 [info] ExtensionService#_doActivateExtension vscode.git, startup: true, activationEvent: '*'
+2026-12-23 17:44:48.674 [info] ExtensionService#_doActivateExtension vscode.github, startup: true, activationEvent: '*'
+2026-12-23 17:44:48.716 [info] Eager extensions activated
+2026-12-23 17:44:48.716 [info] [node-compile-cache] extension-host: packaged cache inactive (status: disabled, configured: /home/<desktop-user>/.local/share/kiro/resources/app/node-compile-cache/extension-host, active: none)
+2026-12-23 17:44:48.725 [info] ExtensionService#_doActivateExtension kiro.kiro-authentication, startup: false, activationEvent: 'onAuthenticationRequest:kiro'
+2026-12-23 17:44:48.746 [info] Extension host with pid 1119604 started
+2026-12-23 17:44:48.779 [info] ExtensionService#_doActivateExtension kiro.kiroAgent, startup: false, activationEvent: 'onView:kiro.views.emptyWorkspace'
+2026-12-23 17:44:48.785 [info] ExtensionService#_doActivateExtension vscode.debug-auto-launch, startup: false, activationEvent: 'onStartupFinished'
+2026-12-23 17:44:48.786 [info] ExtensionService#_doActivateExtension kiro.kiro-dev-containers, startup: false, activationEvent: 'onStartupFinished'
+2026-12-23 17:44:48.790 [info] ExtensionService#_doActivateExtension vscode.merge-conflict, startup: false, activationEvent: 'onStartupFinished'
+2026-12-23 17:44:48.792 [info] ExtensionService#_doActivateExtension Anthropic.claude-code, startup: false, activationEvent: 'onStartupFinished'
+2026-12-23 17:44:49.764 [info] ExtensionService#_doActivateExtension kiro.kiro-remote, startup: false, activationEvent: 'onCommand:_kiro.remoteSsh.getTreeChildren'
+2026-12-23 17:44:49.765 [info] Eager extensions activated
+2026-12-23 17:44:49.766 [info] [node-compile-cache] extension-host: packaged cache inactive (status: disabled, configured: /home/<desktop-user>/.local/share/kiro/resources/app/node-compile-cache/extension-host, active: none)
+2026-12-23 17:44:54.163 [info] ExtensionService#_doActivateExtension redhat.devspaces-remote-connector, startup: false, activationEvent: 'onView:devspacesWelcome'
+2026-12-23 17:44:59.112 [info] Extension host terminating: received terminate message from renderer
+2026-12-23 17:44:59.115 [info] Extension host terminating: received terminate message from renderer
+2026-12-23 17:44:59.118 [info] Extension host with pid 1119604 exiting with code 0
+2026-12-23 17:44:59.119 [info] Extension host with pid 1119567 exiting with code 0

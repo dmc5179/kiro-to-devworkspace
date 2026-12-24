@@ -1,0 +1,33 @@
+[2026-12-23T22:44:54.205Z] [INFO] Dev Spaces Connector activating...
+[2026-12-23T22:44:54.205Z] [INFO] [Version] 0.11.1 (3627da0)
+[2026-12-23T22:44:54.205Z] [INFO] [detectIDE] appName: kiro, uriScheme: kiro
+[2026-12-23T22:44:54.205Z] [INFO] [detectIDE] Detection result: isVSCode=false, isOSS=false, isVSCodium=false, isUnknownFork=true, isKiro=true
+[2026-12-23T22:44:54.205Z] [INFO] [IDE Detection] isVSCode=false, isOSS=false, isVSCodium=false, isUnknownFork=true, isKiro=true
+[2026-12-23T22:44:54.205Z] [INFO] [IDE Detection] App Name: Kiro, URI Scheme: kiro
+[2026-12-23T22:44:54.205Z] [DEBUG] [TLS] No bundled CA bundle found, falling back to system CAs.
+[2026-12-23T22:44:54.205Z] [DEBUG] [TLS] Loaded CAs from NODE_EXTRA_CA_CERTS: /home/<desktop-user>/.config/kiro-devspaces/rhoai-gqdxv-ca.pem
+[2026-12-23T22:44:54.205Z] [INFO] Remote authority resolver registered (K8s exec transport)
+[2026-12-23T22:44:54.207Z] [INFO] Discovering cluster endpoints from: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T22:44:54.207Z] [DEBUG] [TLS] HTTPS agent created with 120 total CA certs (118 Node built-in + 2 extra).
+[2026-12-23T22:44:54.212Z] [DEBUG] Token needs refresh, triggering silent re-auth
+[2026-12-23T22:44:54.212Z] [WARN] Proactive refresh failed: Error: No cluster endpoints — cannot refresh
+[2026-12-23T22:44:54.240Z] [DEBUG] Token needs refresh, triggering silent re-auth
+[2026-12-23T22:44:54.240Z] [WARN] Proactive refresh failed: Error: No cluster endpoints — cannot refresh
+[2026-12-23T22:44:54.362Z] [DEBUG] Apps domain: apps.rhoai.cluster.example.com
+[2026-12-23T22:44:54.362Z] [DEBUG] API URL: https://api.rhoai.cluster.example.com:6443
+[2026-12-23T22:44:54.362Z] [DEBUG] DevSpaces URL: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T22:44:54.362Z] [DEBUG] Fetching OAuth metadata from https://api.rhoai.cluster.example.com:6443/.well-known/oauth-authorization-server
+[2026-12-23T22:44:54.469Z] [DEBUG] HTTP 404 from GET api.rhoai.cluster.example.com/.well-known/oauth-authorization-server: 404 page not found
+
+[2026-12-23T22:44:54.469Z] [DEBUG] Failed to fetch OAuth metadata from https://api.rhoai.cluster.example.com:6443: HttpError: HTTP 404: 404 page not found
+
+[2026-12-23T22:44:54.469Z] [DEBUG] Following redirect from https://devspaces.apps.rhoai.cluster.example.com/oauth/start to discover OAuth endpoints
+[2026-12-23T22:44:54.582Z] [DEBUG] HTTP 302 from GET devspaces.apps.rhoai.cluster.example.com/oauth/start: <a href="https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com/realms/agents/protocol/openid-connect/auth?approval_prompt=force&amp;client_id=devspaces&amp;redirect_uri=https%3A%2F%2Fd
+[2026-12-23T22:44:54.582Z] [DEBUG] Discovered OAuth server from redirect: https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com
+[2026-12-23T22:44:54.583Z] [INFO] Cluster discovery complete: API=https://api.rhoai.cluster.example.com:6443, DevSpaces=https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T22:44:54.583Z] [INFO] Restored session for https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T22:44:54.583Z] [DEBUG] Token needs refresh, triggering silent re-auth
+[2026-12-23T22:44:54.583Z] [INFO] Silently re-authenticating...
+[2026-12-23T22:44:54.584Z] [DEBUG] OAuth callback server listening on port 40479
+[2026-12-23T22:44:54.584Z] [INFO] Opening browser for OAuth authentication...
+[2026-12-23T22:44:54.584Z] [DEBUG] Auth URL: https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com/oauth/authorize?client_id=openshift-cli-client&redirect_uri=http%3A%2F%2F127.0.0.1%3A40479%2Fcallback&response_type=code&code_challenge=dG5fWj0EROqVCkILYJ0NEeRLGMg8cORzKZ0Aagsv8ig&code_challenge_method=S256&state=<redacted>

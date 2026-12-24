@@ -1,0 +1,14 @@
+    PID USER       RSS COMMAND
+    112 1001080+ 171488 /checode/checode-linux-libc/ubi9/node --dns-result-order=ipv4first /checode/checode-linux-libc/ubi9/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+     16 1001080+ 124908 /checode/checode-linux-libc/ubi9/node ./launcher/entrypoint.js
+    155 1001080+ 105736 /opt/app-root/src/.kiro-server/bin/6288901a51b6052d20cab8352e289898f9bc2961/node /opt/app-root/src/.kiro-server/bin/6288901a51b6052d20cab8352e289898f9bc2961/out/server-main.js --start-server --host=127.0.0.1 --port=0 <redacted> <redacted> --telemetry-level off --enable-remote-auto-shutdown --accept-server-license-terms
+     40 1001080+ 104232 /checode/checode-linux-libc/ubi9/node out/server-main.js --host 127.0.0.1 --port 3100 <redacted> --default-workspace /projects/.code-workspace
+     57 1001080+ 70700 /checode/checode-linux-libc/ubi9/node /checode/checode-linux-libc/ubi9/out/bootstrap-fork --type=fileWatcher
+    599 1001080+ 64156 /opt/app-root/src/.kiro-server/bin/6288901a51b6052d20cab8352e289898f9bc2961/node /opt/app-root/src/.kiro-server/bin/6288901a51b6052d20cab8352e289898f9bc2961/out/bootstrap-fork --type=ptyHost --logsPath /opt/app-root/src/.kiro-server/data/logs/20261212T023953
+     14 1001080+ 40160 ./machine-exec --url 127.0.0.1:3333
+    613 1001080+  4432 ps -eo pid,user,rss,args --sort=-rss
+      3 1001080+  3688 /bin/sh /checode/entrypoint-volume.sh
+    612 1001080+  3744 sh -c ps -eo pid,user,rss,args --sort=-rss | head -40
+    146 1001080+  3640 sh /opt/app-root/src/.kiro-server/bin/6288901a51b6052d20cab8352e289898f9bc2961/bin/kiro-server --start-server --host=127.0.0.1 --port=0 <redacted> <redacted> --telemetry-level off --enable-remote-auto-shutdown --accept-server-license-terms
+    614 1001080+  3076 /usr/bin/coreutils --coreutils-prog-shebang=head /usr/bin/head -40
+      1 1001080+  2952 /usr/bin/coreutils --coreutils-prog-shebang=tail /usr/bin/tail -f /dev/null

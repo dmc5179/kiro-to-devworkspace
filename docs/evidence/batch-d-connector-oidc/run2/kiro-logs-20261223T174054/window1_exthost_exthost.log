@@ -1,0 +1,78 @@
+2026-12-23 17:40:54.916 [info] Extension host with pid 1103912 started
+2026-12-23 17:40:54.916 [info] Skipping acquiring lock for /home/<desktop-user>/.config/Kiro/User/workspaceStorage/6c02ebe73eb85b30196e24ec9fa1d39d.
+2026-12-23 17:40:54.916 [info] $getCanonicalURI invoked for authority (devspaces)
+2026-12-23 17:40:54.921 [info] ExtensionService#_doActivateExtension vscode.github-authentication, startup: false, activationEvent: 'onAuthenticationRequest:github'
+2026-12-23 17:40:54.927 [info] ExtensionService#_doActivateExtension redhat.devspaces-remote-connector, startup: false, activationEvent: 'onResolveRemoteAuthority:devspaces'
+2026-12-23 17:40:54.957 [error] PendingMigrationError: navigator is now a global in nodejs, please see https://aka.ms/vscode-extensions/navigator for additional info on this error.
+    at get (file:///home/<desktop-user>/.local/share/kiro/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:476:8360)
+    at Object.<anonymous> (/home/<desktop-user>/.kiro/extensions/redhat.devspaces-remote-connector-0.11.1-universal/dist/extension.js:79:678161)
+    at Module._compile (node:internal/modules/cjs/loader:1937:14)
+    at Object..js (node:internal/modules/cjs/loader:2070:10)
+    at Module.load (node:internal/modules/cjs/loader:1658:32)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1450:12)
+    at r._load (file:///home/<desktop-user>/.local/share/kiro/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:476:7736)
+    at n._load (file:///home/<desktop-user>/.local/share/kiro/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:307:31664)
+    at n._load (file:///home/<desktop-user>/.local/share/kiro/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:299:31206)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:268:19)
+    at Module.require (node:internal/modules/cjs/loader:1681:12)
+    at require (node:internal/modules/helpers:157:16)
+    at KD._doLoadModule (file:///home/<desktop-user>/.local/share/kiro/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:310:1487)
+2026-12-23 17:40:54.957 [error] PendingMigrationError: navigator is now a global in nodejs, please see https://aka.ms/vscode-extensions/navigator for additional info on this error.
+    at get (file:///home/<desktop-user>/.local/share/kiro/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:476:8360)
+    at Object.<anonymous> (/home/<desktop-user>/.kiro/extensions/redhat.devspaces-remote-connector-0.11.1-universal/dist/extension.js:79:694048)
+    at Module._compile (node:internal/modules/cjs/loader:1937:14)
+    at Object..js (node:internal/modules/cjs/loader:2070:10)
+    at Module.load (node:internal/modules/cjs/loader:1658:32)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1450:12)
+    at r._load (file:///home/<desktop-user>/.local/share/kiro/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:476:7736)
+    at n._load (file:///home/<desktop-user>/.local/share/kiro/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:307:31664)
+    at n._load (file:///home/<desktop-user>/.local/share/kiro/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:299:31206)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:268:19)
+    at Module.require (node:internal/modules/cjs/loader:1681:12)
+    at require (node:internal/modules/helpers:157:16)
+    at KD._doLoadModule (file:///home/<desktop-user>/.local/share/kiro/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:310:1487)
+2026-12-23 17:40:58.315 [info] [resolveAuthority(devspaces,1)][0ms] activating remote resolvers rhoai -> devspaces+python
+2026-12-23 17:40:58.315 [info] [resolveAuthority(devspaces,1)][0ms] activating resolver for rhoai...
+2026-12-23 17:40:58.315 [info] [resolveAuthority(devspaces,1)][0ms] activating resolver for devspaces+python...
+2026-12-23 17:40:58.316 [warning] [resolveAuthority(devspaces,1)][1ms] resolving nested authorities failed: Not an authority that can be resolved!
+2026-12-23 17:40:58.316 [info] [resolveAuthority(devspaces,1)][1ms] activating resolver for devspaces+python@rhoai...
+2026-12-23 17:40:58.316 [info] [resolveAuthority(devspaces,1)][1ms] invoking final resolve()...
+2026-12-23 17:40:59.316 [info] [resolveAuthority(devspaces,1)][1001ms] waiting...
+2026-12-23 17:41:00.316 [info] [resolveAuthority(devspaces,1)][2001ms] waiting...
+2026-12-23 17:41:01.317 [info] [resolveAuthority(devspaces,1)][3002ms] waiting...
+2026-12-23 17:41:02.318 [info] [resolveAuthority(devspaces,1)][4003ms] waiting...
+2026-12-23 17:41:03.319 [info] [resolveAuthority(devspaces,1)][5004ms] waiting...
+2026-12-23 17:41:04.320 [info] [resolveAuthority(devspaces,1)][6005ms] waiting...
+2026-12-23 17:41:05.321 [info] [resolveAuthority(devspaces,1)][7006ms] waiting...
+2026-12-23 17:41:06.323 [info] [resolveAuthority(devspaces,1)][8008ms] waiting...
+2026-12-23 17:41:07.323 [info] [resolveAuthority(devspaces,1)][9008ms] waiting...
+2026-12-23 17:41:07.961 [info] [resolveAuthority(devspaces,1)][9646ms] setting tunnel factory...
+2026-12-23 17:41:07.961 [info] [resolveAuthority(devspaces,1)][9646ms] returned 127.0.0.1:43233
+2026-12-23 17:41:08.725 [info] ExtensionService#_doActivateExtension kiro.kiro-authentication, startup: false, activationEvent: 'onAuthenticationRequest:kiro'
+2026-12-23 17:41:10.692 [info] Eager extensions activated
+2026-12-23 17:41:10.692 [info] [node-compile-cache] extension-host: packaged cache inactive (status: disabled, configured: /home/<desktop-user>/.local/share/kiro/resources/app/node-compile-cache/extension-host, active: none)
+2026-12-23 17:41:10.694 [info] ExtensionService#_doActivateExtension kiro.kiro-dev-containers, startup: false, activationEvent: 'onStartupFinished'
+2026-12-23 17:43:04.147 [info] Extension host terminating: received terminate message from renderer
+2026-12-23 17:43:04.150 [info] Extension host with pid 1103912 exiting with code 0
+2026-12-23 17:43:04.847 [info] Extension host with pid 1113787 started
+2026-12-23 17:43:04.902 [info] ExtensionService#_doActivateExtension vscode.github-authentication, startup: false, activationEvent: 'onAuthenticationRequest:github'
+2026-12-23 17:43:04.919 [info] ExtensionService#_doActivateExtension vscode.emmet, startup: false, activationEvent: 'onLanguage'
+2026-12-23 17:43:04.928 [info] ExtensionService#_doActivateExtension kiro.kiro-authentication, startup: false, activationEvent: 'onAuthenticationRequest:kiro'
+2026-12-23 17:43:04.983 [info] ExtensionService#_doActivateExtension vscode.git-base, startup: false, activationEvent: '*', root cause: vscode.git
+2026-12-23 17:43:04.999 [info] ExtensionService#_doActivateExtension vscode.git, startup: false, activationEvent: '*'
+2026-12-23 17:43:05.015 [info] ExtensionService#_doActivateExtension vscode.github, startup: false, activationEvent: '*'
+2026-12-23 17:43:05.052 [info] Eager extensions activated
+2026-12-23 17:43:05.053 [info] [node-compile-cache] extension-host: packaged cache inactive (status: disabled, configured: /home/<desktop-user>/.local/share/kiro/resources/app/node-compile-cache/extension-host, active: none)
+2026-12-23 17:43:05.057 [info] Extension host with pid 1113833 started
+2026-12-23 17:43:05.070 [info] ExtensionService#_doActivateExtension vscode.debug-auto-launch, startup: false, activationEvent: 'onStartupFinished'
+2026-12-23 17:43:05.073 [info] ExtensionService#_doActivateExtension kiro.kiro-dev-containers, startup: false, activationEvent: 'onStartupFinished'
+2026-12-23 17:43:05.076 [info] ExtensionService#_doActivateExtension vscode.merge-conflict, startup: false, activationEvent: 'onStartupFinished'
+2026-12-23 17:43:05.077 [info] ExtensionService#_doActivateExtension kiro.kiroAgent, startup: false, activationEvent: 'onAuthenticationRequest:kiro'
+2026-12-23 17:43:05.078 [info] ExtensionService#_doActivateExtension Anthropic.claude-code, startup: false, activationEvent: 'onStartupFinished'
+2026-12-23 17:43:06.068 [info] Eager extensions activated
+2026-12-23 17:43:06.068 [info] [node-compile-cache] extension-host: packaged cache inactive (status: disabled, configured: /home/<desktop-user>/.local/share/kiro/resources/app/node-compile-cache/extension-host, active: none)
+2026-12-23 17:43:09.912 [info] ExtensionService#_doActivateExtension redhat.devspaces-remote-connector, startup: false, activationEvent: 'onView:devspacesWelcome'
+2026-12-23 17:43:47.315 [info] Extension host terminating: received terminate message from renderer
+2026-12-23 17:43:47.317 [info] Extension host terminating: received terminate message from renderer
+2026-12-23 17:43:47.322 [info] Extension host with pid 1113787 exiting with code 0
+2026-12-23 17:43:47.325 [info] Extension host with pid 1113833 exiting with code 0

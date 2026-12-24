@@ -1,0 +1,23 @@
+LAST SEEN   TYPE     REASON                   OBJECT                                           MESSAGE
+3m53s       Normal   Scheduled                pod/workspace0135b74ee6dd4f8e-5845bd7894-6ktfw   Successfully assigned devspaces-user1-devspaces/workspace0135b74ee6dd4f8e-5845bd7894-6ktfw to worker-1.cluster.example.internal
+3m51s       Normal   SuccessfulAttachVolume   pod/workspace0135b74ee6dd4f8e-5845bd7894-6ktfw   AttachVolume.Attach succeeded for volume "pvc-9efddc8d-a3dc-4793-b642-f57c466c94a1"
+3m45s       Normal   AddedInterface           pod/workspace0135b74ee6dd4f8e-5845bd7894-6ktfw   Add eth0 [10.128.2.26/23] from ovn-kubernetes
+3m45s       Normal   Pulling                  pod/workspace0135b74ee6dd4f8e-5845bd7894-6ktfw   Pulling image "registry.redhat.io/devworkspace/devworkspace-project-clone-rhel9@sha256:a2f53b985e9a5315cb06e46c923bb74349aa42c171ec8c6386cd9481e4ca65d6"
+3m39s       Normal   Pulled                   pod/workspace0135b74ee6dd4f8e-5845bd7894-6ktfw   Successfully pulled image "registry.redhat.io/devworkspace/devworkspace-project-clone-rhel9@sha256:a2f53b985e9a5315cb06e46c923bb74349aa42c171ec8c6386cd9481e4ca65d6" in 5.855s (5.855s including waiting). Image size: 302290533 bytes.
+3m39s       Normal   Created                  pod/workspace0135b74ee6dd4f8e-5845bd7894-6ktfw   Container created
+3m39s       Normal   Started                  pod/workspace0135b74ee6dd4f8e-5845bd7894-6ktfw   Container started
+3m37s       Normal   Pulling                  pod/workspace0135b74ee6dd4f8e-5845bd7894-6ktfw   Pulling image "registry.access.redhat.com/ubi9/python-39:1-1793277625"
+3m20s       Normal   Pulled                   pod/workspace0135b74ee6dd4f8e-5845bd7894-6ktfw   Successfully pulled image "registry.access.redhat.com/ubi9/python-39:1-1793277625" in 17.008s (17.008s including waiting). Image size: 1028900877 bytes.
+3m20s       Normal   Created                  pod/workspace0135b74ee6dd4f8e-5845bd7894-6ktfw   Container created
+3m20s       Normal   Started                  pod/workspace0135b74ee6dd4f8e-5845bd7894-6ktfw   Container started
+3m19s       Normal   Pulling                  pod/workspace0135b74ee6dd4f8e-5845bd7894-6ktfw   Pulling image "registry.redhat.io/devspaces/code-rhel9@sha256:87fe6099896977d069b3027b93652f65047ced02ec8bf98c7e6c7b4a403a6225"
+2m54s       Normal   Pulled                   pod/workspace0135b74ee6dd4f8e-5845bd7894-6ktfw   Successfully pulled image "registry.redhat.io/devspaces/code-rhel9@sha256:87fe6099896977d069b3027b93652f65047ced02ec8bf98c7e6c7b4a403a6225" in 25.246s (25.246s including waiting). Image size: 1821312007 bytes.
+2m54s       Normal   Created                  pod/workspace0135b74ee6dd4f8e-5845bd7894-6ktfw   Container created
+2m54s       Normal   Started                  pod/workspace0135b74ee6dd4f8e-5845bd7894-6ktfw   Container started
+2m40s       Normal   Pulling                  pod/workspace0135b74ee6dd4f8e-5845bd7894-6ktfw   Pulling image "registry.access.redhat.com/ubi9/python-39:1-1793277625"
+2m39s       Normal   Pulled                   pod/workspace0135b74ee6dd4f8e-5845bd7894-6ktfw   Successfully pulled image "registry.access.redhat.com/ubi9/python-39:1-1793277625" in 1.381s (1.381s including waiting). Image size: 1028900877 bytes.
+2m38s       Normal   Created                  pod/workspace0135b74ee6dd4f8e-5845bd7894-6ktfw   Container created
+2m38s       Normal   Started                  pod/workspace0135b74ee6dd4f8e-5845bd7894-6ktfw   Container started
+2m38s       Normal   Pulled                   pod/workspace0135b74ee6dd4f8e-5845bd7894-6ktfw   Container image "registry.redhat.io/devspaces/traefik-rhel9@sha256:54df5cd37cad42e58ac2bd64266cfb30d097ad8eeddcf6fb331d3cc4c308a065" already present on machine and can be accessed by the pod
+2m38s       Normal   Created                  pod/workspace0135b74ee6dd4f8e-5845bd7894-6ktfw   Container created
+2m38s       Normal   Started                  pod/workspace0135b74ee6dd4f8e-5845bd7894-6ktfw   Container started

@@ -1,0 +1,58 @@
+[2026-12-24T00:03:07.952Z] [INFO] Dev Spaces Connector activating...
+[2026-12-24T00:03:07.952Z] [INFO] [Version] 0.11.1 (3627da0)
+[2026-12-24T00:03:07.952Z] [INFO] [detectIDE] appName: kiro, uriScheme: kiro
+[2026-12-24T00:03:07.952Z] [INFO] [detectIDE] Detection result: isVSCode=false, isOSS=false, isVSCodium=false, isUnknownFork=true, isKiro=true
+[2026-12-24T00:03:07.952Z] [INFO] [IDE Detection] isVSCode=false, isOSS=false, isVSCodium=false, isUnknownFork=true, isKiro=true
+[2026-12-24T00:03:07.952Z] [INFO] [IDE Detection] App Name: Kiro, URI Scheme: kiro
+[2026-12-24T00:03:07.952Z] [DEBUG] [TLS] No bundled CA bundle found, falling back to system CAs.
+[2026-12-24T00:03:07.952Z] [DEBUG] [TLS] Loaded CAs from NODE_EXTRA_CA_CERTS: /home/<desktop-user>/.config/kiro-devspaces/rhoai-gqdxv-ca.pem
+[2026-12-24T00:03:07.952Z] [INFO] Remote authority resolver registered (K8s exec transport)
+[2026-12-24T00:03:07.954Z] [INFO] Discovering cluster endpoints from: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-24T00:03:07.954Z] [DEBUG] [TLS] HTTPS agent created with 120 total CA certs (118 Node built-in + 2 extra).
+[2026-12-24T00:03:08.080Z] [DEBUG] Apps domain: apps.rhoai.cluster.example.com
+[2026-12-24T00:03:08.080Z] [DEBUG] API URL: https://api.rhoai.cluster.example.com:6443
+[2026-12-24T00:03:08.080Z] [DEBUG] DevSpaces URL: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-24T00:03:08.080Z] [DEBUG] Fetching OAuth metadata from https://api.rhoai.cluster.example.com:6443/.well-known/oauth-authorization-server
+[2026-12-24T00:03:08.176Z] [DEBUG] HTTP 404 from GET api.rhoai.cluster.example.com/.well-known/oauth-authorization-server: 404 page not found
+
+[2026-12-24T00:03:08.176Z] [DEBUG] Failed to fetch OAuth metadata from https://api.rhoai.cluster.example.com:6443: HttpError: HTTP 404: 404 page not found
+
+[2026-12-24T00:03:08.176Z] [DEBUG] Following redirect from https://devspaces.apps.rhoai.cluster.example.com/oauth/start to discover OAuth endpoints
+[2026-12-24T00:03:08.276Z] [DEBUG] HTTP 302 from GET devspaces.apps.rhoai.cluster.example.com/oauth/start: <a href="https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com/realms/agents/protocol/openid-connect/auth?approval_prompt=force&amp;client_id=devspaces&amp;redirect_uri=https%3A%2F%2Fd
+[2026-12-24T00:03:08.276Z] [DEBUG] Discovered OAuth server from redirect: https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com
+[2026-12-24T00:03:08.276Z] [INFO] Cluster discovery complete: API=https://api.rhoai.cluster.example.com:6443, DevSpaces=https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-24T00:03:08.277Z] [INFO] Restored session for https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-24T00:03:08.279Z] [DEBUG] KubeConfig created for https://api.rhoai.cluster.example.com:6443
+[2026-12-24T00:03:08.419Z] [INFO] Discovered DevSpaces URL from ConsoleLink: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-24T00:03:08.421Z] [DEBUG] Cluster rhoai updated: api=https://api.rhoai.cluster.example.com:6443, devspaces=https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-24T00:03:08.421Z] [INFO] Looking for namespace for user: devspaces-user1
+[2026-12-24T00:03:08.521Z] [DEBUG] [Strategy 1] Found: devspaces-user1-devspaces
+[2026-12-24T00:03:08.521Z] [INFO] Namespace resolved: devspaces-user1-devspaces
+[2026-12-24T00:03:08.522Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-24T00:03:08.633Z] [DEBUG] Loaded 1 workspaces
+[2026-12-24T00:03:08.637Z] [DEBUG] Cluster rhoai namespace: devspaces-user1-devspaces, user: devspaces-user1
+[2026-12-24T00:03:08.637Z] [INFO] Cluster rhoai initialized with 1 workspaces
+[2026-12-24T00:03:08.637Z] [INFO] Active connection found for python
+[2026-12-24T00:03:08.638Z] [DEBUG] To hide the Remote Explorer sidebar: right-click its icon in the activity bar → Hide
+[2026-12-24T00:03:08.638Z] [INFO] Dev Spaces Connector activated
+[2026-12-24T00:03:12.553Z] [DEBUG] KubeConfig created for https://api.rhoai.cluster.example.com:6443
+[2026-12-24T00:03:13.095Z] [INFO] Opening remote workspace: vscode-remote://devspaces%2Bpython@rhoai/home/user (newWindow: true)
+[2026-12-24T00:03:23.637Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-24T00:03:23.752Z] [DEBUG] Loaded 1 workspaces
+[2026-12-24T00:03:38.643Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-24T00:03:38.752Z] [DEBUG] Loaded 1 workspaces
+[2026-12-24T00:03:53.645Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-24T00:03:53.755Z] [DEBUG] Loaded 1 workspaces
+[2026-12-24T00:04:08.650Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-24T00:04:08.766Z] [DEBUG] Loaded 1 workspaces
+[2026-12-24T00:04:23.651Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-24T00:04:23.756Z] [DEBUG] Loaded 1 workspaces
+[2026-12-24T00:04:38.655Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-24T00:04:38.758Z] [DEBUG] Loaded 1 workspaces
+[2026-12-24T00:04:53.658Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-24T00:04:53.761Z] [DEBUG] Loaded 1 workspaces
+[2026-12-24T00:05:08.661Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-24T00:05:08.767Z] [DEBUG] Loaded 0 workspaces
+[2026-12-24T00:05:23.663Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-24T00:05:23.774Z] [DEBUG] Loaded 0 workspaces
+[2026-12-24T00:05:36.563Z] [INFO] Dev Spaces Connector deactivated

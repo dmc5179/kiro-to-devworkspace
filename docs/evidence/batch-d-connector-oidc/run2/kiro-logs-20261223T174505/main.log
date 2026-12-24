@@ -1,0 +1,17 @@
+2026-12-23 17:45:05.452 [info] [node-compile-cache] main: packaged cache inactive (status: disabled, configured: /home/<desktop-user>/.local/share/kiro/resources/app/node-compile-cache/main, active: none)
+2026-12-23 17:45:05.453 [info] StorageMainService: creating application shared storage
+2026-12-23 17:45:05.456 [info] LinuxUrlHandlerManager: Starting automatic URL handler detection and registration
+2026-12-23 17:45:05.481 [info] [WebviewProcessMonitor] Service starting
+2026-12-23 17:45:05.551 [info] [shared storage] Creating shared storage database at '/home/<desktop-user>/.kiro-shared/sharedStorage/state.vscdb' (wasCreated: false)
+2026-12-23 17:45:05.552 [info] [shared storage] Initializing fallback application storage (path: /home/<desktop-user>/.config/Kiro/User/globalStorage/state.vscdb)
+2026-12-23 17:45:05.599 [info] LinuxUrlHandlerDetector: Handler detected via XDG MIME query
+2026-12-23 17:45:05.599 [info] LinuxUrlHandlerManager: Existing URL handler detected, skipping registration
+2026-12-23 17:45:05.600 [info] [shared storage] Fallback application storage initialized with 101 items
+2026-12-23 17:45:05.928 [info] update#setState idle
+2026-12-23 17:45:07.607 [info] [AgentRegistry] Registered agent endpoint :43689 for window 1 (folders=none)
+2026-12-23 17:45:35.929 [info] update#setState checking for updates
+2026-12-23 17:45:36.023 [info] update#setState available for download
+2026-12-23 17:47:25.265 [info] update#setState idle
+2026-12-23 17:47:30.165 [info] Extension host with pid 1121181 exited with code: 0, signal: unknown.
+2026-12-23 17:47:30.168 [info] Extension host with pid 1121158 exited with code: 0, signal: unknown.
+2026-12-23 17:47:30.292 [info] [AgentRegistry] Window 1 closed, removed agent endpoint

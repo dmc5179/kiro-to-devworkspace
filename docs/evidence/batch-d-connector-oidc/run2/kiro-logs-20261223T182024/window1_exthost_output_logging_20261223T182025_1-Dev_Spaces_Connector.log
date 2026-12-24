@@ -1,0 +1,81 @@
+[2026-12-23T23:20:28.491Z] [INFO] Dev Spaces Connector activating...
+[2026-12-23T23:20:28.491Z] [INFO] [Version] 0.11.1 (3627da0)
+[2026-12-23T23:20:28.491Z] [INFO] [detectIDE] appName: kiro, uriScheme: kiro
+[2026-12-23T23:20:28.491Z] [INFO] [detectIDE] Detection result: isVSCode=false, isOSS=false, isVSCodium=false, isUnknownFork=true, isKiro=true
+[2026-12-23T23:20:28.491Z] [INFO] [IDE Detection] isVSCode=false, isOSS=false, isVSCodium=false, isUnknownFork=true, isKiro=true
+[2026-12-23T23:20:28.491Z] [INFO] [IDE Detection] App Name: Kiro, URI Scheme: kiro
+[2026-12-23T23:20:28.491Z] [DEBUG] [TLS] No bundled CA bundle found, falling back to system CAs.
+[2026-12-23T23:20:28.491Z] [DEBUG] [TLS] Loaded CAs from NODE_EXTRA_CA_CERTS: /home/<desktop-user>/.config/kiro-devspaces/rhoai-gqdxv-ca.pem
+[2026-12-23T23:20:28.492Z] [INFO] Remote authority resolver registered (K8s exec transport)
+[2026-12-23T23:20:28.493Z] [INFO] Discovering cluster endpoints from: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T23:20:28.493Z] [DEBUG] [TLS] HTTPS agent created with 120 total CA certs (118 Node built-in + 2 extra).
+[2026-12-23T23:20:28.631Z] [DEBUG] Apps domain: apps.rhoai.cluster.example.com
+[2026-12-23T23:20:28.631Z] [DEBUG] API URL: https://api.rhoai.cluster.example.com:6443
+[2026-12-23T23:20:28.631Z] [DEBUG] DevSpaces URL: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T23:20:28.631Z] [DEBUG] Fetching OAuth metadata from https://api.rhoai.cluster.example.com:6443/.well-known/oauth-authorization-server
+[2026-12-23T23:20:28.733Z] [DEBUG] HTTP 404 from GET api.rhoai.cluster.example.com/.well-known/oauth-authorization-server: 404 page not found
+
+[2026-12-23T23:20:28.733Z] [DEBUG] Failed to fetch OAuth metadata from https://api.rhoai.cluster.example.com:6443: HttpError: HTTP 404: 404 page not found
+
+[2026-12-23T23:20:28.733Z] [DEBUG] Following redirect from https://devspaces.apps.rhoai.cluster.example.com/oauth/start to discover OAuth endpoints
+[2026-12-23T23:20:28.837Z] [DEBUG] HTTP 302 from GET devspaces.apps.rhoai.cluster.example.com/oauth/start: <a href="https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com/realms/agents/protocol/openid-connect/auth?approval_prompt=force&amp;client_id=devspaces&amp;redirect_uri=https%3A%2F%2Fd
+[2026-12-23T23:20:28.837Z] [DEBUG] Discovered OAuth server from redirect: https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com
+[2026-12-23T23:20:28.837Z] [INFO] Cluster discovery complete: API=https://api.rhoai.cluster.example.com:6443, DevSpaces=https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T23:20:28.837Z] [INFO] Restored session for https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T23:20:28.839Z] [DEBUG] KubeConfig created for https://api.rhoai.cluster.example.com:6443
+[2026-12-23T23:20:28.967Z] [INFO] Discovered DevSpaces URL from ConsoleLink: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T23:20:28.969Z] [DEBUG] Cluster rhoai updated: api=https://api.rhoai.cluster.example.com:6443, devspaces=https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T23:20:28.969Z] [INFO] Looking for namespace for user: devspaces-user1
+[2026-12-23T23:20:29.075Z] [DEBUG] [Strategy 1] Found: devspaces-user1-devspaces
+[2026-12-23T23:20:29.075Z] [INFO] Namespace resolved: devspaces-user1-devspaces
+[2026-12-23T23:20:29.075Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-23T23:20:29.178Z] [DEBUG] Loaded 1 workspaces
+[2026-12-23T23:20:29.180Z] [DEBUG] Cluster rhoai namespace: devspaces-user1-devspaces, user: devspaces-user1
+[2026-12-23T23:20:29.180Z] [INFO] Cluster rhoai initialized with 1 workspaces
+[2026-12-23T23:20:29.182Z] [DEBUG] To hide the Remote Explorer sidebar: right-click its icon in the activity bar → Hide
+[2026-12-23T23:20:29.182Z] [INFO] Dev Spaces Connector activated
+[2026-12-23T23:20:41.844Z] [DEBUG] KubeConfig created for https://api.rhoai.cluster.example.com:6443
+[2026-12-23T23:20:42.646Z] [INFO] Opening remote workspace: vscode-remote://devspaces%2Bpython@rhoai/home/user (newWindow: true)
+[2026-12-23T23:20:44.182Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-23T23:20:44.300Z] [DEBUG] Loaded 1 workspaces
+[2026-12-23T23:20:59.184Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-23T23:20:59.290Z] [DEBUG] Loaded 1 workspaces
+[2026-12-23T23:21:14.195Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-23T23:21:14.303Z] [DEBUG] Loaded 1 workspaces
+[2026-12-23T23:21:29.199Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-23T23:21:29.311Z] [DEBUG] Loaded 1 workspaces
+[2026-12-23T23:21:44.208Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-23T23:21:44.311Z] [DEBUG] Loaded 1 workspaces
+[2026-12-23T23:21:59.212Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-23T23:21:59.324Z] [DEBUG] Loaded 1 workspaces
+[2026-12-23T23:22:14.221Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-23T23:22:14.329Z] [DEBUG] Loaded 1 workspaces
+[2026-12-23T23:22:29.225Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-23T23:22:29.325Z] [DEBUG] Loaded 1 workspaces
+[2026-12-23T23:22:44.236Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-23T23:22:44.340Z] [DEBUG] Loaded 1 workspaces
+[2026-12-23T23:22:59.238Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-23T23:22:59.359Z] [DEBUG] Loaded 1 workspaces
+[2026-12-23T23:23:14.248Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-23T23:23:14.352Z] [DEBUG] Loaded 1 workspaces
+[2026-12-23T23:23:29.252Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-23T23:23:29.359Z] [DEBUG] Loaded 1 workspaces
+[2026-12-23T23:23:44.257Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-23T23:23:44.382Z] [DEBUG] Loaded 1 workspaces
+[2026-12-23T23:23:59.261Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-23T23:23:59.379Z] [DEBUG] Loaded 1 workspaces
+[2026-12-23T23:24:14.270Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-23T23:24:14.379Z] [DEBUG] Loaded 1 workspaces
+[2026-12-23T23:24:29.274Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-23T23:24:29.377Z] [DEBUG] Loaded 1 workspaces
+[2026-12-23T23:24:44.284Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-23T23:24:44.385Z] [DEBUG] Loaded 1 workspaces
+[2026-12-23T23:24:59.287Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-23T23:24:59.409Z] [DEBUG] Loaded 1 workspaces
+[2026-12-23T23:25:14.289Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-23T23:25:14.390Z] [ERROR] Failed to refresh workspaces: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"fba87db8-0a7f-495e-92ab-5b4505082f90","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:25:14 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:25:14.391Z] [WARN] Token expired for cluster rhoai, prompting re-auth
+[2026-12-23T23:52:13.854Z] [INFO] Dev Spaces Connector deactivated

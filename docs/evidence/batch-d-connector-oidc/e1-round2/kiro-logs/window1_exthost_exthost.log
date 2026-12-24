@@ -1,0 +1,51 @@
+2026-12-11 21:36:18.365 [info] Extension host with pid 3524905 started
+2026-12-11 21:36:18.386 [info] ExtensionService#_doActivateExtension vscode.github-authentication, startup: false, activationEvent: 'onAuthenticationRequest:github'
+2026-12-11 21:36:18.395 [info] ExtensionService#_doActivateExtension vscode.emmet, startup: false, activationEvent: 'onLanguage'
+2026-12-11 21:36:18.421 [info] ExtensionService#_doActivateExtension vscode.git-base, startup: true, activationEvent: '*', root cause: vscode.git
+2026-12-11 21:36:18.427 [info] ExtensionService#_doActivateExtension vscode.git, startup: true, activationEvent: '*'
+2026-12-11 21:36:18.442 [info] ExtensionService#_doActivateExtension vscode.github, startup: true, activationEvent: '*'
+2026-12-11 21:36:18.483 [info] Eager extensions activated
+2026-12-11 21:36:18.483 [info] [node-compile-cache] extension-host: packaged cache inactive (status: disabled, configured: /home/<desktop-user>/.local/share/kiro/resources/app/node-compile-cache/extension-host, active: none)
+2026-12-11 21:36:18.483 [info] ExtensionService#_doActivateExtension kiro.kiro-authentication, startup: false, activationEvent: 'onAuthenticationRequest:kiro'
+2026-12-11 21:36:18.498 [info] Extension host with pid 3524939 started
+2026-12-11 21:36:18.528 [info] ExtensionService#_doActivateExtension kiro.kiroAgent, startup: false, activationEvent: 'onAuthenticationRequest:kiro'
+2026-12-11 21:36:18.544 [info] ExtensionService#_doActivateExtension vscode.debug-auto-launch, startup: false, activationEvent: 'onStartupFinished'
+2026-12-11 21:36:18.545 [info] ExtensionService#_doActivateExtension kiro.kiro-dev-containers, startup: false, activationEvent: 'onStartupFinished'
+2026-12-11 21:36:18.548 [info] ExtensionService#_doActivateExtension vscode.merge-conflict, startup: false, activationEvent: 'onStartupFinished'
+2026-12-11 21:36:18.549 [info] ExtensionService#_doActivateExtension Anthropic.claude-code, startup: false, activationEvent: 'onStartupFinished'
+2026-12-11 21:36:19.508 [info] Eager extensions activated
+2026-12-11 21:36:19.508 [info] [node-compile-cache] extension-host: packaged cache inactive (status: disabled, configured: /home/<desktop-user>/.local/share/kiro/resources/app/node-compile-cache/extension-host, active: none)
+2026-12-11 21:36:37.197 [info] ExtensionService#_doActivateExtension redhat.devspaces-remote-connector, startup: false, activationEvent: 'onView:devspacesWelcome'
+2026-12-11 21:39:34.764 [info] ExtensionService#_doActivateExtension vscode.configuration-editing, startup: false, activationEvent: 'onLanguage:jsonc'
+2026-12-11 21:39:34.766 [info] ExtensionService#_doActivateExtension vscode.json-language-features, startup: false, activationEvent: 'onLanguage:jsonc'
+2026-12-11 21:39:34.795 [info] ExtensionService#_doActivateExtension vscode.typescript-language-features, startup: false, activationEvent: 'onLanguage:jsonc'
+2026-12-11 21:41:50.864 [info] Extension host terminating: received terminate message from renderer
+2026-12-11 21:41:50.870 [info] Extension host terminating: received terminate message from renderer
+2026-12-11 21:41:50.876 [error] Canceled: Canceled
+	at new HC (file:///home/<desktop-user>/.local/share/kiro/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:32:109908)
+	at r._remoteCall (file:///home/<desktop-user>/.local/share/kiro/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:32:115992)
+	at i.<computed>.s.charCodeAt.i.<computed> (file:///home/<desktop-user>/.local/share/kiro/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:32:112745)
+	at Re.<anonymous> (file:///home/<desktop-user>/.local/share/kiro/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:173:26641)
+	at Re.dispose (file:///home/<desktop-user>/.local/share/kiro/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:163:87517)
+	at ms (/home/<desktop-user>/.local/share/kiro/resources/app/extensions/typescript-language-features/dist/extension.js:1:814)
+	at yr.dispose (/home/<desktop-user>/.local/share/kiro/resources/app/extensions/typescript-language-features/dist/extension.js:1:1078)
+	at ca.dispose (/home/<desktop-user>/.local/share/kiro/resources/app/extensions/typescript-language-features/dist/extension.js:11:11316)
+	at go (file:///home/<desktop-user>/.local/share/kiro/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:9:17520)
+	at _A._fn (file:///home/<desktop-user>/.local/share/kiro/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:169:18852)
+	at _A.dispose (file:///home/<desktop-user>/.local/share/kiro/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:26:577)
+	at KD._deactivate (file:///home/<desktop-user>/.local/share/kiro/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:169:15169)
+	at file:///home/<desktop-user>/.local/share/kiro/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:169:12471
+	at Array.map (<anonymous>)
+	at KD._deactivateAll (file:///home/<desktop-user>/.local/share/kiro/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:169:12459)
+	at KD.terminate (file:///home/<desktop-user>/.local/share/kiro/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:169:12810)
+	at r.terminate (file:///home/<desktop-user>/.local/share/kiro/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:171:1076)
+	at cl (file:///home/<desktop-user>/.local/share/kiro/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:476:12860)
+	at Qm.value (file:///home/<desktop-user>/.local/share/kiro/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:476:11002)
+	at E._deliver (file:///home/<desktop-user>/.local/share/kiro/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:28:3644)
+	at E.fire (file:///home/<desktop-user>/.local/share/kiro/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:28:3962)
+	at fa.fire (file:///home/<desktop-user>/.local/share/kiro/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:30:8627)
+	at MessagePortMain.<anonymous> (file:///home/<desktop-user>/.local/share/kiro/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:476:9234)
+	at MessagePortMain.emit (node:events:514:28)
+	at Object.emit (node:electron/js2c/utility_init:1:2906)
+2026-12-11 21:41:50.877 [info] Extension host with pid 3524905 exiting with code 0
+2026-12-11 21:41:50.883 [info] Extension host with pid 3524939 exiting with code 0

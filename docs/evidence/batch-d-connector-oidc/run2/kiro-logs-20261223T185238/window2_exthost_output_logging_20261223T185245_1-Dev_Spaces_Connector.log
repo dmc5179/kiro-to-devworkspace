@@ -1,0 +1,512 @@
+[2026-12-23T23:52:45.633Z] [INFO] Dev Spaces Connector activating...
+[2026-12-23T23:52:45.633Z] [INFO] [Version] 0.11.1 (3627da0)
+[2026-12-23T23:52:45.633Z] [INFO] [detectIDE] appName: kiro, uriScheme: kiro
+[2026-12-23T23:52:45.633Z] [INFO] [detectIDE] Detection result: isVSCode=false, isOSS=false, isVSCodium=false, isUnknownFork=true, isKiro=true
+[2026-12-23T23:52:45.633Z] [INFO] [IDE Detection] isVSCode=false, isOSS=false, isVSCodium=false, isUnknownFork=true, isKiro=true
+[2026-12-23T23:52:45.633Z] [INFO] [IDE Detection] App Name: Kiro, URI Scheme: kiro
+[2026-12-23T23:52:45.633Z] [DEBUG] [TLS] No bundled CA bundle found, falling back to system CAs.
+[2026-12-23T23:52:45.634Z] [DEBUG] [TLS] Loaded CAs from NODE_EXTRA_CA_CERTS: /home/<desktop-user>/.config/kiro-devspaces/rhoai-gqdxv-ca.pem
+[2026-12-23T23:52:45.634Z] [INFO] Remote authority resolver registered (K8s exec transport)
+[2026-12-23T23:52:45.634Z] [INFO] Running in remote session: devspaces
+[2026-12-23T23:52:45.635Z] [INFO] Remote session: found connection info for python
+[2026-12-23T23:52:45.636Z] [INFO] Remote commands registered
+[2026-12-23T23:52:45.636Z] [INFO] Discovering cluster endpoints from: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T23:52:45.636Z] [DEBUG] [TLS] HTTPS agent created with 120 total CA certs (118 Node built-in + 2 extra).
+[2026-12-23T23:52:45.755Z] [DEBUG] Apps domain: apps.rhoai.cluster.example.com
+[2026-12-23T23:52:45.755Z] [DEBUG] API URL: https://api.rhoai.cluster.example.com:6443
+[2026-12-23T23:52:45.755Z] [DEBUG] DevSpaces URL: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T23:52:45.755Z] [DEBUG] Fetching OAuth metadata from https://api.rhoai.cluster.example.com:6443/.well-known/oauth-authorization-server
+[2026-12-23T23:52:45.855Z] [DEBUG] HTTP 404 from GET api.rhoai.cluster.example.com/.well-known/oauth-authorization-server: 404 page not found
+
+[2026-12-23T23:52:45.856Z] [DEBUG] Failed to fetch OAuth metadata from https://api.rhoai.cluster.example.com:6443: HttpError: HTTP 404: 404 page not found
+
+[2026-12-23T23:52:45.856Z] [DEBUG] Following redirect from https://devspaces.apps.rhoai.cluster.example.com/oauth/start to discover OAuth endpoints
+[2026-12-23T23:52:45.964Z] [DEBUG] HTTP 302 from GET devspaces.apps.rhoai.cluster.example.com/oauth/start: <a href="https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com/realms/agents/protocol/openid-connect/auth?approval_prompt=force&amp;client_id=devspaces&amp;redirect_uri=https%3A%2F%2Fd
+[2026-12-23T23:52:45.964Z] [DEBUG] Discovered OAuth server from redirect: https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com
+[2026-12-23T23:52:45.964Z] [INFO] Cluster discovery complete: API=https://api.rhoai.cluster.example.com:6443, DevSpaces=https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T23:52:45.964Z] [DEBUG] KubeConfig created for https://api.rhoai.cluster.example.com:6443
+[2026-12-23T23:52:46.119Z] [INFO] Resolving 'devspaces+python@rhoai' (attempt #1)
+[2026-12-23T23:52:46.119Z] [DEBUG] Resolver getKubeConfig: clusterUrl=https://devspaces.apps.rhoai.cluster.example.com, extraKeys=[rhoai]
+[2026-12-23T23:52:46.119Z] [DEBUG] Token resolved (key=https://devspaces.apps.rhoai.cluster.example.com)
+[2026-12-23T23:52:46.119Z] [INFO] Discovering cluster endpoints from: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T23:52:46.223Z] [DEBUG] Apps domain: apps.rhoai.cluster.example.com
+[2026-12-23T23:52:46.223Z] [DEBUG] API URL: https://api.rhoai.cluster.example.com:6443
+[2026-12-23T23:52:46.223Z] [DEBUG] DevSpaces URL: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T23:52:46.223Z] [DEBUG] Fetching OAuth metadata from https://api.rhoai.cluster.example.com:6443/.well-known/oauth-authorization-server
+[2026-12-23T23:52:46.329Z] [DEBUG] HTTP 404 from GET api.rhoai.cluster.example.com/.well-known/oauth-authorization-server: 404 page not found
+
+[2026-12-23T23:52:46.329Z] [DEBUG] Failed to fetch OAuth metadata from https://api.rhoai.cluster.example.com:6443: HttpError: HTTP 404: 404 page not found
+
+[2026-12-23T23:52:46.329Z] [DEBUG] Following redirect from https://devspaces.apps.rhoai.cluster.example.com/oauth/start to discover OAuth endpoints
+[2026-12-23T23:52:46.433Z] [DEBUG] HTTP 302 from GET devspaces.apps.rhoai.cluster.example.com/oauth/start: <a href="https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com/realms/agents/protocol/openid-connect/auth?approval_prompt=force&amp;client_id=devspaces&amp;redirect_uri=https%3A%2F%2Fd
+[2026-12-23T23:52:46.433Z] [DEBUG] Discovered OAuth server from redirect: https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com
+[2026-12-23T23:52:46.433Z] [INFO] Cluster discovery complete: API=https://api.rhoai.cluster.example.com:6443, DevSpaces=https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T23:52:46.433Z] [DEBUG] KubeConfig created for https://api.rhoai.cluster.example.com:6443
+[2026-12-23T23:52:46.433Z] [DEBUG] Token resolved (key=https://devspaces.apps.rhoai.cluster.example.com)
+[2026-12-23T23:52:46.433Z] [INFO] Discovering cluster endpoints from: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T23:52:46.541Z] [DEBUG] Apps domain: apps.rhoai.cluster.example.com
+[2026-12-23T23:52:46.541Z] [DEBUG] API URL: https://api.rhoai.cluster.example.com:6443
+[2026-12-23T23:52:46.541Z] [DEBUG] DevSpaces URL: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T23:52:46.541Z] [DEBUG] Fetching OAuth metadata from https://api.rhoai.cluster.example.com:6443/.well-known/oauth-authorization-server
+[2026-12-23T23:52:46.637Z] [DEBUG] HTTP 404 from GET api.rhoai.cluster.example.com/.well-known/oauth-authorization-server: 404 page not found
+
+[2026-12-23T23:52:46.637Z] [DEBUG] Failed to fetch OAuth metadata from https://api.rhoai.cluster.example.com:6443: HttpError: HTTP 404: 404 page not found
+
+[2026-12-23T23:52:46.637Z] [DEBUG] Following redirect from https://devspaces.apps.rhoai.cluster.example.com/oauth/start to discover OAuth endpoints
+[2026-12-23T23:52:46.742Z] [DEBUG] HTTP 302 from GET devspaces.apps.rhoai.cluster.example.com/oauth/start: <a href="https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com/realms/agents/protocol/openid-connect/auth?approval_prompt=force&amp;client_id=devspaces&amp;redirect_uri=https%3A%2F%2Fd
+[2026-12-23T23:52:46.742Z] [DEBUG] Discovered OAuth server from redirect: https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com
+[2026-12-23T23:52:46.743Z] [INFO] Cluster discovery complete: API=https://api.rhoai.cluster.example.com:6443, DevSpaces=https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T23:52:46.743Z] [DEBUG] KubeConfig created for https://api.rhoai.cluster.example.com:6443
+[2026-12-23T23:52:46.853Z] [INFO] Workspace python phase: Running
+[2026-12-23T23:52:46.853Z] [INFO] Finding pod for python
+[2026-12-23T23:52:47.091Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:52:47.091Z] [INFO] Installing REH on workspaceb3e069a4cff449a1-c9499b974-s6h5r/py
+[2026-12-23T23:52:47.092Z] [INFO] ServerConfig: rehDownloadUrl = '(using product.json)'
+[2026-12-23T23:52:47.092Z] [DEBUG] Server config: version=1.145.0 commit=6288901a app=kiro-server
+[2026-12-23T23:52:47.092Z] [INFO] Installing REH server on workspaceb3e069a4cff449a1-c9499b974-s6h5r/py via K8s exec
+[2026-12-23T23:52:53.071Z] [DEBUG] Server install output:
+Downloading server from https://prod.download.desktop.kiro.dev/releases/remotes/6288901a51b6052d20cab8352e289898f9bc2961/kiro-reh-linux-x64.tar.gz
+Server installed to /opt/app-root/src/.kiro-server/bin/6288901a51b6052d20cab8352e289898f9bc2961
+e2dc5a896410edd6d3265bc6: start
+exitCode==0==
+serverScript==/opt/app-root/src/.kiro-server/bin/6288901a51b6052d20cab8352e289898f9bc2961/bin/kiro-server==
+listeningOn==33083==
+connectionToken==<redacted>==
+osReleaseId==rhel==
+arch==x86_64==
+platform==linux==
+tmpDir==/tmp==
+e2dc5a896410edd6d3265bc6: end
+
+[2026-12-23T23:52:53.071Z] [INFO] REH server ready: script=/opt/app-root/src/.kiro-server/bin/6288901a51b6052d20cab8352e289898f9bc2961/bin/kiro-server, port=33083, platform=linux, arch=x86_64
+[2026-12-23T23:52:53.071Z] [INFO] REH listening on port 33083
+[2026-12-23T23:52:53.072Z] [INFO] Port-forward: localhost:45031 → workspaceb3e069a4cff449a1-c9499b974-s6h5r:33083
+[2026-12-23T23:52:56.611Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:52:56.611Z] [INFO] App tunnel: localhost:32959 → workspaceb3e069a4cff449a1-c9499b974-s6h5r:3128
+[2026-12-23T23:52:56.859Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:52:56.860Z] [INFO] App tunnel: localhost:45995 → workspaceb3e069a4cff449a1-c9499b974-s6h5r:32959
+[2026-12-23T23:52:57.099Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:52:57.100Z] [INFO] App tunnel: localhost:36895 → workspaceb3e069a4cff449a1-c9499b974-s6h5r:36895
+[2026-12-23T23:52:57.332Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:52:57.332Z] [INFO] App tunnel: localhost:39715 → workspaceb3e069a4cff449a1-c9499b974-s6h5r:37455
+[2026-12-23T23:52:57.576Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:52:57.576Z] [INFO] App tunnel: localhost:34815 → workspaceb3e069a4cff449a1-c9499b974-s6h5r:42103
+[2026-12-23T23:52:57.818Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:52:57.818Z] [INFO] App tunnel: localhost:34567 → workspaceb3e069a4cff449a1-c9499b974-s6h5r:34815
+[2026-12-23T23:52:58.066Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:52:58.066Z] [INFO] App tunnel: localhost:38117 → workspaceb3e069a4cff449a1-c9499b974-s6h5r:38117
+[2026-12-23T23:52:58.320Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:52:58.320Z] [INFO] App tunnel: localhost:35703 → workspaceb3e069a4cff449a1-c9499b974-s6h5r:38029
+[2026-12-23T23:52:58.421Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:52:58.551Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:52:58.551Z] [INFO] App tunnel: localhost:40569 → workspaceb3e069a4cff449a1-c9499b974-s6h5r:35703
+[2026-12-23T23:52:58.815Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:52:58.816Z] [INFO] App tunnel: localhost:35859 → workspaceb3e069a4cff449a1-c9499b974-s6h5r:35859
+[2026-12-23T23:52:59.074Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:52:59.074Z] [INFO] App tunnel: localhost:40663 → workspaceb3e069a4cff449a1-c9499b974-s6h5r:44053
+[2026-12-23T23:52:59.246Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:52:59.246Z] [INFO] App tunnel: localhost:45409 → workspaceb3e069a4cff449a1-c9499b974-s6h5r:37893
+[2026-12-23T23:52:59.295Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:52:59.295Z] [INFO] App tunnel: localhost:42259 → workspaceb3e069a4cff449a1-c9499b974-s6h5r:44505
+[2026-12-23T23:52:59.510Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:52:59.511Z] [INFO] App tunnel: localhost:42113 → workspaceb3e069a4cff449a1-c9499b974-s6h5r:45409
+[2026-12-23T23:52:59.519Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:52:59.519Z] [INFO] App tunnel: localhost:36577 → workspaceb3e069a4cff449a1-c9499b974-s6h5r:40663
+[2026-12-23T23:52:59.783Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:52:59.783Z] [INFO] App tunnel: localhost:32857 → workspaceb3e069a4cff449a1-c9499b974-s6h5r:42259
+[2026-12-23T23:53:00.022Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:53:00.022Z] [INFO] App tunnel: localhost:43139 → workspaceb3e069a4cff449a1-c9499b974-s6h5r:43139
+[2026-12-23T23:53:00.261Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:53:00.262Z] [INFO] App tunnel: localhost:38537 → workspaceb3e069a4cff449a1-c9499b974-s6h5r:38537
+[2026-12-23T23:53:03.420Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:53:08.418Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:53:13.417Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:53:18.416Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:53:23.432Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:53:28.445Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:53:33.430Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:53:38.435Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:53:43.456Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:53:48.422Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:53:53.425Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:53:58.441Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:54:03.437Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:54:08.446Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:54:13.451Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:54:18.441Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:54:23.439Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:54:28.447Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:54:33.468Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:54:38.481Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:54:43.454Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:54:48.451Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:54:53.467Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:54:58.459Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:55:03.461Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:55:08.460Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:55:13.474Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:55:18.468Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:55:23.466Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:55:28.476Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:55:33.507Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:55:38.489Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:55:43.496Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:55:48.487Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:55:53.484Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:55:58.491Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:56:03.535Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:56:08.503Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:56:13.504Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:56:18.499Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:56:23.509Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:56:28.533Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:56:33.563Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:56:38.528Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:56:43.525Z] [DEBUG] DevWorkspace python: main container = undefined
+[2026-12-23T23:56:48.517Z] [DEBUG] Could not read DevWorkspace CR: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"fbb1ebdb-993e-4be2-82c9-9593fecbf083","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:56:48 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:56:53.400Z] [INFO] Pod not found, waiting for new pod before reloading...
+[2026-12-23T23:56:53.400Z] [INFO] Waiting for DevWorkspace phase to reach Running...
+[2026-12-23T23:56:56.503Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"a47078cf-fe99-4e9d-ac52-7cabdcaef27e","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:56:56 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:56:59.610Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"f32c7a6d-5976-459b-8799-3c601b326a6a","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:56:59 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:57:02.725Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"b89edf9c-423d-476f-8b56-7efb090dd392","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:57:02 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:57:05.836Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"5f45101f-4e03-415d-858a-d04c1eafe2f9","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:57:05 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:57:08.937Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"2181ffc5-67b1-41a9-88c5-1655295e2fff","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:57:08 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:57:12.049Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"fd024c19-6c4f-48ab-86d5-d9e1106d234b","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:57:12 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:57:15.151Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"1c63f794-3213-48df-88a1-e77574018327","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:57:15 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:57:18.262Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"2f72913f-3d61-4d01-9f8b-1cd6c8880359","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:57:18 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:57:21.366Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"71201e36-43b2-4508-993e-5773caf04477","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:57:21 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:57:24.464Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"e3553c85-f3b4-4c9e-8847-b7302b38cfbb","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:57:24 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:57:27.569Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"8ac5258d-7246-4588-b8bd-1531ca99cb7a","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:57:27 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:57:30.672Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"43257117-3815-456d-8556-10c3e6040068","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:57:30 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:57:33.821Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"96c2edca-9fc0-4902-8a9e-b31f36df09d5","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:57:33 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:57:36.930Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"5d5d103b-5d60-4664-8cc7-6395fae33aea","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:57:36 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:57:40.031Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"e8c4958d-e942-457f-b5ef-83bef3505720","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:57:40 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:57:43.139Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"2e323dfc-2011-4693-8491-10c5d9b0aa17","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:57:43 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:57:46.246Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"53d457db-96e6-4263-8cfb-ef6e8875de3a","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:57:46 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:57:49.349Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"e055e378-8dbe-4603-9383-0df3348ad52f","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:57:49 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:57:52.459Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"8869d811-dec0-4cfc-b21d-5428ece30eeb","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:57:52 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:57:55.561Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"a4a128ed-127c-4921-9230-1eeaeb6ff4b8","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:57:55 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:57:58.658Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"9949ed7b-d302-4111-90f2-dc8fe442ca1d","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:57:58 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:58:01.770Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"6ab8f9df-d2c0-4af3-8a3f-85c5ad010c14","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:58:01 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:58:04.872Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"0092caa3-9845-4eb2-baa7-90ce035fef78","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:58:04 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:58:07.981Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"4ae4b6a2-6096-4b8d-8a48-10d8592269db","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:58:07 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:58:11.094Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"03a76fcd-3248-485a-95aa-36aa18fddf88","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:58:11 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:58:14.192Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"4a5f4d02-41ed-4cd9-a0ef-a3e74f8b3e85","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:58:14 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:58:17.289Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"5ffcd0ac-8816-4218-b964-27227e3f6a9c","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:58:17 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:58:20.393Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"5490b4a1-464a-4a14-9249-3a00cba60d53","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:58:20 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:58:23.495Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"1dacbe9e-aef8-46c6-8e48-469993894add","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:58:23 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:58:26.608Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"ba0f8f5d-ea0e-4bb4-9032-afadf38d452f","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:58:26 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:58:29.710Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"55be7a5e-5d39-480d-9132-9c1cca533ba1","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:58:29 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:58:32.816Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"c61a1fbb-7ccc-4967-b8ba-b0f1ab759383","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:58:32 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:58:35.933Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"a809c133-0f96-4c4b-bb43-301c50ba551f","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:58:35 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:58:39.034Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"8d9ab6bb-fa1b-421b-a40f-4b2e0a61fd61","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:58:39 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:58:42.140Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"b807842a-f2c7-4d80-8391-579adc8e95d6","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:58:42 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:58:45.254Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"a4ef7816-055f-4f36-bdd3-61276291f110","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:58:45 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:58:48.360Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"19cb1db4-a74e-441e-a74c-f1ea0b49d9fe","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:58:48 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:58:51.471Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"14bb8504-6d14-4711-b45b-33a56b58c41d","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:58:51 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:58:54.588Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"1020574c-ddae-470a-a050-b635a446004e","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:58:54 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:58:57.697Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"f527f765-ea9e-4d0e-85f4-69ce6bec11b4","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:58:57 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:59:00.806Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"fa1499db-45e5-4975-92e4-04ac57aadb8d","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:59:00 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:59:03.913Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"ad278095-25d6-41ad-8333-7e7185cd4124","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:59:03 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:59:07.019Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"36fe46c7-ddab-4cf6-8578-406c127ac637","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:59:07 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:59:10.137Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"c39a9b94-be4c-49a7-9eb1-379c0e53bff9","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:59:10 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:59:13.245Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"cf31b481-fff2-486a-8872-f2a3dc1fadd4","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:59:13 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:59:16.355Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"13b51485-e238-41e3-8eb0-cdeffe457660","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:59:16 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:59:19.460Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"19852b01-fd6c-404d-bc22-a26e77d3f999","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:59:19 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:59:22.563Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"581b98d5-30d2-4b0f-b5d4-1a79c7762d8c","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:59:22 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:59:25.671Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"fffd27e7-4737-4eec-b711-7b7b5072bac7","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:59:25 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:59:28.778Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"6d2bef7c-485f-4103-9171-820ceb652885","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:59:28 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:59:31.881Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"17bfb5f8-ce85-4630-95b9-7458e664804e","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:59:31 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:59:34.982Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"c9ca57cd-4da0-40f6-abec-e1ecd827d28e","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:59:34 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:59:38.106Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"96f6087a-b812-4aa5-9b01-2550552a251a","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:59:38 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:59:41.213Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"7142a522-4d29-4e8e-9303-27337191f394","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:59:41 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:59:44.312Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"45d2fd84-ad44-49b7-8954-9b2c5a35ec8f","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:59:44 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:59:47.418Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"37f47ba2-6f86-47c5-a634-07a1f5021396","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:59:47 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:59:50.527Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"70f96af9-83eb-4f44-8a7d-0cfd50576542","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:59:50 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:59:53.637Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"975aabef-8df5-4a1f-b713-0d22ce3b4ee3","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:59:53 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:59:56.745Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"e91362c7-1ffd-4288-8ee7-b4d905239c17","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:59:56 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T23:59:59.843Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"a227477c-5610-42bf-8a7f-1a59e7055eba","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 23:59:59 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-24T00:00:02.944Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"4add2e63-0b79-4424-806a-f6c17fda9ef8","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Thu, 24 Dec 2026 00:00:02 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-24T00:00:06.051Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"5340f1fe-69cf-4a70-aecc-b794b801d125","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Thu, 24 Dec 2026 00:00:06 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-24T00:00:09.146Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"1a078324-5dee-4bb5-a0ab-6f035f5b5033","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Thu, 24 Dec 2026 00:00:09 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-24T00:00:12.246Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"e5ed54f7-4f2c-4b8e-8e53-b3182add8a2c","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Thu, 24 Dec 2026 00:00:12 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-24T00:00:15.355Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"32e660d6-355e-452f-87e6-ecdd7b3f21d4","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Thu, 24 Dec 2026 00:00:15 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-24T00:00:18.453Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"33711484-800b-4361-879a-00a70deb7f89","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Thu, 24 Dec 2026 00:00:18 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-24T00:00:21.565Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"4d84414d-97e4-4125-ac2e-ce1332cbb03e","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Thu, 24 Dec 2026 00:00:21 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-24T00:00:24.671Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"fa3b7c68-0776-4597-8411-feb300e61638","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Thu, 24 Dec 2026 00:00:24 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-24T00:00:27.772Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"81d8e1f8-7055-4023-8159-8ba072d498fd","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Thu, 24 Dec 2026 00:00:27 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-24T00:00:30.878Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"1a9e245a-8c02-485a-8160-ccb376d95d44","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Thu, 24 Dec 2026 00:00:30 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-24T00:00:33.977Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"16273e2f-b7ed-4eba-98c6-a6dfe727893b","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Thu, 24 Dec 2026 00:00:33 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-24T00:00:37.076Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"38d88772-13a3-4e2a-bd3e-6ae941ec47c8","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Thu, 24 Dec 2026 00:00:37 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-24T00:00:40.207Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"595bcc29-aff1-4e91-bba6-d321cb1b37df","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Thu, 24 Dec 2026 00:00:40 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-24T00:00:43.316Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"a0eec615-9d38-4e47-8013-ca8c01f820e3","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Thu, 24 Dec 2026 00:00:43 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-24T00:00:46.421Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"23495969-d109-455b-b3cc-b7a25fdd4e61","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Thu, 24 Dec 2026 00:00:46 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-24T00:00:49.530Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"4244c5ba-6bfa-4e9e-926b-221e0204d3ce","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Thu, 24 Dec 2026 00:00:49 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-24T00:00:52.628Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"69421a15-b64b-415a-a172-dfc2e7cbf67f","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Thu, 24 Dec 2026 00:00:52 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-24T00:00:55.731Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"c0411793-dbea-4454-b0f6-59aff7a188f9","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Thu, 24 Dec 2026 00:00:55 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-24T00:00:58.832Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"93a32bd3-6764-46a8-a9ce-93c06a0778c8","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Thu, 24 Dec 2026 00:00:58 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-24T00:01:01.931Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"3e13bbba-08c7-40e0-a1df-015dd7e3270d","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Thu, 24 Dec 2026 00:01:01 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-24T00:01:05.041Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"0e9a20bd-aaad-4450-be5a-a1f59cb07c63","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Thu, 24 Dec 2026 00:01:05 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-24T00:01:08.150Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"5aca756e-c572-4be4-b338-4681a99c19fd","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Thu, 24 Dec 2026 00:01:08 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-24T00:01:11.260Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"5079d319-12f6-46aa-8c8e-d85fd3becb07","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Thu, 24 Dec 2026 00:01:11 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-24T00:01:14.378Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"70dd665f-7197-4a00-b81e-ebe5c90de1dc","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Thu, 24 Dec 2026 00:01:14 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-24T00:01:17.480Z] [ERROR] queryWorkspacePhase failed: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"6f384daa-8dc0-46d4-8d69-a306f15d5bf7","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Thu, 24 Dec 2026 00:01:17 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-24T00:01:18.181Z] [INFO] Dev Spaces Connector deactivated

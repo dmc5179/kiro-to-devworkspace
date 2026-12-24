@@ -1,0 +1,204 @@
+[2026-12-12T02:36:37.239Z] [INFO] Dev Spaces Connector activating...
+[2026-12-12T02:36:37.240Z] [INFO] [Version] 0.11.1 (3627da0)
+[2026-12-12T02:36:37.240Z] [INFO] [detectIDE] appName: kiro, uriScheme: kiro
+[2026-12-12T02:36:37.240Z] [INFO] [detectIDE] Detection result: isVSCode=false, isOSS=false, isVSCodium=false, isUnknownFork=true, isKiro=true
+[2026-12-12T02:36:37.240Z] [INFO] [IDE Detection] isVSCode=false, isOSS=false, isVSCodium=false, isUnknownFork=true, isKiro=true
+[2026-12-12T02:36:37.240Z] [INFO] [IDE Detection] App Name: Kiro, URI Scheme: kiro
+[2026-12-12T02:36:37.240Z] [DEBUG] [TLS] No bundled CA bundle found, falling back to system CAs.
+[2026-12-12T02:36:37.240Z] [DEBUG] [TLS] Loaded CAs from NODE_EXTRA_CA_CERTS: /home/<desktop-user>/.config/kiro-devspaces/rhoai-gqdxv-ca.pem
+[2026-12-12T02:36:37.240Z] [INFO] Remote authority resolver registered (K8s exec transport)
+[2026-12-12T02:36:37.241Z] [INFO] Discovering cluster endpoints from: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-12T02:36:37.241Z] [DEBUG] [TLS] HTTPS agent created with 120 total CA certs (118 Node built-in + 2 extra).
+[2026-12-12T02:36:37.358Z] [DEBUG] Apps domain: apps.rhoai.cluster.example.com
+[2026-12-12T02:36:37.358Z] [DEBUG] API URL: https://api.rhoai.cluster.example.com:6443
+[2026-12-12T02:36:37.358Z] [DEBUG] DevSpaces URL: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-12T02:36:37.358Z] [DEBUG] Fetching OAuth metadata from https://api.rhoai.cluster.example.com:6443/.well-known/oauth-authorization-server
+[2026-12-12T02:36:37.434Z] [DEBUG] HTTP 404 from GET api.rhoai.cluster.example.com/.well-known/oauth-authorization-server: 404 page not found
+
+[2026-12-12T02:36:37.434Z] [DEBUG] Failed to fetch OAuth metadata from https://api.rhoai.cluster.example.com:6443: HttpError: HTTP 404: 404 page not found
+
+[2026-12-12T02:36:37.434Z] [DEBUG] Following redirect from https://devspaces.apps.rhoai.cluster.example.com/oauth/start to discover OAuth endpoints
+[2026-12-12T02:36:37.529Z] [DEBUG] HTTP 302 from GET devspaces.apps.rhoai.cluster.example.com/oauth/start: <a href="https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com/realms/agents/protocol/openid-connect/auth?approval_prompt=force&amp;client_id=devspaces&amp;redirect_uri=https%3A%2F%2Fd
+[2026-12-12T02:36:37.529Z] [DEBUG] Discovered OAuth server from redirect: https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com
+[2026-12-12T02:36:37.529Z] [INFO] Cluster discovery complete: API=https://api.rhoai.cluster.example.com:6443, DevSpaces=https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-12T02:36:37.529Z] [INFO] Restored session for https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-12T02:36:37.531Z] [DEBUG] KubeConfig created for https://api.rhoai.cluster.example.com:6443
+[2026-12-12T02:36:37.637Z] [INFO] Discovered DevSpaces URL from ConsoleLink: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-12T02:36:37.639Z] [DEBUG] Cluster rhoai updated: api=https://api.rhoai.cluster.example.com:6443, devspaces=https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-12T02:36:37.639Z] [INFO] Looking for namespace for user: devspaces-user1
+[2026-12-12T02:36:37.723Z] [DEBUG] [Strategy 1] Found: devspaces-user1-devspaces
+[2026-12-12T02:36:37.723Z] [INFO] Namespace resolved: devspaces-user1-devspaces
+[2026-12-12T02:36:37.723Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:36:37.807Z] [DEBUG] Loaded 0 workspaces
+[2026-12-12T02:36:37.809Z] [DEBUG] Cluster rhoai namespace: devspaces-user1-devspaces, user: devspaces-user1
+[2026-12-12T02:36:37.809Z] [INFO] Cluster rhoai initialized with 0 workspaces
+[2026-12-12T02:36:37.811Z] [DEBUG] To hide the Remote Explorer sidebar: right-click its icon in the activity bar → Hide
+[2026-12-12T02:36:37.811Z] [INFO] Dev Spaces Connector activated
+[2026-12-12T02:36:52.810Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:36:52.897Z] [DEBUG] Loaded 0 workspaces
+[2026-12-12T02:37:01.236Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:37:01.319Z] [DEBUG] Loaded 0 workspaces
+[2026-12-12T02:37:06.319Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:37:06.402Z] [DEBUG] Loaded 0 workspaces
+[2026-12-12T02:37:07.812Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:37:07.900Z] [DEBUG] Loaded 0 workspaces
+[2026-12-12T02:37:11.403Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:37:11.491Z] [DEBUG] Loaded 0 workspaces
+[2026-12-12T02:37:16.492Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:37:16.577Z] [DEBUG] Loaded 0 workspaces
+[2026-12-12T02:37:21.578Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:37:21.679Z] [DEBUG] Loaded 0 workspaces
+[2026-12-12T02:37:22.814Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:37:22.900Z] [DEBUG] Loaded 0 workspaces
+[2026-12-12T02:37:26.679Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:37:26.763Z] [DEBUG] Loaded 0 workspaces
+[2026-12-12T02:37:31.763Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:37:31.845Z] [DEBUG] Loaded 0 workspaces
+[2026-12-12T02:37:36.846Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:37:36.939Z] [DEBUG] Loaded 0 workspaces
+[2026-12-12T02:37:37.814Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:37:37.890Z] [DEBUG] Loaded 0 workspaces
+[2026-12-12T02:37:41.940Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:37:42.013Z] [DEBUG] Loaded 0 workspaces
+[2026-12-12T02:37:47.013Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:37:47.099Z] [DEBUG] Loaded 0 workspaces
+[2026-12-12T02:37:52.099Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:37:52.187Z] [DEBUG] Loaded 0 workspaces
+[2026-12-12T02:37:52.814Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:37:52.890Z] [DEBUG] Loaded 0 workspaces
+[2026-12-12T02:37:57.187Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:37:57.267Z] [DEBUG] Loaded 0 workspaces
+[2026-12-12T02:38:02.268Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:38:02.343Z] [DEBUG] Loaded 0 workspaces
+[2026-12-12T02:38:02.428Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:38:02.502Z] [DEBUG] Loaded 0 workspaces
+[2026-12-12T02:38:07.347Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:38:07.422Z] [DEBUG] Loaded 0 workspaces
+[2026-12-12T02:38:07.503Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:38:07.597Z] [DEBUG] Loaded 0 workspaces
+[2026-12-12T02:38:07.815Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:38:07.891Z] [DEBUG] Loaded 0 workspaces
+[2026-12-12T02:38:12.423Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:38:12.518Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:38:12.598Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:38:12.684Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:38:17.521Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:38:17.607Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:38:17.685Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:38:17.784Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:38:22.611Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:38:22.684Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:38:22.785Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:38:22.815Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:38:22.866Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:38:22.889Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:38:27.687Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:38:27.773Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:38:27.866Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:38:27.953Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:38:32.776Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:38:32.859Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:38:32.953Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:38:33.031Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:38:37.817Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:38:37.859Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:38:37.909Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:38:37.946Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:38:38.031Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:38:38.110Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:38:42.949Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:38:43.035Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:38:43.110Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:38:43.196Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:38:48.038Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:38:48.124Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:38:48.196Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:38:48.281Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:38:52.822Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:38:52.910Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:38:53.125Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:38:53.211Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:38:53.281Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:38:53.359Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:38:58.214Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:38:58.301Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:38:58.360Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:38:58.436Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:39:03.305Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:39:03.382Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:39:03.436Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:39:03.514Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:39:07.825Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:39:07.912Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:39:08.383Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:39:08.481Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:39:08.515Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:39:08.592Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:39:13.482Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:39:13.557Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:39:13.593Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:39:13.673Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:39:18.558Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:39:18.636Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:39:18.673Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:39:18.755Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:39:22.828Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:39:22.954Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:39:23.637Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:39:23.719Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:39:23.756Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:39:23.840Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:39:28.723Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:39:28.820Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:39:28.840Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:39:28.935Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:39:33.822Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:39:33.895Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:39:33.896Z] [INFO] Starting workspace python in devspaces-user1-devspaces
+[2026-12-12T02:39:33.935Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:39:34.024Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:39:34.025Z] [INFO] Starting workspace python in devspaces-user1-devspaces
+[2026-12-12T02:39:34.294Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:39:34.368Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:39:34.373Z] [DEBUG] KubeConfig created for https://api.rhoai.cluster.example.com:6443
+[2026-12-12T02:39:34.382Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:39:34.466Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:39:34.470Z] [DEBUG] KubeConfig created for https://api.rhoai.cluster.example.com:6443
+[2026-12-12T02:39:34.848Z] [INFO] Opening remote workspace: vscode-remote://devspaces%2Bpython@rhoai/home/user (newWindow: true)
+[2026-12-12T02:39:34.948Z] [INFO] Opening remote workspace: vscode-remote://devspaces%2Bpython@rhoai/home/user (newWindow: true)
+[2026-12-12T02:39:37.829Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:39:37.914Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:39:52.833Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:39:52.917Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:40:07.843Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:40:07.930Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:40:22.847Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:40:23.982Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:40:37.849Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:40:37.928Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:40:52.854Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:40:52.971Z] [DEBUG] Loaded 1 workspaces
+[2026-12-12T02:41:07.864Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-12T02:41:07.954Z] [ERROR] Failed to refresh workspaces: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"212505f4-4253-4258-b089-5cd480e26478","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Sat, 12 Dec 2026 02:41:07 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-12T02:41:07.954Z] [WARN] Token expired for cluster rhoai, prompting re-auth
+[2026-12-12T02:41:17.216Z] [INFO] Starting OAuth sign-in flow...
+[2026-12-12T02:41:17.216Z] [INFO] Discovering cluster endpoints from: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-12T02:41:17.317Z] [DEBUG] Apps domain: apps.rhoai.cluster.example.com
+[2026-12-12T02:41:17.317Z] [DEBUG] API URL: https://api.rhoai.cluster.example.com:6443
+[2026-12-12T02:41:17.317Z] [DEBUG] DevSpaces URL: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-12T02:41:17.317Z] [DEBUG] Fetching OAuth metadata from https://api.rhoai.cluster.example.com:6443/.well-known/oauth-authorization-server
+[2026-12-12T02:41:17.384Z] [DEBUG] HTTP 404 from GET api.rhoai.cluster.example.com/.well-known/oauth-authorization-server: 404 page not found
+
+[2026-12-12T02:41:17.384Z] [DEBUG] Failed to fetch OAuth metadata from https://api.rhoai.cluster.example.com:6443: HttpError: HTTP 404: 404 page not found
+
+[2026-12-12T02:41:17.384Z] [DEBUG] Following redirect from https://devspaces.apps.rhoai.cluster.example.com/oauth/start to discover OAuth endpoints
+[2026-12-12T02:41:17.477Z] [DEBUG] HTTP 302 from GET devspaces.apps.rhoai.cluster.example.com/oauth/start: <a href="https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com/realms/agents/protocol/openid-connect/auth?approval_prompt=force&amp;client_id=devspaces&amp;redirect_uri=https%3A%2F%2Fd
+[2026-12-12T02:41:17.477Z] [DEBUG] Discovered OAuth server from redirect: https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com
+[2026-12-12T02:41:17.477Z] [INFO] Cluster discovery complete: API=https://api.rhoai.cluster.example.com:6443, DevSpaces=https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-12T02:41:17.478Z] [DEBUG] OAuth callback server listening on port 33039
+[2026-12-12T02:41:17.478Z] [INFO] Opening browser for OAuth authentication...
+[2026-12-12T02:41:17.478Z] [DEBUG] Auth URL: https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com/oauth/authorize?client_id=openshift-cli-client&redirect_uri=http%3A%2F%2F127.0.0.1%3A33039%2Fcallback&response_type=code&code_challenge=JfmzaATf7swvH49g_3qFFAAVjNP8Io7SLBFaGZYtySE&code_challenge_method=S256&state=<redacted>
+[2026-12-12T02:41:50.877Z] [INFO] Dev Spaces Connector deactivated

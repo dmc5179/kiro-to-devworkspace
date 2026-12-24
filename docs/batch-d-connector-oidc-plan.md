@@ -1,7 +1,8 @@
 # Batch D plan: Dev Spaces Connector on an external-OIDC cluster (evidence for CRW-15054)
 
-Status: **draft, not approved, nothing run.** Written 2026-12-10, to pick up when a cluster slot is
-available.
+Status: **E0 and E1 done** (run 1 on 2026-12-11, run 2 on 2026-12-23); results in
+[`docs/evidence/batch-d-connector-oidc/results.md`](evidence/batch-d-connector-oidc/results.md). E2
+(prototype) not started. Written 2026-12-10.
 
 ## Goal
 
@@ -68,6 +69,24 @@ that use external OIDC). We want to answer:
 
 P2 can be delegated to an opencode worker, with Claude reviewing. The acceptance check is the test run plus the
 packaged VSIX.
+
+Prep status (2026-12-11): **P1 done** (local only, tested offline against a copy of the state file with a
+fake credential; restore is byte-identical). **P2 not started** (E2 deferred). **P3 done**:
+`scripts/collect-kiro-logs.sh` (`test/collect-kiro-logs.bats`) for the desktop logs, plus the existing
+`scripts/collect-evidence.sh` for the pod; folder `docs/evidence/batch-d-connector-oidc/`. **P4 done**
+(checksum matches OpenVSX).
+
+### What to expect from the stock Connector's token refresh (static read of the 0.11.1 bundle)
+
+- It treats a token as due for refresh from 5 minutes before `expiresAt`, and the background refresh runs
+  the same browser OAuth flow as sign-in. With short-lived Keycloak access tokens (likely about 5
+  minutes), a valid OIDC token is inside that window from the start, so the Connector will try to refresh
+  at once. On OIDC that attempt fails, and we expect it to keep using the stored token until it actually
+  expires, possibly with a "Sign in again" warning.
+- This alone shows a fix needs more than sign-in: the refresh logic has to cope with short-lived tokens
+  (or use the exec plugin's refresh, as in option 1).
+- It looks up the username through `user.openshift.io/v1/users/~`, an OpenShift OAuth API that may not
+  be served on external-OIDC clusters. E1 will show whether that matters.
 
 ## On the cluster
 

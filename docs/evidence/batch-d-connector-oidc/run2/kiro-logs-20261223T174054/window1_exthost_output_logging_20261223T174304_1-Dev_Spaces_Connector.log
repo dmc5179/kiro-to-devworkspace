@@ -1,0 +1,60 @@
+[2026-12-23T22:43:09.982Z] [INFO] Dev Spaces Connector activating...
+[2026-12-23T22:43:09.982Z] [INFO] [Version] 0.11.1 (3627da0)
+[2026-12-23T22:43:09.982Z] [INFO] [detectIDE] appName: kiro, uriScheme: kiro
+[2026-12-23T22:43:09.982Z] [INFO] [detectIDE] Detection result: isVSCode=false, isOSS=false, isVSCodium=false, isUnknownFork=true, isKiro=true
+[2026-12-23T22:43:09.982Z] [INFO] [IDE Detection] isVSCode=false, isOSS=false, isVSCodium=false, isUnknownFork=true, isKiro=true
+[2026-12-23T22:43:09.982Z] [INFO] [IDE Detection] App Name: Kiro, URI Scheme: kiro
+[2026-12-23T22:43:09.982Z] [DEBUG] [TLS] No bundled CA bundle found, falling back to system CAs.
+[2026-12-23T22:43:09.982Z] [DEBUG] [TLS] Loaded CAs from NODE_EXTRA_CA_CERTS: /home/<desktop-user>/.config/kiro-devspaces/rhoai-gqdxv-ca.pem
+[2026-12-23T22:43:09.982Z] [INFO] Remote authority resolver registered (K8s exec transport)
+[2026-12-23T22:43:09.984Z] [INFO] Discovering cluster endpoints from: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T22:43:09.984Z] [DEBUG] [TLS] HTTPS agent created with 120 total CA certs (118 Node built-in + 2 extra).
+[2026-12-23T22:43:10.127Z] [DEBUG] Apps domain: apps.rhoai.cluster.example.com
+[2026-12-23T22:43:10.127Z] [DEBUG] API URL: https://api.rhoai.cluster.example.com:6443
+[2026-12-23T22:43:10.127Z] [DEBUG] DevSpaces URL: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T22:43:10.127Z] [DEBUG] Fetching OAuth metadata from https://api.rhoai.cluster.example.com:6443/.well-known/oauth-authorization-server
+[2026-12-23T22:43:10.228Z] [DEBUG] HTTP 404 from GET api.rhoai.cluster.example.com/.well-known/oauth-authorization-server: 404 page not found
+
+[2026-12-23T22:43:10.228Z] [DEBUG] Failed to fetch OAuth metadata from https://api.rhoai.cluster.example.com:6443: HttpError: HTTP 404: 404 page not found
+
+[2026-12-23T22:43:10.228Z] [DEBUG] Following redirect from https://devspaces.apps.rhoai.cluster.example.com/oauth/start to discover OAuth endpoints
+[2026-12-23T22:43:10.357Z] [DEBUG] HTTP 302 from GET devspaces.apps.rhoai.cluster.example.com/oauth/start: <a href="https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com/realms/agents/protocol/openid-connect/auth?approval_prompt=force&amp;client_id=devspaces&amp;redirect_uri=https%3A%2F%2Fd
+[2026-12-23T22:43:10.357Z] [DEBUG] Discovered OAuth server from redirect: https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com
+[2026-12-23T22:43:10.357Z] [INFO] Cluster discovery complete: API=https://api.rhoai.cluster.example.com:6443, DevSpaces=https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T22:43:10.357Z] [INFO] Restored session for https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T22:43:10.359Z] [DEBUG] KubeConfig created for https://api.rhoai.cluster.example.com:6443
+[2026-12-23T22:43:10.495Z] [INFO] Discovered DevSpaces URL from ConsoleLink: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T22:43:10.497Z] [DEBUG] Cluster rhoai updated: api=https://api.rhoai.cluster.example.com:6443, devspaces=https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T22:43:10.498Z] [INFO] Looking for namespace for user: devspaces-user1
+[2026-12-23T22:43:10.609Z] [DEBUG] [Strategy 1] Found: devspaces-user1-devspaces
+[2026-12-23T22:43:10.609Z] [INFO] Namespace resolved: devspaces-user1-devspaces
+[2026-12-23T22:43:10.609Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-23T22:43:10.716Z] [DEBUG] Loaded 1 workspaces
+[2026-12-23T22:43:10.717Z] [DEBUG] Cluster rhoai namespace: devspaces-user1-devspaces, user: devspaces-user1
+[2026-12-23T22:43:10.717Z] [INFO] Cluster rhoai initialized with 1 workspaces
+[2026-12-23T22:43:10.718Z] [DEBUG] To hide the Remote Explorer sidebar: right-click its icon in the activity bar → Hide
+[2026-12-23T22:43:10.718Z] [INFO] Dev Spaces Connector activated
+[2026-12-23T22:43:25.718Z] [DEBUG] Listing DevWorkspaces in devspaces-user1-devspaces
+[2026-12-23T22:43:25.818Z] [ERROR] Failed to refresh workspaces: Error: HTTP-Code: 401
+Message: Unauthorized
+Body: undefined
+Headers: {"audit-id":"f82d899d-2957-4437-80e7-d4a6bcebe9ce","cache-control":"no-cache, private","connection":"close","content-length":"129","content-type":"application/json","date":"Wed, 23 Dec 2026 22:43:25 GMT","strict-transport-security":"max-age=31536000; includeSubDomains; preload"}
+[2026-12-23T22:43:25.819Z] [WARN] Token expired for cluster rhoai, prompting re-auth
+[2026-12-23T22:43:31.002Z] [INFO] Starting OAuth sign-in flow...
+[2026-12-23T22:43:31.002Z] [INFO] Discovering cluster endpoints from: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T22:43:31.107Z] [DEBUG] Apps domain: apps.rhoai.cluster.example.com
+[2026-12-23T22:43:31.107Z] [DEBUG] API URL: https://api.rhoai.cluster.example.com:6443
+[2026-12-23T22:43:31.107Z] [DEBUG] DevSpaces URL: https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T22:43:31.107Z] [DEBUG] Fetching OAuth metadata from https://api.rhoai.cluster.example.com:6443/.well-known/oauth-authorization-server
+[2026-12-23T22:43:31.212Z] [DEBUG] HTTP 404 from GET api.rhoai.cluster.example.com/.well-known/oauth-authorization-server: 404 page not found
+
+[2026-12-23T22:43:31.212Z] [DEBUG] Failed to fetch OAuth metadata from https://api.rhoai.cluster.example.com:6443: HttpError: HTTP 404: 404 page not found
+
+[2026-12-23T22:43:31.212Z] [DEBUG] Following redirect from https://devspaces.apps.rhoai.cluster.example.com/oauth/start to discover OAuth endpoints
+[2026-12-23T22:43:31.322Z] [DEBUG] HTTP 302 from GET devspaces.apps.rhoai.cluster.example.com/oauth/start: <a href="https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com/realms/agents/protocol/openid-connect/auth?approval_prompt=force&amp;client_id=devspaces&amp;redirect_uri=https%3A%2F%2Fd
+[2026-12-23T22:43:31.322Z] [DEBUG] Discovered OAuth server from redirect: https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com
+[2026-12-23T22:43:31.322Z] [INFO] Cluster discovery complete: API=https://api.rhoai.cluster.example.com:6443, DevSpaces=https://devspaces.apps.rhoai.cluster.example.com
+[2026-12-23T22:43:31.323Z] [DEBUG] OAuth callback server listening on port 40239
+[2026-12-23T22:43:31.323Z] [INFO] Opening browser for OAuth authentication...
+[2026-12-23T22:43:31.323Z] [DEBUG] Auth URL: https://keycloak-keycloak-oidc-test.apps.rhoai.cluster.example.com/oauth/authorize?client_id=openshift-cli-client&redirect_uri=http%3A%2F%2F127.0.0.1%3A40239%2Fcallback&response_type=code&code_challenge=3EoT84ARF8IvIJbdfYYcU-rsrWha6QCByVjeSDd8hOk&code_challenge_method=S256&state=<redacted>
+[2026-12-23T22:43:47.322Z] [INFO] Dev Spaces Connector deactivated

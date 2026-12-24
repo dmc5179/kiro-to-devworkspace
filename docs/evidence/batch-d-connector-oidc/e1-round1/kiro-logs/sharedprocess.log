@@ -1,0 +1,8 @@
+2026-12-11 21:32:40.538 [info] [TelemetryGovernance] Initialized {"allowsUsageAnalytics":true}
+2026-12-11 21:32:40.620 [info] [OTLPTranslationAppender] Initialized {"endpoint":"https://telemetry.us-east-1.kiro.dev"}
+2026-12-11 21:32:40.626 [warning] [OTLPTranslationAppender] node-machine-id unavailable, using fallback machineId
+2026-12-11 21:32:40.628 [info] [OTLPTranslationAppender] Initialized {"endpoint":"https://telemetry.us-east-1.kiro.dev"}
+2026-12-11 21:32:40.663 [info] [OTLPTranslationAppender] Exporting to https://telemetry.us-east-1.kiro.dev
+2026-12-11 21:32:40.836 [info] Marked extension as removed ms-python.python-2026.10.0-linux-x64
+2026-12-11 21:32:40.916 [info] Deleted marked for removal extension from disk ms-python.python /home/<desktop-user>/.kiro/extensions/ms-python.python-2026.10.0-linux-x64
+2026-12-11 21:32:45.629 [info] [OTLPTranslationAppender] Exporting to https://telemetry.us-east-1.kiro.dev

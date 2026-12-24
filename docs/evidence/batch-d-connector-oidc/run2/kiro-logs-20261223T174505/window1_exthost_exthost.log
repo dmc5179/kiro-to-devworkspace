@@ -1,0 +1,26 @@
+2026-12-23 17:45:06.344 [info] Extension host with pid 1121158 started
+2026-12-23 17:45:06.373 [info] ExtensionService#_doActivateExtension vscode.github-authentication, startup: false, activationEvent: 'onAuthenticationRequest:github'
+2026-12-23 17:45:06.378 [info] ExtensionService#_doActivateExtension vscode.emmet, startup: false, activationEvent: 'onLanguage'
+2026-12-23 17:45:06.399 [info] ExtensionService#_doActivateExtension vscode.git-base, startup: true, activationEvent: '*', root cause: vscode.git
+2026-12-23 17:45:06.404 [info] ExtensionService#_doActivateExtension vscode.git, startup: true, activationEvent: '*'
+2026-12-23 17:45:06.418 [info] ExtensionService#_doActivateExtension vscode.github, startup: true, activationEvent: '*'
+2026-12-23 17:45:06.455 [info] Eager extensions activated
+2026-12-23 17:45:06.455 [info] [node-compile-cache] extension-host: packaged cache inactive (status: disabled, configured: /home/<desktop-user>/.local/share/kiro/resources/app/node-compile-cache/extension-host, active: none)
+2026-12-23 17:45:06.487 [info] Extension host with pid 1121181 started
+2026-12-23 17:45:06.499 [info] ExtensionService#_doActivateExtension vscode.debug-auto-launch, startup: false, activationEvent: 'onStartupFinished'
+2026-12-23 17:45:06.500 [info] ExtensionService#_doActivateExtension kiro.kiro-dev-containers, startup: false, activationEvent: 'onStartupFinished'
+2026-12-23 17:45:06.504 [info] ExtensionService#_doActivateExtension vscode.merge-conflict, startup: false, activationEvent: 'onStartupFinished'
+2026-12-23 17:45:06.506 [info] ExtensionService#_doActivateExtension Anthropic.claude-code, startup: false, activationEvent: 'onStartupFinished'
+2026-12-23 17:45:06.519 [info] Eager extensions activated
+2026-12-23 17:45:06.519 [info] [node-compile-cache] extension-host: packaged cache inactive (status: disabled, configured: /home/<desktop-user>/.local/share/kiro/resources/app/node-compile-cache/extension-host, active: none)
+2026-12-23 17:45:06.523 [info] ExtensionService#_doActivateExtension kiro.kiroAgent, startup: false, activationEvent: 'onStartupFinished'
+2026-12-23 17:45:06.670 [info] ExtensionService#_doActivateExtension kiro.kiro-authentication, startup: false, activationEvent: 'onAuthenticationRequest:kiro'
+2026-12-23 17:45:08.558 [info] ExtensionService#_doActivateExtension redhat.devspaces-remote-connector, startup: false, activationEvent: 'onView:devspacesWelcome'
+2026-12-23 17:47:09.941 [error] Error: OAuth authentication timed out. Please try again.
+	at Timeout.<anonymous> (/home/<desktop-user>/.kiro/extensions/redhat.devspaces-remote-connector-0.11.1-universal/dist/extension.js:25:13205)
+	at listOnTimeout (node:internal/timers:685:17)
+	at process.processTimers (node:internal/timers:618:7)
+2026-12-23 17:47:30.155 [info] Extension host terminating: received terminate message from renderer
+2026-12-23 17:47:30.164 [info] Extension host with pid 1121181 exiting with code 0
+2026-12-23 17:47:30.164 [info] Extension host terminating: received terminate message from renderer
+2026-12-23 17:47:30.168 [info] Extension host with pid 1121158 exiting with code 0

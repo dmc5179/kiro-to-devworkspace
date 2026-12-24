@@ -1,0 +1,15 @@
+== /opt/app-root/src/.kiro-server
+total 16
+drwxr-xr-x. 5 1001080000 root 4096 Dec 12 02:39 .
+drwxrwxr-x. 1 default    root   66 Dec 12 02:39 ..
+-rw-r--r--. 1 1001080000 root 2636 Dec 12 02:41 .6288901a51b6052d20cab8352e289898f9bc2961.log
+-rw-r--r--. 1 1001080000 root    4 Dec 12 02:39 .6288901a51b6052d20cab8352e289898f9bc2961.pid
+-rw-------. 1 1001080000 root   37 Dec 12 02:39 .6288901a51b6052d20cab8352e289898f9bc2961.token
+drwxr-xr-x. 3 1001080000 root   54 Dec 12 02:39 bin
+drwx------. 6 1001080000 root   88 Dec 12 02:39 data
+drwx------. 2 1001080000 root   29 Dec 12 02:39 extensions
+total 4
+drwxr-xr-x. 3 1001080000 root   54 Dec 12 02:39 .
+drwxr-xr-x. 5 1001080000 root 4096 Dec 12 02:39 ..
+drwxr-xr-x. 6 1001080000 root  140 Dec 12 02:39 6288901a51b6052d20cab8352e289898f9bc2961
+796M	/opt/app-root/src/.kiro-server

@@ -1,0 +1,18 @@
+2026-12-11 21:32:39.514 [info] [node-compile-cache] main: packaged cache inactive (status: disabled, configured: /home/<desktop-user>/.local/share/kiro/resources/app/node-compile-cache/main, active: none)
+2026-12-11 21:32:39.516 [info] StorageMainService: creating application shared storage
+2026-12-11 21:32:39.519 [info] LinuxUrlHandlerManager: Starting automatic URL handler detection and registration
+2026-12-11 21:32:39.544 [info] [WebviewProcessMonitor] Service starting
+2026-12-11 21:32:39.619 [info] [shared storage] Creating shared storage database at '/home/<desktop-user>/.kiro-shared/sharedStorage/state.vscdb' (wasCreated: false)
+2026-12-11 21:32:39.619 [info] [shared storage] Initializing fallback application storage (path: /home/<desktop-user>/.config/Kiro/User/globalStorage/state.vscdb)
+2026-12-11 21:32:39.673 [info] LinuxUrlHandlerDetector: Handler detected via XDG MIME query
+2026-12-11 21:32:39.673 [info] LinuxUrlHandlerManager: Existing URL handler detected, skipping registration
+2026-12-11 21:32:39.674 [info] [shared storage] Fallback application storage initialized with 99 items
+2026-12-11 21:32:40.018 [info] update#setState idle
+2026-12-11 21:32:41.831 [info] [AgentRegistry] Registered agent endpoint :39989 for window 1 (folders=none)
+2026-12-11 21:32:42.265 [info] [WebviewProcessMonitor] Tracking webview renderer: pid=3509412, origin=vscode-webview://0hlhmbsr4fbiotim9fe8s5lmbcpvahscito35ni911f7osc17gtn, windowId=1 (total tracked processes: 1)
+2026-12-11 21:33:10.019 [info] update#setState checking for updates
+2026-12-11 21:33:10.262 [info] update#setState available for download
+2026-12-11 21:33:13.560 [error] [WebviewProcessMonitor] Webview renderer process gone: pid=3509412, origins=[vscode-webview://0hlhmbsr4fbiotim9fe8s5lmbcpvahscito35ni911f7osc17gtn], frames=1, windows=[1]
+2026-12-11 21:35:40.976 [info] Extension host with pid 3509198 exited with code: 0, signal: unknown.
+2026-12-11 21:35:40.980 [info] Extension host with pid 3509174 exited with code: 0, signal: unknown.
+2026-12-11 21:35:41.096 [info] [AgentRegistry] Window 1 closed, removed agent endpoint

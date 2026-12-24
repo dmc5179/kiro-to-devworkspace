@@ -1,0 +1,20 @@
+2026-12-11 21:36:17.475 [info] [node-compile-cache] main: packaged cache inactive (status: disabled, configured: /home/<desktop-user>/.local/share/kiro/resources/app/node-compile-cache/main, active: none)
+2026-12-11 21:36:17.476 [info] StorageMainService: creating application shared storage
+2026-12-11 21:36:17.479 [info] LinuxUrlHandlerManager: Starting automatic URL handler detection and registration
+2026-12-11 21:36:17.506 [info] [WebviewProcessMonitor] Service starting
+2026-12-11 21:36:17.577 [info] [shared storage] Creating shared storage database at '/home/<desktop-user>/.kiro-shared/sharedStorage/state.vscdb' (wasCreated: false)
+2026-12-11 21:36:17.577 [info] [shared storage] Initializing fallback application storage (path: /home/<desktop-user>/.config/Kiro/User/globalStorage/state.vscdb)
+2026-12-11 21:36:17.633 [info] LinuxUrlHandlerDetector: Handler detected via XDG MIME query
+2026-12-11 21:36:17.633 [info] LinuxUrlHandlerManager: Existing URL handler detected, skipping registration
+2026-12-11 21:36:17.634 [info] [shared storage] Fallback application storage initialized with 100 items
+2026-12-11 21:36:17.946 [info] update#setState idle
+2026-12-11 21:36:19.644 [info] [AgentRegistry] Registered agent endpoint :38947 for window 1 (folders=none)
+2026-12-11 21:36:47.947 [info] update#setState checking for updates
+2026-12-11 21:36:48.044 [info] update#setState available for download
+2026-12-11 21:39:56.200 [info] [WebviewProcessMonitor] Tracking webview renderer: pid=3539743, origin=vscode-webview://1hjvdhsf7jb0o13pbaabqkmmt0qt8t8vlt801iklt76972esjm0e, windowId=2 (total tracked processes: 1)
+2026-12-11 21:39:56.526 [info] [AgentRegistry] Registered agent endpoint :39609 for window 2 (folders=user)
+2026-12-11 21:41:50.878 [info] Extension host with pid 3524905 exited with code: 0, signal: unknown.
+2026-12-11 21:41:50.884 [info] Extension host with pid 3524939 exited with code: 0, signal: unknown.
+2026-12-11 21:41:50.985 [info] [AgentRegistry] Window 1 closed, removed agent endpoint
+2026-12-11 21:41:52.439 [info] Extension host with pid 3538414 exited with code: 0, signal: unknown.
+2026-12-11 21:41:52.473 [info] [AgentRegistry] Window 2 closed, removed agent endpoint

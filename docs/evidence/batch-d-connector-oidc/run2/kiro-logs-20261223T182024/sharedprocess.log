@@ -1,0 +1,6 @@
+2026-12-23 18:20:25.360 [info] [TelemetryGovernance] Initialized {"allowsUsageAnalytics":true}
+2026-12-23 18:20:25.422 [info] [OTLPTranslationAppender] Initialized {"endpoint":"https://telemetry.us-east-1.kiro.dev"}
+2026-12-23 18:20:25.426 [warning] [OTLPTranslationAppender] node-machine-id unavailable, using fallback machineId
+2026-12-23 18:20:25.426 [info] [OTLPTranslationAppender] Initialized {"endpoint":"https://telemetry.us-east-1.kiro.dev"}
+2026-12-23 18:20:25.480 [info] [OTLPTranslationAppender] Exporting to https://telemetry.us-east-1.kiro.dev
+2026-12-23 18:20:30.428 [info] [OTLPTranslationAppender] Exporting to https://telemetry.us-east-1.kiro.dev
