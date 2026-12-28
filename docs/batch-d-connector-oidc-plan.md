@@ -2,7 +2,7 @@
 
 Status: **E0 and E1 done** (run 1 on 2026-12-11, run 2 on 2026-12-23); results in
 [`docs/evidence/batch-d-connector-oidc/results.md`](evidence/batch-d-connector-oidc/results.md). E2
-(prototype) not started. Written 2026-12-10.
+(prototype) dropped on 2026-12-28: the design is left to engineering. Written 2026-12-10.
 
 ## Goal
 

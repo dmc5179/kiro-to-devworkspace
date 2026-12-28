@@ -5,7 +5,8 @@ solutions, errata) and the AWS blog post saved in the repository root.
 Updated 2026-12-07/08 from the research notes in [docs/research/](research/)
 (Connector extension, Kiro 1.x extensions, `url=undefined`, UDI requirements,
 egress, external-OIDC survey) and [docs/phase3-test-plan.md](phase3-test-plan.md).
-New claims carry the VERIFIED / INFERRED / UNVERIFIED tag used in those notes.
+Updated 2026-12-28 with the live-cluster results of the SSH path (Batch C) and the
+Connector on external OIDC (Batch D). New claims carry the VERIFIED / INFERRED / UNVERIFIED tag used in those notes.
 
 ## Officially documented by Red Hat
 
@@ -43,15 +44,16 @@ sidebar workspace management and auto-reconnect, "without requiring SSH or CLI
 tools". It is published on OpenVSX as `redhat.devspaces-remote-connector`.
 Static analysis of the published VSIX and its source confirms the mechanism —
 Kubernetes exec and port-forward, no SSH — and one sign-in path: browser OAuth
-against the OpenShift OAuth server. VERIFIED against the code; nothing has run
-against a cluster yet. See
+against the OpenShift OAuth server. VERIFIED against the code, and on a cluster in Batch D (2026-12; below). See
 [research/devspaces-connector.md](research/devspaces-connector.md).
 
 External-OIDC support is documented for **Dev Spaces itself** from 3.29 (it
 was known issue CRW-9763 through 3.28). Connecting a *local IDE* to an
-external-OIDC cluster is not documented anywhere, and the Connector's sign-in
-is expected to fail there — see
-[research/cluster-survey-rhoai-gqdxv.md](research/cluster-survey-rhoai-gqdxv.md).
+external-OIDC cluster is not documented anywhere. The Connector's sign-in
+fails there (VERIFIED 2026-12-08; CRW-15054, CRW-15075), while the SSH path
+works (VERIFIED 2026-12-09) — see
+[research/cluster-survey-rhoai-gqdxv.md](research/cluster-survey-rhoai-gqdxv.md)
+and "Connector on external OIDC: Batch D results" below.
 
 ### Documented known issues
 
@@ -128,7 +130,7 @@ VS Code and JetBrains. There is **no Red Hat procedure page for Kiro** in
 came back negative. The feature is documented in release notes and known
 issues only.
 
-## Connection methods compared (updated 2026-12-08)
+## Connection methods compared (updated 2026-12-28)
 
 Two ways to attach a local Kiro to a Dev Spaces workspace. Facts from
 [docs/phase3-test-plan.md](phase3-test-plan.md),
@@ -143,13 +145,54 @@ and [research/cluster-survey-rhoai-gqdxv.md](research/cluster-survey-rhoai-gqdxv
 | Workspace editor | Any, including the default; the Kiro editor tile is not used | "Kiro (desktop) (SSH)" editor definition |
 | Desktop prerequisites | Network access to the OpenShift API server (`:6443`) and a browser for OAuth; a proposed-API entry for the extension in `~/.kiro/argv.json` | `oc` on the PATH; API server access for `oc login` and port-forward; the `kiro://` handler; a real `url` in the landing-page link |
 | Auth | Browser OAuth against the OpenShift OAuth server (client `openshift-cli-client`) | Interactive browser OAuth on the `:3400` gateway; the extension then runs `oc login` |
-| Works on external-OIDC clusters? | **No (VERIFIED 2026-12-08, Connector 0.11.1).** `/.well-known/oauth-authorization-server` returns 404; the fallback keeps only the Keycloak host from the dashboard redirect and opens `<keycloak>/oauth/authorize?client_id=openshift-cli-client`, which returns 404, so sign-in times out. Dev Spaces itself works on the same cluster. Also needs trusted certs or `NODE_EXTRA_CA_CERTS` ([batch-b-rhoai-gqdxv.md](batch-b-rhoai-gqdxv.md)) | Probably fails too: `oc login` from the dashboard URL, which on external OIDC needs `oc login --exec-plugin`. UNVERIFIED |
+| Works on external-OIDC clusters? | **No (VERIFIED 2026-12-08, Connector 0.11.1).** `/.well-known/oauth-authorization-server` returns 404; the fallback keeps only the Keycloak host from the dashboard redirect and opens `<keycloak>/oauth/authorize?client_id=openshift-cli-client`, which returns 404, so sign-in times out. Dev Spaces itself works on the same cluster. Also needs trusted certs or `NODE_EXTRA_CA_CERTS` ([batch-b-rhoai-gqdxv.md](batch-b-rhoai-gqdxv.md)). **With a valid token, everything after sign-in works, but token refresh is also missing** (VERIFIED 2026-12-23, Batch D; see below) | **Yes (VERIFIED 2026-12-09, Batch C)**, when the desktop `oc` is already signed in with `oc login --exec-plugin=oc-oidc` and Kiro inherits that `KUBECONFIG`; needs the CRW-14596 workaround on 3.31 ([howto-kiro-ssh-external-oidc.md](howto-kiro-ssh-external-oidc.md)) |
 | Credential handling | Copies the desktop's Kiro sign-in token into the pod by default (`devspaces.kiroCopyCredentials` and `devspaces.syncKiroIDECredentials`, both default true in Kiro) | No copy by the extension; the remote window signs in itself, which also writes a token into pod `$HOME` |
-| Status (2026-12-08) | Extension installed and its authority resolver registered in Kiro 1.6.42 (test-plan item C1); end-to-end proof pending a cluster | Workspace reaches Running with the editor attached; a real Kiro connection has never completed (Phase 3 pending) |
+| Status (2026-12-28) | Sign-in blocked on external OIDC (CRW-15054, CRW-15075); with a token, connect, Kiro server, terminal, agent, stop and delete all passed (Batch D). Not tested on a built-in-OAuth cluster | End to end on external OIDC: terminal, PVC edits and the Kiro agent in the pod (Batch C, [evidence](evidence/batch-c-ssh-rhoai-gqdxv/)) |
 
 The deployment gate on the Connector path is desktop-to-API-server network
 reachability: many corporate networks expose only `*.apps`, not `:6443`. VERIFIED
 as a code requirement; reachability is site-specific.
+
+### Connector on external OIDC: Batch D results (2026-12-11 and 2026-12-23)
+
+The stock Connector 0.11.1 in Kiro 1.6.42 was given a valid `oc-cli` OIDC access
+token (5-minute lifetime) as if sign-in had worked, on OpenShift 4.22.18 with
+external OIDC (Keycloak) and Dev Spaces 3.31.5. Full table and logs:
+[evidence/batch-d-connector-oidc/results.md](evidence/batch-d-connector-oidc/results.md).
+All VERIFIED on the cluster unless marked.
+
+- **Sign-in is the main blocker, not the only one.** With a token, cluster and
+  namespace discovery, the workspace list, connect over the exec transport
+  (about 14 s), the Kiro server, the remote terminal, file edits on the PVC, the
+  Kiro agent creating and running code, and stop and delete from the sidebar all
+  worked unchanged.
+- **Token refresh is required.** After expiry, open connections (terminal, agent)
+  keep working, but every new API call gets 401 within seconds, and any reconnect
+  (window reload, restart) starts the browser sign-in that can't succeed on OIDC.
+  With a new token, Kiro reconnects to the existing workspace.
+- **The refresh window doesn't fit short tokens.** The Connector treats a token
+  as due for refresh 5 minutes before expiry, so a 5-minute token is due at
+  issue; each sidebar action then blocks 120 s on a browser refresh attempt
+  before falling back to the stored token.
+- **"Create workspace" is done by the dashboard in the browser**
+  (`#/load-factory?url=…`), not by the Connector. If the browser isn't signed in
+  to the dashboard yet, the first attempt silently does nothing (the fragment is
+  lost in the sign-in redirect). INFERRED to be the same on built-in-OAuth
+  clusters.
+- **Memory.** The devfile python sample's container (1280 MiB limit including the
+  editor's share) was OOMKilled twice once the Kiro server and agent were active,
+  dropping the session. With a 4 GiB limit it ran at about 1.1 GiB. Applies to
+  any connection method that runs the Kiro server in the dev container.
+- **`$HOME` off the volume.** UBI language images set `HOME=/opt/app-root/src`,
+  but Dev Spaces mounts the persistent home at `/home/user`, so `~`,
+  `~/.kiro-server` and Kiro's state are lost on every container restart. The UDI
+  uses `/home/user` and is not affected. Work in `/projects`.
+- **`LD_LIBRARY_PATH` (CRW-14596) did not affect the Connector path**: its Kiro
+  server starts without the SSH path's workaround.
+
+Fix options are listed in CRW-15054 (kubeconfig with an exec plugin; built-in
+OIDC discovery; a clear "not supported" error, CRW-15075). This repository does
+not prototype a fix; the design is left to engineering.
 
 ## Kiro remote: data flow and egress (updated 2026-12-08)
 
@@ -181,10 +224,13 @@ Findings:
    sign-in method.
 4. **REH footprint.** The remote extension host used about **1.3 GiB RSS across
    9 Node processes**. Size workspace memory limits accordingly (the devfile's
-   6 GiB limit is fine; 2 GiB would be tight). Measured locally; cluster
-   measurement pending (test-plan item C16).
+   6 GiB limit is fine; 2 GiB would be tight). Measured locally. On the cluster
+   (Batch D, Connector path) the dev container used about 1.1 GiB with the
+   Kiro server, agent and the default editor running, and a 1280 MiB limit was
+   OOMKilled (VERIFIED 2026-12-23).
 5. **Install folders.** The built-in remote installs into `~/.kiro-ssh/`; the
-   Connector is expected to use `~/.kiro-server/` (confirm on a cluster, C12).
+   Connector uses `~/.kiro-server/` (VERIFIED 2026-12-11, C12). On images whose
+   `$HOME` is not on the PVC, that folder is reinstalled after every restart.
 
 **Credential stance (test-plan item C6, provisional — confirm after C13–C15 on
 a cluster):** set both `devspaces.kiroCopyCredentials` and

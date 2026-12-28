@@ -125,7 +125,7 @@ session's environment, whose `KUBECONFIG` may point at a different cluster.
    ```
    `uname -n` is the pod name and `LD=unset`. Open `/projects` with **File → Open Folder…**.
 
-## Known issues and limits (as of 2026-12-09)
+## Known issues and limits (as of 2026-12-28)
 
 | Issue | Effect | What to do |
 |---|---|---|
@@ -133,7 +133,10 @@ session's environment, whose `KUBECONFIG` may point at a different cluster.
 | Idling | The workspace idled after 30 minutes **while Kiro was connected**; the window goes stale and the pod restarts | Keep the dashboard or landing page active, or raise `secondsOfInactivityBeforeIdling`; repeat step 5 after a restart |
 | Link launches the wrong Kiro | With no Kiro running, the link starts one with the desktop session's `KUBECONFIG` | Part 3, steps 1–3 |
 | Stale sign-in after a crash | An orphaned `oc get-token` keeps the callback port, so new sign-ins fail with `address already in use` | Stop the leftover `oc get-token` process |
-| Connector on external OIDC | Sign-in fails | Use this SSH path |
+| Memory | The Kiro server and agent need about 1 GiB in the dev container on top of the editor. A 1280 MiB container (the devfile python sample) was OOMKilled and the session dropped | Give the dev container at least 4 GiB (`memoryLimit`); the UDI devfile in this repo uses 6 GiB |
+| `$HOME` not on the volume | UBI language images set `HOME=/opt/app-root/src`; Dev Spaces persists only `/home/user` and `/projects`, so `~` and Kiro's server folder are lost on restart | Use the UDI, or keep work in `/projects` |
+| Wrong user signed in | `oc get-token` reuses the browser's Keycloak session, so `oc whoami` can return a different account than the one that owns the workspace | Sign out of the realm in that browser (`<issuer>/protocol/openid-connect/logout`), delete the stale entry in `~/.kube/cache/oc/`, and run `oc whoami` again |
+| Connector on external OIDC (CRW-15054, CRW-15075) | Sign-in fails. In tests with a token, everything after sign-in worked, but sessions can't reconnect once the 5-minute token expires. Its "create workspace" opens the dashboard in the browser, and the first try does nothing if the browser isn't signed in | Use this SSH path ([results](evidence/batch-d-connector-oidc/results.md)) |
 | UBI 9 workspaces (CRW-11081) | SSH fails on older UBI 9 images | Use the current UDI |
 | Air-gapped clusters | Kiro's server can't download | Not covered here |
 
